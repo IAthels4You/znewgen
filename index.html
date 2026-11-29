@@ -1117,7 +1117,7 @@ const CONTENT = {
     startHead: "Empieza en 60 Segundos",
     startPill: "Guía Paso a Paso",
     startSteps: [
-      { k: "Paso 1 · Al Entrar", v: "Saca tu Kit y tienes 24h de Paz", n: "Escribe /kit 1 en el chat (funciona en cualquier lado). Tienes 24 horas de Protección de Novato (/npp): nadie puede matarte ni raidearte, pero si atacas tú primero o usas /pvp la pierdes. Recuerda: MÁXIMO 2 BASES POR TRIBU." },
+      { k: "Paso 1 · Al Entrar", v: "Saca tu Kit y tienes 3 Días de Paz", n: "Escribe /kit 1 en el chat (funciona en cualquier lado). Tienes 3 días (72h) de Protección de Novato (/npp): nadie puede matarte ni raidearte, pero si atacas tú primero o usas /pvp la pierdes (las torretas de bases enemigas siempre hacen daño). Recuerda: MÁXIMO 2 BASES POR TRIBU." },
       { k: "Paso 2 · Gana Puntos", v: "Juega, /daily y Vende Recursos", n: "Solo por estar conectado ganas puntos cada 15 min. Reclama /daily cada día, vende recursos en Z-MARKET (/shopsell o Demanda Caliente /demanda que paga el doble) y compite en eventos (/event, /valhalla)." },
       { k: "Paso 3 · Cúpulas de Colores", v: "Qué Significa Cada Burbuja", n: "Obeliscos (Azul, Verde, Rojo) y Z-MARKET (Dorada) = ZONAS SEGURAS (sin PvP, mesas y TPs sin combustible; tras combatir espera 60s). Cúpula Roja en campo abierto = EVENTO PVP ACTIVO. Cúpula gigante rotativa (Miércoles Desierto, Sábado Pantano, Domingo Hielo) = VALHALLA." },
       { k: "Paso 4 · Juego Limpio", v: "100% NO ADMIN ABUSE", n: "Cero favoritismos: cada comando administrativo queda registrado y público en vivo. Escribe /adminlog cuando quieras para comprobarlo. Aquí el PvP y el vacile sano se promueven, pero toxiquear está prohibido." }
@@ -1129,7 +1129,7 @@ const CONTENT = {
       { k: "Tameo y Crianza", v: "Tameo x15 · Mutaciones x3", n: "Incubación x80 · Maduración x65 · Impronta cómoda cada ~21 min · Probabilidad de mutación mejorada x3." },
       { k: "Dinos Salvajes", v: "Máx. Nivel 300", n: "Tek y Wyvern hasta nivel 380 en estado salvaje (Ice Wyvern con nidos reforzados)." },
       { k: "Tribu y Bases", v: "2Man · 1 Alianza · Máx. 2 Bases", n: "Máximo 2 jugadores por tribu, 1 alianza formal y máximo 2 bases por tribu." },
-      { k: "Protecciones y Raideos", v: "Raideo Lun-Vie 15:00-23:00 CR · Fin de Semana 24h", n: "PvP en mundo abierto y eventos 24/7. Fuera de horario (06:00-14:00 JST) las bases y dinos pasivos sin jinete quedan protegidos. Sin ORP (Alianzas activas) y Novato 24h (/npp · /raidtime)." },
+      { k: "Protecciones y Raideos", v: "Raideo Lun-Vie 15:00-23:00 CR · Fin de Semana 24h", n: "PvP en mundo abierto y eventos 24/7. Fuera de horario (06:00-14:00 JST) las bases y dinos pasivos sin jinete quedan protegidos. Sin ORP (Alianzas activas) y Novato 3 días / 72h (/npp · /raidtime)." },
       { k: "Comodidad", v: "Cryo 150s · Cultivos x35 · Colmenas x6", n: "Peso infinito, Cryo Sickness reducido a 150s, cultivos acelerados x35, colmenas mejoradas (6 miel c/2m con Flor Rara) y generador inalámbrico." }
     ],
     marketHead: "Z-MARKET (Zona Segura), Tienda y Subastas Élite",
@@ -1268,7 +1268,7 @@ const CONTENT = {
       { cmd: "/event  |  /evento", copy: "/event", cat: "Eventos", desc: "Consulta evento mundial activo, GPS en vivo y minutos para el próximo.", kw: "evento gps" },
       { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "Eventos PvP", desc: "Muestra el Top 5 en vivo de la Racha de Kills PvP y el premio en juego.", kw: "racha kills torneo" },
       { cmd: "/boost  |  /weekend", copy: "/boost", cat: "Eventos", desc: "Consulta si el Bono de Fin de Semana (+25 pts cada 15m) está activo.", kw: "weekend fin de semana" },
-      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protección", desc: "Consulta tu Protección de Novato (24h) o desactívala con /pvp para pelear ya.", kw: "novato newbie" },
+      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protección", desc: "Consulta tu Protección de Novato (3 días / 72h) o desactívala con /pvp para pelear ya.", kw: "novato newbie" },
       { cmd: "/raidtime  |  /horario", copy: "/raidtime", cat: "Horario PvP", desc: "Muestra si los raideos están abiertos o cerrados (Lun-Vie 15:00-23:00 CR / 06:00-14:00 JST, Sáb-Dom 24h; PvP abierto 24/7) y cuánto falta para el cambio.", kw: "horario raidtime raideo proteccion base pvp" },
       { cmd: "/mystats  |  /stats [player|dino]", copy: "/mystats", cat: "Rankings", desc: "Tus estadísticas personales y Rankings Top 10 de Kills PvP y Cazadores de Dinos.", kw: "stats ranking" },
       { cmd: "/topkills  |  /toppoints", copy: "/topkills", cat: "Rankings", desc: "Atajos directos al Top 10 de Kills PvP y al Top 10 de Jugadores más Ricos.", kw: "topkills toppoints" },
@@ -1291,7 +1291,7 @@ const CONTENT = {
       "No bloquear zonas de spawn ni abusar del borde de la Zona Segura.",
       "Todas las Cuevas de Artefacto, la Cueva de Mutagen (Hongos) y las Arenas de VALHALLA son zonas No-Build permanentes 24/7.",
       "PvP competitivo al 100%: vacilar y el pique sano SÍ se pueden, pero toxiquear, insultar o acosar está PROHIBIDO.",
-      "Protección de Novato 24h: si atacas primero a otro jugador o base, tu protección se cancela al instante.",
+      "Protección de Novato 3 días (72h): si atacas primero a otro jugador o base, tu protección se cancela al instante (las torretas de bases enemigas siempre infligen daño).",
       "Combat Tag 60s y Anti-Popcorn: tras daño PvP espera 60s para entrar a SafeZones; no se puede tirar loot durante raideos."
     ]
   },
@@ -1320,7 +1320,7 @@ const CONTENT = {
     startHead: "Start in 60 Seconds",
     startPill: "Step-by-Step Guide",
     startSteps: [
-      { k: "Step 1 · First Login", v: "Grab Your Kit & 24h Peace Shield", n: "Type /kit 1 in chat (works anywhere). You start with 24h Newbie Protection (/npp): nobody can kill or raid you, but attacking first or typing /pvp removes it. Remember: MAX 2 BASES PER TRIBE." },
+      { k: "Step 1 · First Login", v: "Grab Your Kit & 3-Day Peace Shield", n: "Type /kit 1 in chat (works anywhere). You start with 3 days (72h) of Newbie Protection (/npp): nobody can kill or raid you, but attacking first or typing /pvp removes it (enemy base turrets always deal full damage). Remember: MAX 2 BASES PER TRIBE." },
       { k: "Step 2 · Earn Points", v: "Play, /daily & Sell Resources", n: "Just playing earns points every 15m. Claim /daily every day, sell resources at Z-MARKET (/shopsell or 2x Hot Demand /demand) and compete in events (/event, /valhalla)." },
       { k: "Step 3 · Colored Domes", v: "What Every Bubble Means", n: "Obelisks (Blue, Green, Red) & Z-MARKET (Gold) = SAFE ZONES (no PvP, free-power benches & TPs; wait 60s after combat). Red Dome in open land = LIVE PVP EVENT. Giant rotating Dome (Wed Desert, Sat Swamp, Sun Ice) = VALHALLA." },
       { k: "Step 4 · Fair Play", v: "100% NO ADMIN ABUSE", n: "Zero favoritism: every admin command is logged live & publicly. Type /adminlog anytime to verify. Competitive PvP & friendly banter are encouraged; toxicity is banned." }
@@ -1332,7 +1332,7 @@ const CONTENT = {
       { k: "Taming & Breeding", v: "Taming x15 · 3x Mutations", n: "Hatch x80 · Mature x65 · Comfortable ~21m imprint · 3x boosted mutation chance." },
       { k: "Wild Dinos", v: "Max Wild Level 300", n: "Tek & Wyverns spawn up to wild level 380 (Ice Wyvern nests boosted)." },
       { k: "Tribe & Bases", v: "2Man · 1 Alliance · Max 2 Bases", n: "Max 2 players per tribe, 1 formal alliance and max 2 bases per tribe." },
-      { k: "Raid Schedule & Shields", v: "Raids Mon-Fri 15:00-23:00 CR · Weekends 24h", n: "Open-world PvP & events stay 24/7. Off-hours protect bases & unridden passive dinos (06:00-14:00 JST). No ORP (Alliances enabled) & 24h Newbie Shield (/npp · /raidtime)." },
+      { k: "Raid Schedule & Shields", v: "Raids Mon-Fri 15:00-23:00 CR · Weekends 24h", n: "Open-world PvP & events stay 24/7. Off-hours protect bases & unridden passive dinos (06:00-14:00 JST). No ORP (Alliances enabled) & 3-Day (72h) Newbie Shield (/npp · /raidtime)." },
       { k: "Quality of Life", v: "Cryo 150s · Crops x35 · Buffed Hives", n: "Infinite weight, Cryo Sickness cut to 150s, fast x35 crops, buffed player BeeHives (6 honey/2m w/ Rare Flower) & wireless generator." }
     ],
     marketHead: "Z-MARKET (Safe Zone), Shop & Elite Auctions",
@@ -1471,7 +1471,7 @@ const CONTENT = {
       { cmd: "/event  |  /evento", copy: "/event", cat: "Events", desc: "Check active world event, live GPS and time until next event.", kw: "event gps" },
       { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "PvP Events", desc: "View live Top 5 Kill Race leaderboard and prize pool.", kw: "killrace tournament" },
       { cmd: "/boost  |  /weekend", copy: "/boost", cat: "Events", desc: "Check if Weekend Boost (+25 bonus pts every 15m) is active.", kw: "weekend boost" },
-      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protection", desc: "Check 24h Newbie Protection time left or disable early with /pvp.", kw: "newbie protection" },
+      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protection", desc: "Check 3-Day (72h) Newbie Protection time left or disable early with /pvp.", kw: "newbie protection" },
       { cmd: "/raidtime  |  /horario", copy: "/raidtime", cat: "Raid Schedule", desc: "Shows live base raid status (Mon-Fri 15:00-23:00 CR / 06:00-14:00 JST, Weekends 24h; open-world PvP 24/7) and countdown to next switch.", kw: "raidtime schedule base protection pvp" },
       { cmd: "/mystats  |  /stats [player|dino]", copy: "/mystats", cat: "Leaderboards", desc: "View personal stats and Top 10 PvP Kills & Dino Hunter rankings.", kw: "stats ranking" },
       { cmd: "/topkills  |  /toppoints", copy: "/topkills", cat: "Leaderboards", desc: "Quick shortcuts to Top 10 PvP Kills & Top 10 Richest Players.", kw: "topkills toppoints" },
@@ -1494,7 +1494,7 @@ const CONTENT = {
       "No blocking player spawns or abusing the SafeZone border.",
       "All Artifact Caves, the Mutagen Cave (Mushroom Cave) and VALHALLA Arenas are permanent 24/7 No-Build zones.",
       "Competitive PvP 100%: friendly banter is welcome, but toxicity, insults, or personal harassment are BANNED.",
-      "24h Newbie Protection: attacking another player, tame, or base cancels your protection immediately.",
+      "3-Day (72h) Newbie Protection: attacking another player, tame, or base cancels your protection immediately (enemy base turrets always deal damage).",
       "60s Combat Tag & Anti-Popcorn: wait 60s after PvP to enter SafeZones; dropping loot is blocked during active raids."
     ]
   },
@@ -1523,7 +1523,7 @@ const CONTENT = {
     startHead: "60秒で始めるスタートガイド",
     startPill: "ステップ別ガイド",
     startSteps: [
-      { k: "ステップ1 · 初回ログイン", v: "初期キット受取＆24時間初心者保護", n: "チャットで /kit 1 と入力（マップどこでも使用可・20分ごとに自動チャージ・最大2回分ストック）。開始後24時間は初心者保護（/npp）が有効で攻撃やレイドを受けませんが、自分から攻撃するか /pvp を入力すると解除されます。1トライブ最大2拠点までです。" },
+      { k: "ステップ1 · 初回ログイン", v: "初期キット受取＆3日間（72h）初心者保護", n: "チャットで /kit 1 と入力（マップどこでも使用可・20分ごとに自動チャージ・最大2回分ストック）。開始後3日間（72時間）は初心者保護（/npp）が有効で攻撃やレイドを受けませんが、自分から攻撃するか /pvp を入力すると解除されます（敵拠点のタレットは通常通りダメージを受けます）。1トライブ最大2拠点までです。" },
       { k: "ステップ2 · ポイント獲得", v: "プレイ報酬・/daily・資源売却", n: "ログインしているだけで15分ごとにポイント獲得。毎日 /daily を受け取り、Z-MARKETで資源売却（/shopsell や2倍買取のホットデマンド /demand）やイベント参加（/event, /valhalla）で稼げます。" },
       { k: "ステップ3 · カラーバリアの意味", v: "各ドームの役割", n: "オベリスク（青・緑・赤）とZ-MARKET（金）＝セーフゾーン（PvP禁止・燃料不要の作業台＆無料TPあり・戦闘後は60秒待機）。フィールドの赤ドーム＝PvPイベント開催中。大型ローテーションドーム（水:砂漠・土:沼地・日:雪原）＝ヴァルハラ。" },
       { k: "ステップ4 · フェアプレイ", v: "100% 管理者不正ゼロ", n: "依怙贔屓なし：すべての管理者コマンドはリアルタイムで公開記録されます。いつでも /adminlog で確認可能。熱いPvPと健全な掛け合いは歓迎ですが、暴言・ハラスメントは厳禁です。" }
@@ -1535,7 +1535,7 @@ const CONTENT = {
       { k: "テイム・ブリーディング", v: "テイム x15 · 突然変異3倍", n: "孵化 x80 · 成長 x65 · 快適インプリント約21分間隔 · 突然変異率3倍ブースト。" },
       { k: "野生恐竜レベル", v: "野生最大 Lv.300", n: "Tek恐竜（全6種出現率アップ）とワイバーンは野生最大 Lv.380（アイスワイバーンの巣強化済）。" },
       { k: "トライブ・拠点制限", v: "2人トライブ · 最大2拠点", n: "1トライブ最大2名、1トライブ最大2拠点。タレット上限200基。" },
-      { k: "レイド時間＆保護", v: "平日 06:00-14:00 JST · 土日24時間レイド可", n: "フィールドPvP＆イベントは24時間有効。平日時間外は拠点と騎乗していない無抵抗恐竜を保護。ORP無効（同盟機能ON）＆初心者保護24h（/npp · /raidtime）。" },
+      { k: "レイド時間＆保護", v: "平日 06:00-14:00 JST · 土日24時間レイド可", n: "フィールドPvP＆イベントは24時間有効。平日時間外は拠点と騎乗していない無抵抗恐竜を保護。ORP無効（同盟機能ON）＆初心者保護3日間/72h（/npp · /raidtime）。" },
       { k: "快適機能", v: "クライオ酔い150秒 · 菜園x35 · 巣箱強化", n: "重量無限、クライオ酔い150秒短縮、菜園成長速度x35、巣箱ハチミツ生産強化（レアフラワー入りで2分毎+6）、ワイヤレス発電機対応。" }
     ],
     marketHead: "Z-MARKET（安全地帯）・ショップ・エリートオークション",
@@ -1674,7 +1674,7 @@ const CONTENT = {
       { cmd: "/event  |  /evento", copy: "/event", cat: "イベント", desc: "開催中のワールドイベント、GPS座標、次回までの残り時間を確認。", kw: "イベント 座標" },
       { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "PvPイベント", desc: "開催中のキルレース上位5名と賞金プールを表示。", kw: "キルレース 大会" },
       { cmd: "/boost  |  /weekend", copy: "/boost", cat: "イベント", desc: "週末ポイントブースト（15分ごとに+25pts）が有効か確認。", kw: "週末 ブースト" },
-      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "保護", desc: "24時間初心者保護の残り時間確認、または /pvp で早期解除。", kw: "初心者保護 シールド" },
+      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "保護", desc: "3日間（72h）初心者保護の残り時間確認、または /pvp で早期解除。", kw: "初心者保護 シールド" },
       { cmd: "/raidtime  |  /horario", copy: "/raidtime", cat: "レイド時間", desc: "現在の拠点レイド可否（平日06:00-14:00 JST / 土日24時間、フィールドPvPは常時有効）と次の切替までの残り時間を表示。", kw: "レイド時間 拠点保護 raidtime" },
       { cmd: "/mystats  |  /stats [player|dino]", copy: "/mystats", cat: "ランキング", desc: "個人戦績およびPvPキル・恐竜ハンターTop10ランキングを表示。", kw: "戦績 ランキング" },
       { cmd: "/topkills  |  /toppoints", copy: "/topkills", cat: "ランキング", desc: "PvPキルTop10・ポイント富豪Top10へのショートカット。", kw: "トップ キル ポイント" },
@@ -1697,7 +1697,7 @@ const CONTENT = {
       "リスポーン地点の封鎖、およびセーフゾーン境界線の悪用は禁止です。",
       "すべてのアーティファクト洞窟、変異原洞窟（キノコ洞窟）、ヴァルハラアリーナは24時間建築禁止エリアです。",
       "本気のPvPと健全な掛け合いは歓迎ですが、悪質な煽り、誹謗中傷、個人へのハラスメントは禁止です。",
-      "24時間初心者保護：他のプレイヤー・テイム恐竜・拠点へ自分から攻撃すると保護は即座に解除されます。",
+      "3日間（72h）初心者保護：他のプレイヤー・テイム恐竜・拠点へ自分から攻撃すると保護は即座に解除されます（敵拠点のタレットは常時ダメージを与えます）。",
       "60秒戦闘タグ＆ポップコーン防止：PvP戦闘後60秒はセーフゾーン入場不可。レイド中の意図的な物資投棄はブロックされます。"
     ]
   }
