@@ -522,6 +522,15 @@
       border: 1px solid rgba(230, 185, 106, 0.34);
     }
 
+    .shop-thumb.is-dino {
+      background: radial-gradient(circle at 50% 50%, rgba(230, 185, 106, 0.16), rgba(11, 10, 13, 0.72));
+    }
+
+    .shop-thumb.is-dino img,
+    .pack-chip.is-dino img {
+      filter: invert(0.94) sepia(0.38) saturate(1.55) hue-rotate(4deg) brightness(1.06) drop-shadow(0 0 6px rgba(230, 185, 106, 0.34));
+    }
+
     .shop-meta {
       min-width: 0;
       flex: 1;
@@ -1166,7 +1175,7 @@
         if (c.armor) tags.push(t.armorLbl(c.armor));
         if (c.quality) tags.push(t.qualLbl(c.quality));
         return `
-      <div class="pack-chip" title="${esc(nm)} (${esc(tags.join(' · '))})">
+      <div class="pack-chip${c.level ? ' is-dino' : ''}" title="${esc(nm)} (${esc(tags.join(' · '))})">
         ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(nm)}" loading="lazy">` : ""}
         <div class="pack-chip-txt">
           <div class="pack-chip-name">${esc(nm)}</div>
@@ -1184,7 +1193,7 @@
         return `
       <article class="shop-card is-kit">
         <div class="shop-card-top">
-          <div class="shop-thumb">
+          <div class="shop-thumb${(k.icon && k.icon.includes('character_bp')) ? ' is-dino' : ''}">
             <span class="shop-id-badge">KIT ${esc(k.id)}</span>
             ${k.icon ? `<img src="${esc(k.icon)}" alt="${esc(k[lang] || k.es)}" loading="lazy">` : ""}
           </div>
@@ -1232,7 +1241,7 @@
         return `
       <article class="shop-card">
         <div class="shop-card-top">
-          <div class="shop-thumb">
+          <div class="shop-thumb${it.type === 'dino' ? ' is-dino' : ''}">
             <span class="shop-id-badge">#${esc(it.id)}</span>
             ${it.icon ? `<img src="${esc(it.icon)}" alt="${esc(it[lang] || it.es)}" loading="lazy">` : ""}
           </div>
