@@ -1182,6 +1182,14 @@ const CONTENT = {
           "/tienda god: los 3 Titanes de Extinction (Desert, Forest e Ice Titan) por 3,000,000 pts c/u. Comen normalmente (no mueren de hambre) y se invocan en campo abierto fuera de Z-MARKET.",
           "Subasta (/subasta): reservada exclusivamente para eventos especiales de Astrocetus lanzados por el administrador. Demanda Caliente 2x cada 90m: /demanda y /demanda <lotes>."
         ]
+      },
+      {
+        title: "Casino Z-MARKET (/casino, /slot, /dados, /riesgo)",
+        items: [
+          "Solo dentro de Z-MARKET · Apuestas de 100 a 5,000 pts (cooldown 4s): escribe /casino para ver el menú y /jackpot para ver el bote acumulado.",
+          "Tragamonedas (/slot <apuesta>): símbolos [CRYO] [REX] [WYVERN] [GIGA] [TITAN] [777]. Pares pagan 1.2x (2x [777] = 3x), triples de 3x hasta 50x, y 3x [777] (1 en 8,000) rompe el Jackpot Progresivo (5% de cada tirada suma al bote; tras ganarse se renueva automáticamente a 15,000 pts base; apuesta mínima de 5,000 pts para el 100% y 24h de cooldown al ganador).",
+          "Dados (/dados <apuesta>): tirada 1–100 (57–94 = 2x · 95–99 = 3x · 100 exacto = 5x). Escalera de Riesgo (/riesgo <apuesta>): 5 pasos progresivos de 1.35x hasta 10x usando /subir o /retirar (auto-retiro a los 60s)."
+        ]
       }
     ],
     colorsTitle: "IDs de Colores Populares para /color <región 0-5> <ID> (clic para copiar)",
@@ -1283,6 +1291,7 @@ const CONTENT = {
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Mercado", desc: "Pinta tu dino montado en Z-MARKET (150 pts · GRATIS Top 3 Puntos).", kw: "pintar colores" },
       { cmd: "/nombre <NuevoNombre>", copy: "/nombre ", cat: "Mercado", desc: "Cambia el nombre de tu personaje dentro de Z-MARKET (500 pts · CD 30m).", kw: "nombre rename cambiar" },
       { cmd: "/demanda", copy: "/demanda", cat: "Mercado", desc: "Consulta la Demanda Caliente 2x (cada 90m) y entrega con /demanda <lotes>.", kw: "demand deliver" },
+      { cmd: "/casino  |  /jackpot  |  /slot <pts>  |  /dados <pts>  |  /riesgo <pts>", copy: "/casino", cat: "Mercado", desc: "Casino de Z-MARKET (100–5,000 pts): Slots con Jackpot Progresivo (base 15k, CD 24h al ganador), Dados 1–100 y Escalera /riesgo (/subir y /retirar).", kw: "casino slot girar dados dice riesgo risk jackpot" },
       { cmd: "/subasta", copy: "/subasta", cat: "Mercado", desc: "Subasta especial de Astrocetus (evento admin). Puja con /pujar <Pts> y reclama con /reclamar.", kw: "auction astrocetus pujar" },
       { cmd: "/daily", copy: "/daily", cat: "Eventos", desc: "Reclama tu recompensa diaria de racha (75 a 400 pts; bonos VIP).", kw: "diaria racha" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Evento", desc: "Mié/Sáb/Dom 19:00: tepea al perímetro de Valhalla, muestra Puntaje de Guerra o reclama Cryopod 450 / Chibi / Elemento.", kw: "valhalla boss guardian altares" },
@@ -1391,6 +1400,14 @@ const CONTENT = {
           "/shop god: all 3 Extinction Titans (Desert, Forest & Ice Titan) for 3,000,000 pts each. Feeding enabled (never starve) and spawned in open ground outside Z-MARKET.",
           "Auction (/auction): reserved exclusively for special admin-hosted Astrocetus events. 2x Hot Demand every 90m: /demand & /demand <batches>."
         ]
+      },
+      {
+        title: "Z-MARKET Casino (/casino, /slot, /dice, /risk)",
+        items: [
+          "Inside Z-MARKET only · 100–5,000 pts bets (4s cooldown): type /casino for the menu and /jackpot to check the live Progressive Pool.",
+          "ARK Slots (/slot <bet>): [CRYO] [REX] [WYVERN] [GIGA] [TITAN] [777]. Pairs pay 1.2x (2x [777] = 3x), triples 3x–50x, and 3x [777] (1 in 8,000) hits the Progressive Jackpot (5% of every spin feeds the pool; auto-reseeds to 15,000 pts base after every win; 5,000 pts bet for 100% pool + 24h winner cooldown).",
+          "Dice (/dice <bet>): roll 1–100 (57–94 = 2x · 95–99 = 3x · 100 = 5x). Risk Ladder (/risk <bet>): 5 steps from 1.35x up to 10x with /push or /cashout (60s auto-cashout protection)."
+        ]
       }
     ],
     colorsTitle: "Popular Color IDs for /color <region 0-5> <ID> (click to copy)",
@@ -1492,6 +1509,7 @@ const CONTENT = {
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Market", desc: "Paint mounted dino in Z-MARKET (150 pts · FREE for Top 3 Points).", kw: "paint colors" },
       { cmd: "/rename <NewName>", copy: "/rename ", cat: "Market", desc: "Change your survivor character name inside Z-MARKET (500 pts · 30m CD).", kw: "rename name survivor" },
       { cmd: "/demand", copy: "/demand", cat: "Market", desc: "Check 2x Hot Demand (every 90m) & turn in via /demand <batches>.", kw: "hot demand" },
+      { cmd: "/casino  |  /jackpot  |  /slot <pts>  |  /dice <pts>  |  /risk <pts>", copy: "/casino", cat: "Market", desc: "Z-MARKET Casino (100–5,000 pts): ARK Slots + Progressive Jackpot (15k base reseed, 24h winner CD), Dice 1–100 & Risk Ladder (/push, /cashout).", kw: "casino slot dice risk jackpot gamble" },
       { cmd: "/auction", copy: "/auction", cat: "Market", desc: "Special Astrocetus Auction (admin event). Bid with /bid <Pts> & claim with /claim.", kw: "auction astrocetus bid" },
       { cmd: "/daily", copy: "/daily", cat: "Events", desc: "Claim daily login streak reward (75 to 400 pts; VIP bonuses).", kw: "streak reward" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Event", desc: "Wed/Sat/Sun 19:00: teleport to Valhalla perimeter, view War Score or claim Lvl 450 Cryopod / Chibi / Element.", kw: "valhalla boss guardian altars" },
@@ -1600,6 +1618,14 @@ const CONTENT = {
           "3) 入札方法：5分以内にZ-MARKETへ移動し、/bid <ポイント> で入札（最低+500pts刻み）。上回られたポイントは即返還されます。",
           "4) 不正防止＆受取：最低2つの別トライブの入札が必要。入札ごとに残り30秒リセット（10..1カウントダウン）。連続重複なし、落札後すぐクライオ受取（満杯時は /claim）。"
         ]
+      },
+      {
+        title: "Z-MARKET カジノ（/casino・/slot・/dice・/risk）",
+        items: [
+          "Z-MARKET限定 · 賭け金100〜5,000 pts（クールダウン4秒）：/casino でメニュー確認、/jackpot で現在の賞金プールを確認できます。",
+          "スロット（/slot <賭け金>）：[CRYO] [REX] [WYVERN] [GIGA] [TITAN] [777]。ペア1.2倍（777ペア3倍）、3揃い3倍〜50倍、777×3（確率1/8,000）でプログレッシブジャックポット獲得（毎回転5%がプールへ加算・当選後は15,000 ptsへ自動補充・満額獲得は5,000 pts賭け・当選者は24時間クールダウン）。",
+          "ダイス（/dice <賭け金>）：1〜100の出目で57〜94は2倍・95〜99は3倍・100は5倍。リスクラダー（/risk <賭け金>）：/push と /cashout で1.35倍から最大10倍まで5段階チャレンジ（60秒自動確定保護あり）。"
+        ]
       }
     ],
     colorsTitle: "人気カラーID一覧 · /color <部位 0-5> <ID>（クリックでコピー）",
@@ -1694,6 +1720,7 @@ const CONTENT = {
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "マーケット", desc: "Z-MARKET内で騎乗中の恐竜をカラー変更（150pts・ポイントTop3は無料）。", kw: "色 ペイント カラー" },
       { cmd: "/rename <新しい名前>  |  /nombre", copy: "/rename ", cat: "マーケット", desc: "Z-MARKET内でサバイバーのキャラクター名を変更（500pts・CD30分・3〜18文字）。", kw: "名前 変更 リネーム サバイバー" },
       { cmd: "/demand  |  /deliver [数]  |  /demanda  |  /entregar", copy: "/demand", cat: "マーケット", desc: "2倍買取のホットデマンド確認＆納品（騎乗中恐竜のインベントリから直接納品可能）。", kw: "ホットデマンド 納品" },
+      { cmd: "/casino  |  /jackpot  |  /slot <pts>  |  /dice <pts>  |  /risk <pts>", copy: "/casino", cat: "マーケット", desc: "Z-MARKETカジノ（100〜5,000 pts）：ジャックポット付スロット（自動15k補充・当選者24h CD）、ダイス、5段階リスクラダー（/push・/cashout）。", kw: "カジノ スロット ダイス ジャックポット" },
       { cmd: "/auction  |  /auction list  |  /bid <Pts>  |  /claim", copy: "/auction list", cat: "マーケット", desc: "限定18種と優先度確認（/auction list）、投票（/auction）、入札（/bid）、Lv.450受取（/claim）。", kw: "オークション 入札 メイウィング" },
       { cmd: "/bounty [名前] [Pts]  |  /bounties", copy: "/bounty", cat: "PvP＆マーケット", desc: "懸賞金の確認・設定（最低500pts・キャンセルは /bounty cancel）。", kw: "懸賞金 バウンティ" },
       { cmd: "/daily", copy: "/daily", cat: "イベント", desc: "毎日ログイン連続ボーナスを受け取る（75〜400pts・VIP特典あり）。", kw: "デイリー 毎日" },
@@ -1778,7 +1805,8 @@ function classifyCommand(c) {
   if (s.includes("/shop") || s.includes("/tienda") || s.includes("/buy") || s.includes("/sell") ||
       s.includes("/kit") || s.includes("/points") || s.includes("/pagar") || s.includes("/pay") ||
       s.includes("/curar") || s.includes("/heal") || s.includes("/color") || s.includes("/demanda") ||
-      s.includes("/demand") || s.includes("/subasta") || s.includes("/auction")) return "economy";
+      s.includes("/demand") || s.includes("/subasta") || s.includes("/auction") ||
+      s.includes("/casino") || s.includes("/slot") || s.includes("/jackpot")) return "economy";
   if (s.includes("/valhalla") || s.includes("/event") || s.includes("/mutagen") || s.includes("/killrace") ||
       s.includes("/daily") || s.includes("/boost") || s.includes("/bounty") || s.includes("/mystats") ||
       s.includes("/topkills") || s.includes("/raidtime") || s.includes("/horario")) return "events";

@@ -140,6 +140,20 @@ window.PATCH_NOTES = [
             cmd: "/mercado"
           },
           {
+            tag: { es: "Recompensas", en: "Rewards", ja: "報酬強化" },
+            title: {
+              es: "Puntos por tiempo (100 pts/15m) y Racha Diaria (/daily hasta 3,000 pts)",
+              en: "Timed Points (100 pts/15m) & Daily Streak (/daily up to 3,000 pts)",
+              ja: "時間報酬（15分毎100 pts）＆デイリー報酬（最大3,000 pts）大幅アップ"
+            },
+            detail: {
+              es: "Subimos los puntos periódicos de 25 a 100 pts cada 15 minutos (400 pts/hora solo por jugar) y la racha diaria /daily de 500 pts (Día 1) hasta 3,000 pts (Día 7).",
+              en: "Timed points increased from 25 to 100 pts every 15 minutes (400 pts/hour just for playing), and /daily streak raised from 500 pts (Day 1) up to 3,000 pts (Day 7).",
+              ja: "15分ごとの時間報酬を25→100 pts（1時間400 pts）へ増量し、/daily 連続ログイン報酬も1日目500 ptsから7日目最大3,000 ptsへ強化しました。"
+            },
+            cmd: "/daily"
+          },
+          {
             tag: { es: "Cuevas", en: "Caves", ja: "洞窟" },
             title: {
               es: "Los 11 Artefactos de Ragnarok vendibles en /shopsell (A1–A11)",
@@ -152,6 +166,20 @@ window.PATCH_NOTES = [
               ja: "各洞窟のアーティファクトを1個1,800〜3,500 ptsで売却可能になりました。砂漠の迷宮（Life's Labyrinth）全4種コンプリートで10,000 pts獲得できます。"
             },
             cmd: "/shopsell"
+          },
+          {
+            tag: { es: "Casino", en: "Casino", ja: "カジノ" },
+            title: {
+              es: "Nuevo Casino Z-MARKET (/slot, /dados, /riesgo y Jackpot Progresivo)",
+              en: "New Z-MARKET Casino (/slot, /dice, /risk & Progressive Jackpot)",
+              ja: "新機能：Z-MARKETカジノ（/slot・/dice・/risk・プログレッシブジャックポット）"
+            },
+            detail: {
+              es: "Apuestas de 100 a 5,000 pts solo dentro de Z-MARKET (cooldown 4s): Tragamonedas ARK con Jackpot Progresivo (1 en 8,000, base automática de 15,000 pts, 5% de cada tirada suma al bote y 24h de cooldown al ganador), Dados 1–100 (hasta 5x) y Escalera de Riesgo 5 pasos (hasta 10x con /subir y /retirar).",
+              en: "100–5,000 pts bets inside Z-MARKET (4s cooldown): ARK Slots with Progressive Jackpot (1 in 8,000, auto-reseeds to 15,000 pts base, 5% per spin feeds the pool, 24h winner cooldown), Dice 1–100 (up to 5x) & 5-step Risk Ladder (up to 10x via /push & /cashout).",
+              ja: "Z-MARKET限定・賭け金100〜5,000 pts（クールダウン4秒）：プログレッシブジャックポット付きスロット（確率1/8,000・当選後は自動で15,000 ptsへ補充・当選者は24時間クールダウン）、ダイス1〜100（最大5倍）、5段階リスクラダー（/push と /cashout で最大10倍）を実装。"
+            },
+            cmd: "/casino"
           }
         ]
       },
@@ -239,23 +267,23 @@ window.PATCH_NOTES = [
               ja: "カテゴリ別ID統一＆タレット関連をショップから除外"
             },
             detail: {
-              es: "Todos los ítems ahora tienen prefijo claro: D (Dinos), S (Monturas), P (PvP), C (Consumibles), M (Materiales), T (Tecnología — Cryopod = T1), E (Élite) y G (Titanes). Se retiraron torretas y munición de torretas de /shop.",
-              en: "Every item now uses clear category prefixes: D (Dinos), S (Saddles), P (PvP), C (Consumables), M (Materials), T (Tech — Cryopod = T1), E (Elite) & G (Titans). Turrets and turret ammo were removed from /shop.",
-              ja: "全商品のIDをカテゴリ別に整理しました：D（恐竜）・S（サドル）・P（PvP）・C（消耗品）・M（素材）・T（Tek／クライオ=T1）・E（エリート）・G（タイタン）。タレット本体とタレット弾薬はショップから削除しました。"
+              es: "Todos los ítems ahora tienen prefijo claro: D (Dinos), S (Monturas), P (PvP), C (Consumibles + nuevo C14 Repelente de Insectos), M (Materiales + nuevo M12 1,000x Perlas Negras por 600 pts), T (Tecnología — Cryopod = T1), E (Élite) y G (Titanes). Se retiraron torretas/balas de /shop y Perlas Negras de /shopsell.",
+              en: "Every item now uses clear category prefixes: D (Dinos), S (Saddles), P (PvP), C (Consumables + new C14 Bug Repellant), M (Materials + new M12 1,000x Black Pearls for 600 pts), T (Tech — Cryopod = T1), E (Elite) & G (Titans). Turrets/ammo removed from /shop and Black Pearls removed from /shopsell.",
+              ja: "全商品のIDをカテゴリ別に統一：D（恐竜）・S（サドル）・P（PvP）・C（消耗品＋新C14虫除け）・M（素材＋新M12黒真珠1,000個 600 pts）・T（Tek／クライオ=T1）・E（エリート）・G（タイタン）。タレット関連を /shop から、黒真珠を /shopsell から除外しました。"
             },
             cmd: "/shop"
           },
           {
             tag: { es: "Dinos", en: "Dinos", ja: "恐竜強化" },
             title: {
-              es: "Dinos normales (D1–D15) subidos a Nivel 429 + Nuevo Giga D16",
-              en: "Regular shop dinos (D1–D15) raised to Level 429 + New Giga D16",
-              ja: "通常ショップ恐竜（D1〜D15）をLv.429へ引き上げ＋新ギガノトD16"
+              es: "Dinos normales (D1–D15) Nvl 429, farmeo más barato + Giga D16 y Argentavis D17",
+              en: "Shop dinos (D1–D15) Lvl 429, cheaper farmers + Giga D16 & Argentavis D17",
+              ja: "通常恐竜Lv.429・採取恐竜値下げ＋ギガノトD16＆アルゲンタヴィスD17追加"
             },
             detail: {
-              es: "Los dinos D1–D15 ahora salen Nivel 429 (equivalente a 300 salvaje + 129 de efectividad), castrados y con montura incluida entre 1,200 y 4,500 pts. Además se añade D16: Giganotosaurus Nivel 149 (100 + 49, castrado + montura) por 6,000 pts.",
-              en: "D1–D15 dinos now spawn at Level 429 (300 wild + 129 taming bonus), neutered with saddle included (1,200–4,500 pts). Added D16: Giganotosaurus Level 149 (100 + 49, neutered + saddle) for 6,000 pts.",
-              ja: "D1〜D15の恐竜がLv.429（野生300＋テイムボーナス129相当・去勢済・サドル付・1,200〜4,500 pts）になりました。さらに新枠D16としてLv.149ギガノトサウルス（去勢済・サドル付・6,000 pts）を追加。"
+              es: "Los dinos normales salen Nivel 429 (300 + 129 efectividad, castrados con montura). Bajamos los dinos de farmeo para nuevos jugadores (Ankylo, Doedicurus, Anglerfish y nuevo D17 Argentavis a 600 pts; Achatina/Abeja a 500 pts; Theri a 1,200 pts) y añadimos D16 Giganotosaurus Nivel 149 por 6,000 pts.",
+              en: "Regular dinos now spawn at Level 429 (300 + 129 taming bonus, neutered with saddle). Farming dinos lowered for new players (Ankylo, Doedicurus, Anglerfish & new D17 Argentavis at 600 pts; Achatina/Queen Bee 500 pts; Theri 1,200 pts) plus D16 Level 149 Giganotosaurus for 6,000 pts.",
+              ja: "通常恐竜がLv.429（去勢済・サドル付）に。新規向けに採取恐竜を大幅値下げ（アンキロ・ドエディ・アンコウ・新D17アルゲンタヴィス各600 pts、アフリカマイマイ／女王蜂500 pts、テリジノ1,200 pts）＆Lv.149ギガノトD16（6,000 pts）を追加。"
             },
             cmd: "/shop dinos"
           },
