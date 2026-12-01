@@ -1122,6 +1122,7 @@ const CONTENT = {
     footerCopy: "© @znewgen2026 · Todos los derechos reservados",
     nav: [
       { id: "home", label: "Inicio" },
+      { id: "systems", label: "Sistemas" },
       { id: "shop", label: "Tienda y Kits" },
       { id: "market", label: "Economía y Misiones" },
       { id: "events", label: "Eventos y Valhalla" },
@@ -1340,6 +1341,7 @@ const CONTENT = {
     footerCopy: "© @znewgen2026 · All rights reserved",
     nav: [
       { id: "home", label: "Home" },
+      { id: "systems", label: "Systems" },
       { id: "shop", label: "Shop & Kits" },
       { id: "market", label: "Economy & Missions" },
       { id: "events", label: "Events & Valhalla" },
@@ -1558,6 +1560,7 @@ const CONTENT = {
     footerCopy: "© @znewgen2026 · All rights reserved",
     nav: [
       { id: "home", label: "ホーム" },
+      { id: "systems", label: "システム" },
       { id: "shop", label: "ショップ＆キット" },
       { id: "market", label: "マーケット＆オークション" },
       { id: "events", label: "イベント＆ヴァルハラ" },
@@ -1966,7 +1969,8 @@ function render() {
       exploreHead: "Explorar el Servidor por Tema",
       explorePill: "Elige lo que necesitas",
       portals: [
-        { tab: "shop", eye: "Catálogo Visual (71 Packs + 4 Kits)", title: "Tienda, Kits y /buy en 1 Clic", desc: "Explora todos los dinos, monturas, packs PvP, consumibles, materiales, Tek y kits con sus imágenes, contenido exacto y selector de cantidad." },
+        { tab: "systems", eye: "Guía por Sistemas", title: "Base, Torretas, /balas Auto y PvP", desc: "Cómo /llenar nivela tus torretas equitativamente, /balas en modo toggle automático (180m), Catalejo Pro, Anti-Soak y más." },
+        { tab: "shop", eye: "Catálogo Visual (92 Packs + 4 Kits)", title: "Tienda, Kits y /buy en 1 Clic", desc: "Explora todos los dinos, monturas, packs PvP, consumibles, materiales, Tek y kits con sus imágenes, contenido exacto y selector de cantidad." },
         { tab: "market", eye: "Economía y Zona Segura", title: "Z-MARKET, Economía Dinámica y Misiones", desc: "Precios dinámicos, Contratos PvE 30k/día, Bounties 10k-25k, Radar PvP silencioso, Tienda Élite/GOD y 42 colores." },
         { tab: "events", eye: "Acción PvP", title: "Valhalla y Eventos cada 45m", desc: "Mega-evento Mié/Sáb/Dom 19:00, 6 Mini-Jefes rotativos, 3 Bóvedas simultáneas, KOTH y Cueva de Mutagen." },
         { tab: "biomes", eye: "Fauna Expandida", title: "Dinos DLC, Ice Wyvern y 6 Tek", desc: "Mapa exacto de dónde encontrar Fjordhawk, Shadowmane, Blood Wyvern (Cañón Sureste), Ice Wyvern y Tek." }
@@ -1992,7 +1996,8 @@ function render() {
       exploreHead: "Explore the Server by Topic",
       explorePill: "Jump to what you need",
       portals: [
-        { tab: "shop", eye: "Visual Catalog (71 Packs + 4 Kits)", title: "Shop, Kits & 1-Click /buy", desc: "Browse every dino, saddle, PvP pack, consumable, material, Tek item & kit with official icons, exact pack contents & live quantity copy." },
+        { tab: "systems", eye: "Systems Guide", title: "Base, Smart Turrets, Auto /craftarb & PvP", desc: "How /fill balances turrets evenly by lowest ammo first, /craftarb auto-toggle (180m), native Spyglass, Anti-Soak & more." },
+        { tab: "shop", eye: "Visual Catalog (92 Packs + 4 Kits)", title: "Shop, Kits & 1-Click /buy", desc: "Browse every dino, saddle, PvP pack, consumable, material, Tek item & kit with official icons, exact pack contents & live quantity copy." },
         { tab: "market", eye: "SafeZone & Economy", title: "Z-MARKET, 2x Demand & Auctions", desc: "0-fuel crafting benches, 2x Hot Demand, 18 Lvl 450 Elite species & 42-color dino picker." },
         { tab: "events", eye: "PvP Action", title: "Valhalla & 45m World Events", desc: "Wed/Sat/Sun 19:00 mega-event, 6 rotating Mini-Bosses, 3 Supply Vaults, KOTH & Mutagen Cave." },
         { tab: "biomes", eye: "Expanded Wildlife", title: "Wild DLC, Ice Wyvern & 6 Tek", desc: "Exact Ragnarok biomes for Fjordhawk, Shadowmane, Blood Wyvern (SE Canyon), Ice Wyvern & Tek." }
@@ -2018,7 +2023,8 @@ function render() {
       exploreHead: "テーマ別に詳しく見る",
       explorePill: "必要な情報へすぐ移動",
       portals: [
-        { tab: "shop", eye: "ビジュアルカタログ (71種 + 4キット)", title: "ショップ＆キット (/buy 1クリック)", desc: "全恐竜・サドル・PvPパック・消耗品・素材・Tek・キットの中身を画像付きで確認し、数量指定で /buy を即コピー。" },
+        { tab: "systems", eye: "機能別システムガイド", title: "拠点・均等補充 /fill・自動弾薬 /craftarb", desc: "弾の少ないタレットから均等補充する /fill、180m自動生産トグル /craftarb、高機能望遠鏡、アンチソーク等を分かりやすく解説。" },
+        { tab: "shop", eye: "ビジュアルカタログ (92種 + 4キット)", title: "ショップ＆キット (/buy 1クリック)", desc: "全恐竜・サドル・PvPパック・消耗品・素材・Tek・キットの中身を画像付きで確認し、数量指定で /buy を即コピー。" },
         { tab: "market", eye: "セーフゾーン＆経済", title: "Z-MARKET・2倍買取・オークション", desc: "燃料不要の設備、2倍ホットデマンド、Lv.450限定18種オークション、42色カラー選択。" },
         { tab: "events", eye: "PvPアクション", title: "ヴァルハラ＆45分ごとイベント", desc: "水土日19:00大型イベント、ミニボス6種、3か所同時金庫、KOTH、変異原洞窟。" },
         { tab: "biomes", eye: "拡張エコシステム", title: "DLC恐竜・アイスワイバーン・Tek6種", desc: "フィヨルドホーク、シャドウメイン、ブラッドワイバーン（南東キャニオン）、Tek恐竜の生息エリア一覧。" }
@@ -2043,6 +2049,147 @@ function render() {
         <span>${esc(uiText.searchNotice(query.trim()))}</span>
         <button class="copy-btn" onclick="query='';document.getElementById('searchInput').value='';render();">${esc(uiText.clearSearch)}</button>
       </div>`;
+  }
+
+  // 1.5 Organized Systems Guide (Systems & All & Search — zero internal plugin names)
+  const SYSTEMS_GUIDE = {
+    es: {
+      head: "Sistemas del Servidor por Categoría",
+      pill: "Guía Detallada",
+      cards: [
+        {
+          title: "Gestión de Base y Torretas Inteligentes",
+          items: [
+            "/llenar (/fill): reparte tu munición de forma EQUITATIVA entre tus torretas cercanas, priorizando siempre las que tienen MENOS balas para dejar todas niveladas al instante (respeta automáticamente 4 slots en Pesada = 6,000 balas y 1 slot en Tek = 5,000 fragmentos; bloqueado si hay enemigos cerca o raideo activo).",
+            "/balas (/craftarb): funciona como TOGGLE automático ON/OFF en un rango amplio de 180m. Mientras esté activado y haya Lingotes de Metal + Pólvora en tus Fabricators o Tek Replicators encendidos, el servidor sigue encolando balas ARB automáticamente cada 10s sin que tengas que repetir el comando.",
+            "Energía Inalámbrica (21m) + /apagar y /encender: tu generador de gasolina da luz sin cables a mesas y neveras (con protección anti-Stasis de 60s para que las Mesas Químicas nunca se apaguen solas). Usa /torretas on|off para encender/apagar torretas y /misdinos [nombre] para localizar dinos con GPS exacto."
+          ]
+        },
+        {
+          title: "Catalejo Pro, Cría, Tameo y Nivel Máximo",
+          items: [
+            "Catalejo Nativo (/spy): apunta con cualquier Catalejo vanilla para ver puntos base reales, mutaciones, torpor y comida exacta de cualquier dino sin descargar mods.",
+            "Tameo Pasivo Fluido (Crystal Wyverns 150–300): intervalo pasivo 0.15x y drenaje salvaje 10x para tamear Crystal Wyverns y pasivos limpiamente con Cristal Primigenio o cristal normal sin que se estanquen.",
+            "Progresión Ágil: Cryo Sickness exacto en 150s, mutaciones x3, cultivos x35, colmenas mejoradas (+3 miel cada 3 min) y /maxlevel en Z-MARKET (25,000 pts) para llevar al máximo de experiencia al dino tameado que montes."
+          ]
+        },
+        {
+          title: "Combate PvP, Raideos y Protección",
+          items: [
+            "Escudo de Novato 72h (/npp): 3 días de inmunidad PvP y de base al empezar (si atacas primero o escribes /pvp se desactiva).",
+            "Ventana de Raideo (/raidtime) + Anti-Soak: Lun–Vie 15:00–23:00 CR y Fin de Semana 24h. Fuera de horario, las torretas Pesadas/Tek aplican Anti-Soak (3 advertencias acumuladas 30m -> insta-eliminación 30m, incluso sin jinete).",
+            "Bounties Top 3 + Radar Silencioso (/bounty, /rastrear): recompensa automática sobre los 3 jugadores más ricos conectados (10k–25k pts) y radar sin aviso al objetivo (3 usos/día, 250 pts, protege a jugadores dentro de su base). Salir o cambiar de tribu aplica cooldown de 2h en eventos PvP y 24h para cobrar Bounties."
+          ]
+        },
+        {
+          title: "Economía Viva, Misiones, Casino y Transparencia",
+          items: [
+            "Mercado Vivo (/mercado, /shopsell): precios dinámicos, impuesto 3%–12%, Hora Dorada +40% cada 2h, Combo Trader y ventas ordenadas en /shopsell recursos (R1–R15) y /shopsell artefactos (A1–A11; Laberinto completo = 10,000 pts).",
+            "Ingresos Diarios: Contratos PvE (/misiones, ~30k–32k/día sin impuestos), Misiones PvP (/completar pvp, 10k–14k/día), racha /daily hasta 3,000 pts y 100 pts cada 15 min por jugar.",
+            "Casino Z-MARKET (/casino): /slot con Jackpot Progresivo (15,000 pts base automático + 24h CD al ganador), /dados (1–100 hasta 5x) y /riesgo (escalera 5 pasos hasta 10x). Rankings (/toppoints, /topkills) 100% de jugadores y registro público /adminlog."
+          ]
+        }
+      ]
+    },
+    en: {
+      head: "Server Systems by Category",
+      pill: "Detailed Guide",
+      cards: [
+        {
+          title: "Base Management & Smart Turrets",
+          items: [
+            "/fill (/llenar): distributes ammo EVENLY across nearby tribe turrets, always prioritizing turrets with the FEWEST bullets first so all turrets stay balanced (automatically enforces 4-slot Heavy = 6,000 ARB & 1-slot Tek = 5,000 Shards; blocked during raids or when enemies are nearby).",
+            "/craftarb (/balas): now works as an automatic ON/OFF TOGGLE with an expanded 180m range. While ON, whenever free Metal Ingots + Gunpowder exist in powered tribe Fabricators or Tek Replicators, the server keeps queuing ARB automatically every 10s.",
+            "Wireless Power (21m) + /off & /on: gasoline generators power nearby benches & fridges with zero cables (60s Stasis protection keeps Chemistry Benches running). Use /turrets on|off for bulk toggle and /mydinos [name] for exact GPS tracking."
+          ]
+        },
+        {
+          title: "Native Spyglass, Breeding, Taming & Max Level",
+          items: [
+            "Native Spyglass (/spy): aim any vanilla Spyglass to inspect exact wild/tamed stat points, mutations, torpor and food with zero client mods.",
+            "Smooth Passive Taming (Lvl 150–300 Crystal Wyverns): 0.15x passive interval and 10x wild food drain so Crystal Wyverns tame cleanly with both Primal Crystal and regular Crystal without stalling.",
+            "Fast Progression: exact 150s Cryo Sickness, 3x mutations, 35x crops, buffed BeeHives (+3 honey every 3m) and /maxlevel inside Z-MARKET (25,000 pts) to max-XP your mounted tribe dino."
+          ]
+        },
+        {
+          title: "PvP Combat, Raiding & Protection",
+          items: [
+            "72h Newbie Shield (/npp): 3 full days of PvP & base immunity for new players (forfeited if you attack first or type /pvp).",
+            "Raid Schedule (/raidtime) + Anti-Soak: Mon–Fri 15:00–23:00 UTC-6 & Weekend 24h. Outside raid hours, Heavy/Tek turrets enforce Anti-Soak (3 warnings persisted 30m -> 30m insta-kill flag, including riderless dinos).",
+            "Top 3 Auto Bounties + Silent Radar (/bounty, /track): automatic 10k–25k pts bounties on the Top 3 richest online players and silent tracking (3/day, 250 pts, base-safe protection). Leaving/switching tribes triggers 2h PvP event CD and 24h Bounty claim CD."
+          ]
+        },
+        {
+          title: "Living Economy, Missions, Casino & Transparency",
+          items: [
+            "Living Market (/market, /shopsell): dynamic supply/demand pricing, 3%–12% tax, +40% Golden Hour every 2h, Trader Combo, plus clean sell categories: /shopsell resources (R1–R15) & /shopsell artifacts (A1–A11; full Labyrinth = 10,000 pts).",
+            "Daily Income: Personal PvE Dino Contracts (/missions, ~30k–32k/day tax-free), Daily PvP Missions (/complete pvp, 10k–14k/day), /daily streak up to 3,000 pts, and 100 pts every 15m of playtime.",
+            "Z-MARKET Casino (/casino): /slot with Progressive Jackpot (auto-reseeds to 15,000 pts base + 24h winner CD), /dice (1–100 up to 5x) & /risk (5-step ladder up to 10x). Player-only rankings (/toppoints, /topkills) & public /adminlog."
+          ]
+        }
+      ]
+    },
+    ja: {
+      head: "カテゴリ別サーバーシステム解説",
+      pill: "詳細ガイド",
+      cards: [
+        {
+          title: "拠点管理＆スマートタレット",
+          items: [
+            "/fill（/llenar）：所持弾薬を近くのタレットへ均等補充します。常に残弾の少ないタレットを優先して自動でレベル合わせを行い、上限（ヘビー4枠=6,000発／Tek1枠=5,000シャード）も自動遵守します（敵接近・レイド中は無効）。",
+            "/craftarb（/balas）：180m広範囲の自動生産ON/OFFトグルに対応。ONにしている間、電源の入った旋盤・Tekレプリケーターに金属インゴット＋火薬があれば10秒ごとに自動でAR弾を生産キューへ追加します。",
+            "ワイヤレス発電（21m）＆/on・/off：配線不要で作業台や冷蔵庫へ給電（60秒Stasis保護で化学作業台の停止を防止）。/turrets on|off で一括切替、/mydinos [名前] で恐竜のGPS座標を確認できます。"
+          ]
+        },
+        {
+          title: "高機能望遠鏡・ブリーディング・手渡しテイム",
+          items: [
+            "ネイティブ望遠鏡（/spy）：バニラ望遠鏡で覗くだけで基礎ポイント・突然変異・昏睡値・空腹度をMOD不要で確認可能。",
+            "快適な手渡しテイム（Lv.150〜300クリスタルワイバーン）：手渡し間隔0.15倍＆野生空腹10倍により、プライマル／通常クリスタル両方で停止せずテイムできます。",
+            "快適な育成：クライオ酔い150秒、突然変異3倍、菜園35倍、ハチの巣強化（3分ごとに蜂蜜+3）、Z-MARKET限定 /maxlevel（25,000 pts）で騎乗恐竜の経験値を一瞬で最大に。"
+          ]
+        },
+        {
+          title: "PvP・レイド保護・バウンティ",
+          items: [
+            "72時間初心者シールド（/npp）：開始3日間のPvP＆拠点保護（先制攻撃または /pvp で解除）。",
+            "レイド時間（/raidtime）＆アンチソーク：平日15:00〜23:00 (UTC-6)・週末24時間。非レイド時間帯は警告3回累積（30分保持）で30分間即死ペナルティ。",
+            "上位3名自動バウンティ＆無通知レーダー（/bounty・/track）：資産上位3名に10k〜25k ptsの賞金、対象無通知のレーダー（1日3回・250 pts・拠点内保護あり）。トライブ脱退はイベント2h／賞金24h制限。"
+          ]
+        },
+        {
+          title: "動的経済・ミッション・カジノ・透明性",
+          items: [
+            "ライブ市場（/market・/shopsell）：需給価格変動、変動税率3〜12%、2時間ごとのゴールデンアワー+40%。売却は /shopsell resources（R1〜R15）と /shopsell artifacts（A1〜A11）に整理。",
+            "毎日稼げる報酬：PvE恐竜納品契約（/missions、約30k〜32k/日非課税）、PvPミッション（10k〜14k/日）、/daily 最大3,000 pts、15分毎の時間報酬100 pts。",
+            "Z-MARKETカジノ（/casino）：プログレッシブジャックポット付 /slot（15,000 pts自動補充・当選者24h CD）、/dice（最大5倍）、/risk（最大10倍）。公開ランキング（/toppoints・/topkills）は管理者自動除外＆/adminlog完全公開。"
+          ]
+        }
+      ]
+    }
+  }[lang];
+
+  if (show("systems")) {
+    const scards = SYSTEMS_GUIDE.cards.filter(c => matchesSearch(`${SYSTEMS_GUIDE.head} ${c.title} ${c.items.join(" ")}`));
+    if (scards.length) {
+      visibleSections++;
+      html += `
+        <section class="section-card">
+          <div class="section-head">
+            <h2>${esc(SYSTEMS_GUIDE.head)}</h2>
+            <span class="pill pill-sky">${esc(SYSTEMS_GUIDE.pill)}</span>
+          </div>
+          <div class="section-body">
+            <div class="grid-2">
+              ${scards.map(c => `
+                <div class="feature-box">
+                  <h3>${esc(c.title)}</h3>
+                  <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+          </div>
+        </section>`;
+    }
   }
 
   // 0. Quick Start (Home & All)

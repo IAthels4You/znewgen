@@ -223,16 +223,30 @@ window.PATCH_NOTES = [
           {
             tag: { es: "Bounty", en: "Bounty", ja: "賞金首" },
             title: {
-              es: "Bounties Automáticos sobre los Top 2 más ricos (10k–25k pts)",
-              en: "Automatic Bounties on Top 2 Richest Online Players (10k–25k pts)",
-              ja: "オンライン資産上位2名への自動バウンティ（10k〜25k pts）"
+              es: "Bounties Automáticos sobre los Top 3 más ricos (10k–25k pts)",
+              en: "Automatic Bounties on Top 3 Richest Online Players (10k–25k pts)",
+              ja: "オンライン資産上位3名への自動バウンティ（10k〜25k pts）"
             },
             detail: {
-              es: "Si estás entre los 2 jugadores más ricos conectados (>= 25,000 pts), se activa un Bounty de 10,000 a 25,000 pts (+10%/hora). Si sobrevives 2 horas, cobras un bono de supervivencia de +2,500 pts.",
-              en: "The Top 2 richest online players (>= 25,000 pts) receive an automatic 10,000–25,000 pts Bounty (+10%/hour). Surviving 2 hours awards a +2,500 pts survivor bonus.",
-              ja: "所持ポイント25,000以上のオンライン上位2名に自動で10,000〜25,000 ptsの賞金が掛かります（1時間ごとに+10%）。2時間生存すると+2,500 ptsの生存ボーナスを獲得できます。"
+              es: "Si estás entre los 3 jugadores más ricos conectados (>= 25,000 pts), se activa un Bounty de 10,000 a 25,000 pts (+10%/hora). Si sobrevives 2 horas, cobras un bono de supervivencia de +2,500 pts.",
+              en: "The Top 3 richest online players (>= 25,000 pts) receive an automatic 10,000–25,000 pts Bounty (+10%/hour). Surviving 2 hours awards a +2,500 pts survivor bonus.",
+              ja: "所持ポイント25,000以上のオンライン上位3名に自動で10,000〜25,000 ptsの賞金が掛かります（1時間ごとに+10%）。2時間生存すると+2,500 ptsの生存ボーナスを獲得できます。"
             },
             cmd: "/bounty"
+          },
+          {
+            tag: { es: "Prestigio PvP", en: "PvP Prestige", ja: "PvP栄誉" },
+            title: {
+              es: "Entrada Épica para el Top 3 PvP Kills + Recordatorio WANTED en morado gigante",
+              en: "Epic Arrival Banners for Top 3 PvP Killers + Periodic WANTED Reminders",
+              ja: "PvPキル上位3名の降臨バナー＆WANTED定期アナウンス（特大パープル表示）"
+            },
+            detail: {
+              es: "Cuando se conecta uno de los Top 3 asesinos PvP del servidor (/topkills), todo Ragnarok recibe un cartel morado gigante anunciando su llegada (con protección anti-spam de 30 min). Además, los Bounties WANTED activos se recuerdan en 1 cartel épico cada 25 min para mantener viva la cacería.",
+              en: "Whenever a Top 3 PvP Killer (/topkills) joins the server, all of Ragnarok gets a giant vivid-purple arrival banner announcing their entry (30m anti-spam cooldown). Active WANTED Bounties also send a single non-intrusive reminder banner every 25 min.",
+              ja: "PvPキルランキング上位3名（/topkills）がログインすると、サーバー全体へ特大パープルバナーで降臨を告知（30分連投防止）。さらにアクティブなWANTED賞金首も25分ごとに1枚のバナーで定期告知されます。"
+            },
+            cmd: "/topkills"
           },
           {
             tag: { es: "Radar", en: "Radar", ja: "レーダー" },
@@ -242,9 +256,9 @@ window.PATCH_NOTES = [
               ja: "Z-MARKET限定・無通知PvPレーダー（/track）"
             },
             detail: {
-              es: "3 usos al día por 250 pts. No avisa al objetivo, actualiza coordenadas cada 90s durante 15 min (o hasta que muera) y protege automáticamente a jugadores que estén dentro de su base (>= 3 estructuras de tribu).",
-              en: "3 uses/day for 250 pts. Sends zero alert to the target, refreshes every 90s for 15 min (or until death), and automatically protects players inside their own base (>= 3 tribe structures).",
-              ja: "1日3回・250 ptsで利用可能。対象に通知せず90秒ごとに15分間（または死亡まで）位置を更新します。拠点内（トライブ建造物3個以上）にいるプレイヤーは自動保護されます。"
+              es: "3 usos al día por 250 pts. No avisa al objetivo, actualiza coordenadas cada 20s durante 15 min (o hasta que muera) y protege automáticamente a jugadores que estén dentro de su base (>= 3 estructuras de tribu).",
+              en: "3 uses/day for 250 pts. Sends zero alert to the target, refreshes every 20s for 15 min (or until death), and automatically protects players inside their own base (>= 3 tribe structures).",
+              ja: "1日3回・250 ptsで利用可能。対象に通知せず20秒ごとに15分間（または死亡まで）位置を更新します。拠点内（トライブ建造物3個以上）にいるプレイヤーは自動保護されます。"
             },
             cmd: "/rastrear"
           }
@@ -339,6 +353,20 @@ window.PATCH_NOTES = [
               ja: "コマンドの重複を解消しました。/demand はホット需要専用、/complete はPvE（1|2|3）およびPvP（pvp）ミッション専用となります。"
             },
             cmd: "/demanda"
+          },
+          {
+            tag: { es: "Base QoL", en: "Base QoL", ja: "拠点QoL" },
+            title: {
+              es: "/balas (/craftarb) ahora es Toggle automático (180m) + /shopsell categorizado",
+              en: "/craftarb (/balas) is now an Auto-Craft Toggle (180m) + categorized /shopsell",
+              ja: "/craftarb（/balas）を180m自動生産トグル化＆/shopsellカテゴリ整理"
+            },
+            detail: {
+              es: "Activa /balas una vez para que tus Fabricators y Tek Replicators encendidos (hasta 180m) sigan encolando balas ARB automáticamente mientras tengan materiales (escribe /balas otra vez para apagar). Además, /shopsell ahora se divide limpiamente en /shopsell recursos (R1–R15) y /shopsell artefactos (A1–A11).",
+              en: "Toggle /craftarb ON once so powered tribe Fabricators & Tek Replicators (up to 180m) keep queuing ARB automatically while materials exist (type /craftarb again to stop). Also split /shopsell cleanly into /shopsell resources (R1–R15) and /shopsell artifacts (A1–A11).",
+              ja: "/craftarb を1回ONにするだけで、180m以内の稼働中旋盤・レプリケーターに素材がある限り自動でAR弾を生産キューへ追加し続けます（再入力でOFF）。また /shopsell を資源（R1〜R15）とアーティファクト（A1〜A11）に整理しました。"
+            },
+            cmd: "/balas"
           },
           {
             tag: { es: "Fix", en: "Fix", ja: "不具合修正" },
