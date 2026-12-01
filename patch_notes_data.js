@@ -343,6 +343,33 @@ window.PATCH_NOTES = [
           {
             tag: { es: "Fix", en: "Fix", ja: "不具合修正" },
             title: {
+              es: "Fix de tameo pasivo en Crystal Wyverns nivel 150–300",
+              en: "Fixed passive taming for Level 150–300 Crystal Wyverns",
+              ja: "Lv.150〜300 クリスタルワイバーンの手渡しテイム修正"
+            },
+            detail: {
+              es: "Ajustado el intervalo pasivo (0.15x) y drenaje de comida salvaje (10x) para que los Crystal Wyverns de nivel 150 hasta 300 se puedan tamear limpiamente tanto con Cristal Primigenio como con cristal normal sin que se estanquen ni pierdan progreso.",
+              en: "Tuned passive tame interval (0.15x) and wild food drain (10x) so Level 150–300 Crystal Wyverns tame smoothly with both Primal Crystal and regular Crystal without stalling or losing progress.",
+              ja: "手渡し間隔（0.15倍）と野生空腹倍率（10倍）を最適化し、Lv.150〜300のクリスタルワイバーンがプライマルクリスタル／通常クリスタル両方で進行が止まらずスムーズにテイムできるよう修正しました。"
+            }
+          },
+          {
+            tag: { es: "Rankings", en: "Rankings", ja: "ランキング" },
+            title: {
+              es: "Rankings públicos (/toppoints, /topkills) exclusivos para jugadores",
+              en: "Public rankings (/toppoints, /topkills) player-only",
+              ja: "公開ランキング（/toppoints・/topkills）から管理者アカウントを自動除外"
+            },
+            detail: {
+              es: "Las cuentas de administración quedan excluidas automáticamente de /toppoints, /topkills, /stats y Bounties automáticos para mantener rankings 100% limpios.",
+              en: "Admin accounts are now automatically excluded from /toppoints, /topkills, /stats and automatic Bounties to keep public rankings 100% fair.",
+              ja: "公開ランキングの公平性を保つため、管理者アカウントを /toppoints・/topkills・/stats・自動バウンティ対象から自動除外しました。"
+            },
+            cmd: "/toppoints"
+          },
+          {
+            tag: { es: "Fix", en: "Fix", ja: "不具合修正" },
+            title: {
               es: "Protección anti-apagado en Mesas Químicas inalámbricas",
               en: "Stasis grace window for wireless Chemistry Benches",
               ja: "ワイヤレス電源の化学作業台・自動停止防止"
