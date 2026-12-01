@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Z NEW GEN · Ragnarok PvP x15 [2Man]</title>
+<title>Z NEW GEN · Ragnarok PvP x15 [3Man]</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -31,11 +31,26 @@
     --amber: #e6825e;
     --amber-bg: rgba(230, 130, 94, 0.13);
     --radius: 20px;
-    --shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(230, 185, 106, 0.08) inset;
     --display: "Cinzel", "Noto Sans JP", Georgia, "Times New Roman", serif;
     --editorial: "Cormorant Garamond", "Noto Sans JP", Georgia, "Times New Roman", serif;
     --sans: "Plus Jakarta Sans", "Noto Sans JP", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  .card, .feature-box, .cmd-row {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease, background .22s ease;
+  }
+  .card:hover, .feature-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hi);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 28px rgba(230, 185, 106, 0.09);
+  }
+  .cmd-row:hover {
+    transform: translateX(3px);
+    border-color: var(--border-hi);
   }
 
   html[lang="ja"] .hero-sub,
@@ -1093,78 +1108,79 @@ const COLORS = [
 
 const CONTENT = {
   es: {
-    badge: "Ragnarok PvP x15 · 2Man · 100% NO ADMIN ABUSE (/adminlog)",
-    title: "Z NEW GEN · Ragnarok PvP x15 [2Man]",
-    sub: "Portal oficial del servidor. PvP competitivo justo donde el vacile sano suma y la toxicidad no tiene lugar. Máximo 2 bases por tribu, 1 alianza activa, Mercado con Subastas Élite, horario de raideo justo y eventos épicos.",
-    searchPh: "Buscar comandos, rates, dinos, biomas, reglas... (ej. /curar, subasta, novato, war score, valhalla)",
+    badge: "Ragnarok PvP x15 · 3Man · 100% NO ADMIN ABUSE (/adminlog)",
+    title: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
+    sub: "Portal oficial del servidor. PvP competitivo justo [3Man] sin alianzas, economía dinámica viva, Contratos PvE de ~30k/día, Bounties automáticos (10k–25k), Radar PvP silencioso, Tienda Élite/GOD y eventos épicos.",
+    searchPh: "Buscar comandos, rates, dinos, biomas, reglas... (ej. /misiones, /bounty, /rastrear, /llenar, /spy)",
     copy: "Copiar",
     copied: "Copiado",
     toastPrefix: "Copiado:",
     emptyTitle: "Sin resultados para tu búsqueda",
     emptySub: "Prueba otra palabra o presiona Esc para ver toda la guía.",
-    footerMotto: "Ragnarok PvP x15 · 2Man · PvP Competitivo · Transparencia Total",
+    footerMotto: "Ragnarok PvP x15 · 3Man · PvP Competitivo · Transparencia Total",
     footer: "Dentro del juego escribe /info para la guía modular, /dc para Discord y Web, o /en para inglés.",
     footerCopy: "© @znewgen2026 · Todos los derechos reservados",
     nav: [
       { id: "home", label: "Inicio" },
       { id: "shop", label: "Tienda y Kits" },
-      { id: "market", label: "Mercado y Subastas" },
+      { id: "market", label: "Economía y Misiones" },
       { id: "events", label: "Eventos y Valhalla" },
       { id: "biomes", label: "Dinos y Biomas" },
       { id: "commands", label: "Comandos" },
+      { id: "patches", label: "Parches" },
       { id: "all", label: "Ver Todo" }
     ],
     startHead: "Empieza en 60 Segundos",
     startPill: "Guía Paso a Paso",
     startSteps: [
-      { k: "Paso 1 · Al Entrar", v: "Saca tu Kit y tienes 3 Días de Paz", n: "Escribe /kit 1 en el chat (funciona en cualquier lado). Tienes 3 días (72h) de Protección de Novato (/npp): nadie puede matarte ni raidearte, pero si atacas tú primero o usas /pvp la pierdes (las torretas de bases enemigas siempre hacen daño). Recuerda: MÁXIMO 2 BASES POR TRIBU." },
-      { k: "Paso 2 · Gana Puntos", v: "Juega, /daily y Vende Recursos", n: "Solo por estar conectado ganas puntos cada 15 min. Reclama /daily cada día, vende recursos en Z-MARKET (/shopsell o Demanda Caliente /demanda que paga el doble) y compite en eventos (/event, /valhalla)." },
-      { k: "Paso 3 · Cúpulas de Colores", v: "Qué Significa Cada Burbuja", n: "Obeliscos (Azul, Verde, Rojo) y Z-MARKET (Dorada) = ZONAS SEGURAS (sin PvP, mesas y TPs sin combustible; tras combatir espera 60s). Cúpula Roja en campo abierto = EVENTO PVP ACTIVO. Cúpula gigante rotativa (Miércoles Desierto, Sábado Pantano, Domingo Hielo) = VALHALLA." },
-      { k: "Paso 4 · Juego Limpio", v: "100% NO ADMIN ABUSE", n: "Cero favoritismos: cada comando administrativo queda registrado y público en vivo. Escribe /adminlog cuando quieras para comprobarlo. Aquí el PvP y el vacile sano se promueven, pero toxiquear está prohibido." }
+      { k: "Paso 1 · Al Entrar", v: "Saca tus 3 Kits Gratis y 72h de Paz", n: "Escribe /kit 1, /kit 2 y /kit 3 (funcionan en todo el mapa). Tienes 3 días (72h) de Protección de Novato (/npp): nadie puede matarte ni raidearte, pero si atacas tú primero o usas /pvp la pierdes. Recuerda: 3Man, SIN alianzas y MÁXIMO 2 BASES POR TRIBU." },
+      { k: "Paso 2 · Gana 30k–55k/Día", v: "Contratos PvE, Misiones PvP y Bounties", n: "Escribe /misiones para ver tus 3 contratos diarios personales de dinos (~30,000 pts/día sin impuestos), /bounty para tus 2 misiones PvP (10k–14k) + Bounties a los más ricos (10k–25k), y /mercado para la Hora Dorada (+40%)." },
+      { k: "Paso 3 · Base Sin Farmeo Aburrido", v: "Generador Inalámbrico, /llenar y /spy", n: "Tu generador de gasolina da luz SIN CABLES en 21m (no-Tek). Equipa cualquier Catalejo para ver stats base y mutaciones, llena torretas en 1s con /llenar, encola balas con /balas y controla tus mesas con /apagar y /encender (nunca se apagan solas)." },
+      { k: "Paso 4 · Juego Limpio", v: "100% NO ADMIN ABUSE", n: "Cero favoritismos: cada comando administrativo queda público en vivo (/adminlog). En horario No-Raid hay Anti-Soak (3 avisos de 10s acumulados 30m = bandera 30m de insta-eliminación por torretas Pesadas/Tek)." }
     ],
-    ratesHead: "Rates y Formato del Servidor",
-    ratesPill: "PvP Competitivo · 2Man",
+    ratesHead: "Rates y Balance del Servidor",
+    ratesPill: "PvP Competitivo · 3Man",
     rates: [
-      { k: "Recolección y XP", v: "Farmeo x15 · XP x6", n: "Progresión ágil + caza salvaje con recompensas de puntos (Alfas, Wyverns, Gigas, Carchas, Titanosaur y Jefes de Cueva +40 Elemento)." },
+      { k: "Recolección y XP", v: "Farmeo x15 · XP x6 · Fortitud +8/nvl", n: "Progresión ágil + caza salvaje con puntos + +10 Mutagen por mob salvaje en Cueva de los Hongos." },
       { k: "Tameo y Crianza", v: "Tameo x15 · Mutaciones x3", n: "Incubación x80 · Maduración x65 · Impronta cómoda cada ~21 min · Probabilidad de mutación mejorada x3." },
-      { k: "Dinos Salvajes", v: "Máx. Nivel 300", n: "Tek y Wyvern hasta nivel 380 en estado salvaje (Ice Wyvern con nidos reforzados)." },
-      { k: "Tribu y Bases", v: "2Man · 1 Alianza · Máx. 2 Bases", n: "Máximo 2 jugadores por tribu, 1 alianza formal y máximo 2 bases por tribu." },
-      { k: "Protecciones y Raideos", v: "Raideo Lun-Vie 15:00-23:00 CR · Fin de Semana 24h", n: "PvP en mundo abierto y eventos 24/7. Fuera de horario (06:00-14:00 JST) las bases y dinos pasivos sin jinete quedan protegidos. Sin ORP (Alianzas activas) y Novato 3 días / 72h (/npp · /raidtime)." },
-      { k: "Comodidad", v: "Cryo 150s · Cultivos x35 · Colmenas x6", n: "Peso infinito, Cryo Sickness reducido a 150s, cultivos acelerados x35, colmenas mejoradas (6 miel c/2m con Flor Rara) y generador inalámbrico." }
+      { k: "Tribu y Torretas", v: "3Man · Sin Alianzas · 150 Torretas", n: "Máx. 3 jugadores por tribu, sin alianzas, máx. 2 bases. Torretas: Pesada 4 slots (6,000 ARB) y Tek 1 slot (5,000 Shards) sin afectar stacks globales (1,500 / 5,000)." },
+      { k: "Balance PvP de Dinos", v: "Shadowmane · Andrewsarchus · Velocidad", n: "Shadowmane resistencia 0.65 (+54% daño recibido). Andrewsarchus resistencia 0.75 (+33% daño recibido) y velocidad máx. 145%. Jugador 170% · Voladores 175%." },
+      { k: "Horarios y Anti-Soak", v: "Raideo Lun-Vie 15:00-23:00 CR · Fin de Semana 24h", n: "PvP abierto 24/7. Fuera de horario (/raidtime) las bases están protegidas y rige el Anti-Soak: 3 avisos de 10s (acumulados 30m) activan bandera de 30m de insta-eliminación por Pesadas/Tek. Salir de tribu: 2h eventos / 24h bounties." },
+      { k: "Comodidad QoL", v: "Cryo 150s · Cultivos x35 · Generador 21m", n: "Peso infinito, Cryo Sickness exacto en 150s, cultivos x35, colmenas mejoradas (+3 miel c/3m), generador de gasolina inalámbrico 21m y Catalejo Pro nativo." }
     ],
-    marketHead: "Z-MARKET (Zona Segura), Tienda y Subastas Élite",
+    marketHead: "Z-MARKET, Economía Dinámica, Misiones PvE/PvP y Tienda GOD",
     marketPill: "Corazón Económico",
     marketCards: [
       {
-        title: "Estaciones Públicas (0 Combustible)",
+        title: "Economía Viva y Banco del Mercado (/mercado)",
         items: [
-          "Tek Replicator, Forja Industrial, Mesa Química, Fabricator y Neveras siempre encendidos dentro de Z-MARKET.",
-          "Teleporters Tek públicos siempre activos en los Obeliscos con Escudo Anti-Secuestro TP (nadie de otra tribu puede arrastrarte a ti ni a tus dinos).",
-          "No almacenes objetos personales en las estaciones públicas."
+          "Precios dinámicos anti-abuso: lo que más se vende baja y lo menos vendido sube hasta +40% (revisa /mercado y /ventas).",
+          "Reserva del mercado (Saludable / Bajo / Crítico): impuestos dinámicos (3%–12%), Hora Dorada (+40% cada 2h), Combo de comerciante (hasta +10%), Racha diaria, Bonus REABASTECER (+20%) y premios diarios de Mecenas (600 / 300 / 150 pts).",
+          "Estaciones Tek públicas y TPs siempre encendidos en Z-MARKET y Obeliscos (0 combustible + Escudo Anti-Secuestro TP)."
         ]
       },
       {
-        title: "Tienda, Kits y Ventas",
+        title: "Contratos PvE Diarios Personales (~30,000 pts/día)",
         items: [
-          "/kit, /tienda pvp, /tienda consumibles, /tienda materiales y Cryopods (/buy 37) funcionan en cualquier lugar del mapa.",
-          "Dinos (Nivel 350 castrados en Cryopod + montura + 150 niveles), Monturas, Tek y /sell son exclusivos de Z-MARKET.",
-          "16 lotes rentables en /sell 100% farmeables en Ragnarok (Miel con colmenas mejoradas, 4 Vegetales de Huerto, Brebaje Médico, Enduro, Sopa Calien, Polímero Duro, Pasteles, Kibbles, Perlas Negras, Leche y Cuerno Deathworm)."
+          "Escribe /misiones para ver TUS 3 contratos diarios únicos (1 Tier 1 + 1 Tier 2 + 1 Tier 3) que suman ~30,000–32,000 pts/día SIN IMPUESTOS (+3,000 bonus al completar 3/3).",
+          "Ponte a pie junto a tu dino vacío (sin montura ni loot) en Z-MARKET y usa /completar <1|2|3|pvp> (requiere nivel base, adulto, +15m desde captura/cría; +15% extra si tiene Imprint >=50%).",
+          "Anti-abuso: los dinos de /tienda o /kit, castrados o ya entregados son rechazados automáticamente."
         ]
       },
       {
-        title: "Demanda Caliente (Paga el DOBLE cada 1h 30m)",
+        title: "Misiones PvP, Bounties Automáticos (10k–25k) y Radar (/rastrear)",
         items: [
-          "Cada 90 min el mercado pide un recurso de Ragnarok al doble de precio (60 min activa + 30 min pausa).",
-          "1) Escribe /demanda para ver qué pide. 2) Ve a Z-MARKET (incluso montado en tu dino con el loot encima) y escribe /entregar."
+          "Escribe /bounty para ver los Bounties automáticos sobre los Top 2 más ricos conectados (10,000 a 25,000 pts; sube +10%/h y paga +2,500 pts si sobreviven 2h) y tus 2 Misiones PvP diarias (10,000–14,000 pts c/u, pago automático al matar).",
+          "Radar PvP silencioso (/rastrear en Z-MARKET, 3 usos/día, 250 pts): fija un enemigo alejado de su base sin alertarlo y actualiza su zona cada 90s durante 15m (100% seguro: nunca revela jugadores cerca de sus estructuras).",
+          "Anti-exploit: salir o cambiar de tribu activa bloqueo de 2h en eventos PvP/KillRace y 24h para cobrar Bounties."
         ]
       },
       {
-        title: "Subastas Élite: Cómo Funcionan en 4 Pasos (Nvl 450 sin Castrar)",
+        title: "Tienda /tienda elite, /tienda god (Titanes) y Subasta Astrocetus",
         items: [
-          "1) ¿Qué se subasta? 18 especies exclusivas (Maewing, Rhyniognatha, Rock Drake, Magmasaur, Blood Crystal Wyvern, Carcha, Reaper, Giga, Gólem, Voidwyrm, Tuso y más). Escribe /subasta lista para ver los 18 dinos y cuáles tienen más prioridad para salir.",
-          "2) ¿Cómo se inicia? Escribe /subasta. Arranca cuando hay 4+ jugadores conectados y 3 votos (máx. 2 subastas cada 12 horas).",
-          "3) ¿Cómo pujo? Tienes 5 min para ir a Z-MARKET. Ya dentro, escribe /pujar <puntos> (sube mínimo +500 pts). Si alguien te supera, tus puntos se devuelven al instante.",
-          "4) Anti-abuso y entrega: Deben pujar mínimo 2 TRIBUS DISTINTAS; cada puja reinicia 30s (cuenta 10..1). Nunca repite dino seguido y el ganador recibe el Cryopod al instante (si tienes inventario lleno: /reclamar)."
+          "/tienda elite: 18 especies exclusivas Nvl 450 castradas (100,000 a 300,000 pts: Carcha, Rhynio, Reaper King, Giga, Rock Drake, Magmasaur, Voidwyrm, Noglin, Maewing y más).",
+          "/tienda god: los 3 Titanes de Extinction (Desert, Forest e Ice Titan) por 3,000,000 pts c/u. Comen normalmente (no mueren de hambre) y se invocan en campo abierto fuera de Z-MARKET.",
+          "Subasta (/subasta): reservada exclusivamente para eventos especiales de Astrocetus lanzados por el administrador. Demanda Caliente 2x cada 90m: /demanda y /demanda <lotes>."
         ]
       }
     ],
@@ -1239,135 +1255,141 @@ const CONTENT = {
       { title: "Centro y Praderas", items: ["Sinomacrops", "Tropeognathus", "Gasbags", "Shinehorn", "Bulbdog", "Dinos Tek"] },
       { title: "Redwoods y Pantano", items: ["Shadowmane", "Bloodstalker", "Dinopithecus", "Sinomacrops", "Gacha (ultra-raro en Redwoods)"] },
       { title: "Montañas, Highlands y Playas", items: ["Fjordhawk", "Tropeognathus", "Andrewsarchus", "Ravager", "Glowtail", "Featherlight", "6 Especies Tek (Rex, Stego, Raptor, Para, Trike, Quetz)"] },
-      { title: "Exclusivos de Subasta (/subasta lista)", items: ["Maewing & Rhyniognatha (NO están en tienda ni salvajes)", "Rock Drake, Magmasaur & Blood Crystal Wyvern (Nvl 450 sin castrar)", "Carcharodontosaurus, Reaper, Giga, Voidwyrm, Rock Elemental, Noglin, Tuso, Mosa y más"] }
+      { title: "Tienda Élite (/tienda elite) y GOD (/tienda god)", items: ["18 Dinos Nvl 450 (100k–300k pts): Carcha, Rhyniognatha, Reaper King, Giga, Rock Drake, Magmasaur, Blood Wyvern, Voidwyrm, Noglin, Astrodelphis, Maewing y más", "Tienda GOD (3M pts): Desert Titan, Forest Titan e Ice Titan (comen, invocar fuera de Z-MARKET)", "Subasta Especial (/subasta): Astrocetus (evento manual admin)"] }
     ],
-    cmdsHead: "Comandos de Jugador (Chat)",
+    cmdsHead: "Comandos de Jugador (1 Comando Limpio por Acción)",
     cmdsPill: "Clic en Copiar",
     commands: [
-      { cmd: "/info  |  /help  |  /ayuda", copy: "/info", cat: "Guía Modular", desc: "Menú limpio en pantalla con 9 secciones: /info pvp, base, tienda, mercado, subasta, eventos, valhalla, dinos, colores.", kw: "ayuda menu guia" },
-      { cmd: "/es  |  /espanol  |  /en  |  /english", copy: "/es", cat: "Idioma", desc: "Cambia tu idioma en todos los plugins (Español o Inglés).", kw: "idioma lenguaje" },
-      { cmd: "/dc  |  /discord  |  /web  |  /pagina", copy: "/dc", cat: "Comunidad", desc: "Muestra el enlace oficial de Discord y de esta Página Web.", kw: "discord web pagina" },
-      { cmd: "/groups  |  /grupos", copy: "/groups", cat: "Cuenta", desc: "Muestra tus grupos activos (Default, VIP, LangEN).", kw: "grupos rango vip" },
-      { cmd: "/points  |  /puntos", copy: "/points", cat: "Tienda", desc: "Consulta tu saldo actual de puntos.", kw: "puntos saldo" },
-      { cmd: "/kit  |  /kits  |  /kit <1-4>", copy: "/kit", cat: "Tienda (Global)", desc: "Kits 1 (Inicio + Ptero), 2 (Granja) y 3 (Doma) GRATIS + Kit 4 PvP en cualquier punto del mapa.", kw: "kits inicio starter gratis" },
-      { cmd: "/buykit <1-4> <Cant>  |  /comprarkit", copy: "/buykit 4 1", cat: "Tienda (Global)", desc: "Compra usos adicionales de cualquier kit usando puntos.", kw: "comprar kit comprarkit" },
-      { cmd: "/tienda <dinos|monturas|pvp|consumibles|materiales|tek>  |  /shop", copy: "/tienda materiales", cat: "Tienda", desc: "6 categorías claras. PvP, Consumibles, Materiales y Cryopods funcionan en todo el mapa; el resto en Z-MARKET.", kw: "shop catalogo comprar consumibles materiales metal cemento" },
-      { cmd: "/comprar <ID> [Cant]  |  /buy <ID> [Cant]", copy: "/comprar 37 5", cat: "Tienda", desc: "Compra artículos o dinos en Cryopod (ej. /comprar 37 5 para 5 Cryopods).", kw: "comprar buy" },
-      { cmd: "/buscar <palabra>  |  /shopfind", copy: "/buscar cryo", cat: "Tienda", desc: "Busca artículos o dinos en la tienda por palabra clave.", kw: "buscar tienda shopfind" },
-      { cmd: "/shopsell  |  /ventas  |  /vender <ID> [Cant]  |  /sell", copy: "/shopsell", cat: "Mercado", desc: "Ver catálogo y vender lotes de recursos por puntos dentro de Z-MARKET.", kw: "vender sell ventas" },
-      { cmd: "/trade 'Jug' <Pts>  |  /pagar  |  /pay", copy: "/pagar ", cat: "Economía", desc: "Transfiere puntos a otro jugador conectado dentro de Z-MARKET.", kw: "pay trade transferir" },
-      { cmd: "/curar  |  /curar pagar  |  /heal", copy: "/curar", cat: "Mercado", desc: "Cura al 100% tu dino montado y quita Cryo Sickness (CD 5h; pagar salta CD por 10,000 pts).", kw: "clinica heal" },
-      { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Mercado", desc: "Pinta tu dino montado en Z-MARKET (150 pts · GRATIS para Top 3 Puntos).", kw: "pintar colores" },
-      { cmd: "/nombre <NuevoNombre>  |  /rename", copy: "/nombre ", cat: "Mercado", desc: "Cambia el nombre de tu personaje dentro de Z-MARKET (500 pts · CD 30m · 3 a 18 caracteres).", kw: "nombre rename cambiar apodo personaje" },
-      { cmd: "/demanda  |  /entregar [lotes]  |  /demand  |  /deliver", copy: "/demanda", cat: "Mercado", desc: "Consulta y entrega el material de Demanda Caliente 2x (acepta ítems directo del inventario de tu dino montado).", kw: "demand deliver" },
-      { cmd: "/subasta  |  /subasta lista  |  /pujar <Pts>  |  /reclamar", copy: "/subasta lista", cat: "Mercado", desc: "Mira los 18 dinos y su prioridad (/subasta lista), vota (/subasta), puja (/pujar) y reclama tu Cryopod 450 (/reclamar).", kw: "auction list bid claim maewing" },
-      { cmd: "/bounty [Jug] [Pts]  |  /bounties  |  /recompensa", copy: "/bounty", cat: "PvP & Mercado", desc: "Pon o consulta recompensas permanentes (mín. 500 pts; cancelar propia: /bounty cancelar).", kw: "recompensa caza" },
+      { cmd: "/info", copy: "/info", cat: "Guía", desc: "Menú interactivo en pantalla con 11 secciones (/info pvp, base, spy, tienda, mercado, misiones, subasta, eventos, valhalla, dinos, colores).", kw: "ayuda menu guia" },
+      { cmd: "/es  /en", copy: "/es", cat: "Idioma", desc: "Cambia tu idioma en todos los plugins (Español o Inglés).", kw: "idioma lenguaje" },
+      { cmd: "/dc", copy: "/dc", cat: "Comunidad", desc: "Muestra el enlace oficial de Discord y de esta Página Web.", kw: "discord web pagina" },
+      { cmd: "/grupos", copy: "/grupos", cat: "Cuenta", desc: "Muestra tus grupos y rangos activos (Default, VIP, LangEN).", kw: "grupos rango vip" },
+      { cmd: "/puntos", copy: "/puntos", cat: "Tienda", desc: "Consulta tu saldo actual de puntos.", kw: "puntos saldo" },
+      { cmd: "/kit <1-4>", copy: "/kit 1", cat: "Tienda (Global)", desc: "Kits 1 (Inicio + Ptero), 2 (Granja) y 3 (Doma) GRATIS + Kit 4 PvP en todo el mapa.", kw: "kits inicio starter gratis" },
+      { cmd: "/comprarkit <1-4> <Cant>", copy: "/comprarkit 4 1", cat: "Tienda (Global)", desc: "Compra usos adicionales de cualquier kit usando puntos.", kw: "comprar kit" },
+      { cmd: "/tienda <categoria>", copy: "/tienda elite", cat: "Tienda", desc: "Categorías: dinos, monturas, pvp, consumibles, materiales, tek, elite (Nvl 450) y god (Titanes 3M).", kw: "shop catalogo elite god titanes" },
+      { cmd: "/comprar <ID> [Cant]", copy: "/comprar T1 5", cat: "Tienda", desc: "Compra artículos o dinos en Cryopod (PvP, Consumibles, Materiales y Cryos funcionan en todo el mapa).", kw: "comprar buy" },
+      { cmd: "/buscar <palabra>", copy: "/buscar cryo", cat: "Tienda", desc: "Busca artículos o dinos en la tienda por palabra clave.", kw: "buscar tienda" },
+      { cmd: "/ventas", copy: "/ventas", cat: "Economía", desc: "Catálogo de venta con precios dinámicos, etiquetas de Hora Dorada (+40%) y REABASTECER (+20%).", kw: "vender sell ventas" },
+      { cmd: "/vender <ID> [Cant]", copy: "/vender 1 1", cat: "Economía", desc: "Vende lotes de recursos en Z-MARKET acumulando Combo (+10%) y Racha diaria.", kw: "vender sell" },
+      { cmd: "/mercado", copy: "/mercado", cat: "Economía", desc: "Estado del Banco de Z-MARKET (Saludable/Bajo/Crítico), impuestos, Hora Dorada, tu combo y Top Mecenas.", kw: "mercado banco reserva impuestos" },
+      { cmd: "/misiones", copy: "/misiones", cat: "Misiones PvE", desc: "Tus 3 Contratos PvE diarios personales de entrega de dinos (~30,000–32,000 pts/día sin impuestos).", kw: "misiones contratos dinos 30k" },
+      { cmd: "/completar <1|2|3|pvp>", copy: "/completar 1", cat: "Misiones PvE", desc: "Entrega tu dino vacío (sin montura/loot) a pie dentro de Z-MARKET (confirma con /completar <n> confirmar).", kw: "entregar dino contrato" },
+      { cmd: "/bounty", copy: "/bounty", cat: "PvP & Bounties", desc: "Bounties automáticos a los Top 2 más ricos (10,000–25,000 pts) y tus 2 Misiones PvP diarias (10k–14k pts).", kw: "bounty recompensa caza pvp" },
+      { cmd: "/rastrear", copy: "/rastrear", cat: "PvP & Bounties", desc: "Radar PvP silencioso en Z-MARKET (3/día, 250 pts): rastrea un enemigo fuera de su base cada 90s por 15m.", kw: "rastrear radar track buscar enemigo" },
+      { cmd: "/pagar <Jugador> <Pts>", copy: "/pagar ", cat: "Economía", desc: "Transfiere puntos a otro jugador conectado dentro de Z-MARKET.", kw: "pay trade transferir" },
+      { cmd: "/curar", copy: "/curar", cat: "Mercado", desc: "Cura al 100% tu dino montado y quita Cryo Sickness (CD 5h; /curar pagar salta CD por 10k pts).", kw: "clinica heal" },
+      { cmd: "/maxlevel", copy: "/maxlevel", cat: "Mercado", desc: "Desbloquea al instante el nivel MAXIMO de XP de tu dino tameado montado en Z-MARKET (25,000 pts; no aplica a Titanes).", kw: "maxlevel subirnivel nivel xp dino" },
+      { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Mercado", desc: "Pinta tu dino montado en Z-MARKET (150 pts · GRATIS Top 3 Puntos).", kw: "pintar colores" },
+      { cmd: "/nombre <NuevoNombre>", copy: "/nombre ", cat: "Mercado", desc: "Cambia el nombre de tu personaje dentro de Z-MARKET (500 pts · CD 30m).", kw: "nombre rename cambiar" },
+      { cmd: "/demanda", copy: "/demanda", cat: "Mercado", desc: "Consulta la Demanda Caliente 2x (cada 90m) y entrega con /demanda <lotes>.", kw: "demand deliver" },
+      { cmd: "/subasta", copy: "/subasta", cat: "Mercado", desc: "Subasta especial de Astrocetus (evento admin). Puja con /pujar <Pts> y reclama con /reclamar.", kw: "auction astrocetus pujar" },
       { cmd: "/daily", copy: "/daily", cat: "Eventos", desc: "Reclama tu recompensa diaria de racha (75 a 400 pts; bonos VIP).", kw: "diaria racha" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Evento", desc: "Mié/Sáb/Dom 19:00: tepea al perímetro de Valhalla, muestra Puntaje de Guerra o reclama Cryopod 450 / Chibi / Elemento.", kw: "valhalla boss guardian altares" },
-      { cmd: "/mutagen", copy: "/mutagen", cat: "Cueva PvP", desc: "Cueva de Mutagen (Cueva de los Hongos): muestra Bulbos activos (3 a 5 Mutagen c/u, respawn 45m) y entradas GPS.", kw: "mutagen hongos cueva bulbos" },
-      { cmd: "/event  |  /evento", copy: "/event", cat: "Eventos", desc: "Consulta evento mundial activo, GPS en vivo y minutos para el próximo.", kw: "evento gps" },
-      { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "Eventos PvP", desc: "Muestra el Top 5 en vivo de la Racha de Kills PvP y el premio en juego.", kw: "racha kills torneo" },
-      { cmd: "/boost  |  /weekend", copy: "/boost", cat: "Eventos", desc: "Consulta si el Bono de Fin de Semana (+25 pts cada 15m) está activo.", kw: "weekend fin de semana" },
-      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protección", desc: "Consulta tu Protección de Novato (3 días / 72h) o desactívala con /pvp para pelear ya.", kw: "novato newbie" },
-      { cmd: "/raidtime  |  /horario", copy: "/raidtime", cat: "Horario PvP", desc: "Muestra si los raideos están abiertos o cerrados (Lun-Vie 15:00-23:00 CR / 06:00-14:00 JST, Sáb-Dom 24h; PvP abierto 24/7) y cuánto falta para el cambio.", kw: "horario raidtime raideo proteccion base pvp" },
-      { cmd: "/mystats  |  /stats [player|dino]", copy: "/mystats", cat: "Rankings", desc: "Tus estadísticas personales y Rankings Top 10 de Kills PvP y Cazadores de Dinos.", kw: "stats ranking" },
-      { cmd: "/topkills  |  /toppoints", copy: "/topkills", cat: "Rankings", desc: "Atajos directos al Top 10 de Kills PvP y al Top 10 de Jugadores más Ricos.", kw: "topkills toppoints" },
-      { cmd: "/musica [1-14|on|off]  |  /sonido [on|off]", copy: "/musica", cat: "Audio (Nativo)", desc: "14 temas oficiales de ARK (música tranquila en Z-MARKET y combate épico en VALHALLA) o silencia alertas (/music, /sound).", kw: "musica sonido audio jukebox" },
-      { cmd: "/llenar [arb|tek|estado]  |  /fill [arb|tek|status]", copy: "/llenar", cat: "Utilidad Base", desc: "Reparte equitativamente tus balas ARB y Fragmentos de Elemento entre las torretas Auto, Heavy y Tek de tu tribu cercanas (bloqueado en raideo o con enemigos cerca).", kw: "torretas balas llenar fill arb tek shards" },
-      { cmd: "/torretas [on|off|range|target|warn]  |  /turrets", copy: "/torretas", cat: "Utilidad Base", desc: "Configura en 1 clic rango (bajo/medio/alto), objetivo (todos/tameados/jugadores/montados) o encendido de tus torretas cercanas (bloqueado en raideo).", kw: "torretas turrets rango objetivo" },
-      { cmd: "/apagar [todo]  |  /encender  |  /off  |  /on", copy: "/apagar", cat: "Utilidad Base", desc: "Apaga o enciende de golpe tus estaciones ruidosas cercanas (Mesa Química, Fabricator, Fragua, Grinder, Cooker y Replicator) sin tocar generadores ni torretas.", kw: "apagar encender ruido quimica fabricator fragua" },
-      { cmd: "/balas [max]  |  /craftarb [max]", copy: "/balas", cat: "Utilidad Base", desc: "Encola la fabricación de balas pesadas (ARB) dentro de tus Fabricators y Replicadores Tek encendidos para que se fabriquen a su velocidad normal sin abrir mesa por mesa.", kw: "balas arb craftarb fabricator replicador polvora metal cola" },
-      { cmd: "/misdinos [nombre|pag]  |  /mydinos", copy: "/misdinos", cat: "Utilidad Base", desc: "Localizador paginado (10/pág) con filtro por nombre o especie que muestra el GPS exacto y distancia de los dinos vivos de tu tribu.", kw: "misdinos mydinos buscar localizar gps" },
-      { cmd: "/spy [on|off]  |  /catalejo", copy: "/spy", cat: "Utilidad Base", desc: "Catalejo Pro nativo: equipa tu Catalejo normal y apunta a un dino (o usa /spy) para ver puntos base de stats, vida, torpor, comida, daño y mutaciones.", kw: "spy catalejo spyglass stats puntos mutaciones" },
-      { cmd: "/tips [on|off]  |  /anuncios", copy: "/tips off", cat: "Utilidad", desc: "Silencia o reactiva los consejos periódicos en pantalla (Eventos y Valhalla siguen activos).", kw: "tips anuncios silenciar consejos" },
-      { cmd: "/die", copy: "/die", cat: "Utilidad", desc: "Destrabe / anti-jaula global (10s espera, funciona incluso dormido o esposado).", kw: "suicidio atascado" },
-      { cmd: "/adminlog  |  /adminlogs", copy: "/adminlog", cat: "Transparencia", desc: "Muestra los últimos 10 comandos administrativos ejecutados en el servidor.", kw: "transparencia logs" }
+      { cmd: "/mutagen", copy: "/mutagen", cat: "Cueva PvP", desc: "Cueva de los Hongos: muestra Bulbos activos (respawn 45m) y recuerda que cada mob salvaje da +10 Mutagen.", kw: "mutagen hongos cueva bulbos" },
+      { cmd: "/evento", copy: "/evento", cat: "Eventos", desc: "Consulta evento mundial activo, GPS en vivo y minutos para el próximo.", kw: "evento gps" },
+      { cmd: "/racha", copy: "/racha", cat: "Eventos PvP", desc: "Muestra el Top 5 en vivo del torneo KillRace PvP y el premio en juego.", kw: "racha kills torneo killrace" },
+      { cmd: "/boost", copy: "/boost", cat: "Eventos", desc: "Consulta si el Bono de Fin de Semana (+25 pts cada 15m) está activo.", kw: "weekend fin de semana" },
+      { cmd: "/npp", copy: "/npp", cat: "Protección", desc: "Consulta tu Escudo de Novato (72h) o desactívalo con /pvp para pelear ya.", kw: "novato newbie" },
+      { cmd: "/raidtime", copy: "/raidtime", cat: "Horario PvP", desc: "Reloj en vivo de raideos (Lun-Vie 15:00-23:00 CR, Sáb-Dom 24h; Anti-Soak activo en No-Raid).", kw: "horario raidtime raideo antisoak" },
+      { cmd: "/llenar [arb|tek|estado]", copy: "/llenar", cat: "Utilidad Base", desc: "Reparte balas ARB y Fragmentos equitativamente en torretas cercanas (4 slots Pesada / 1 slot Tek).", kw: "torretas balas llenar fill arb tek" },
+      { cmd: "/torretas <on|off|range|target|warn>", copy: "/torretas", cat: "Utilidad Base", desc: "Configura en lote rango, objetivo, aviso o encendido de tus torretas cercanas.", kw: "torretas turrets rango objetivo" },
+      { cmd: "/apagar [todo]  /encender", copy: "/apagar", cat: "Utilidad Base", desc: "Control 100% manual de estaciones ruidosas (Química, Fab, Fragua, Grinder, Cooker, Replicator). Nunca se apagan solas.", kw: "apagar encender off on quimica fabricator fragua" },
+      { cmd: "/balas [max]", copy: "/balas", cat: "Utilidad Base", desc: "Encola todas las balas ARB posibles en tus Fabricators y Replicadores Tek encendidos.", kw: "balas arb craftarb fabricator replicador" },
+      { cmd: "/misdinos [nombre|pag]", copy: "/misdinos", cat: "Utilidad Base", desc: "Localizador paginado con GPS exacto y distancia de todos los dinos vivos de tu tribu.", kw: "misdinos buscar localizar gps" },
+      { cmd: "/spy [on|off]", copy: "/spy", cat: "Utilidad Base", desc: "Catalejo Pro nativo (activo por defecto): apunta a un dino para ver stats base, torpor y mutaciones.", kw: "spy catalejo spyglass stats mutaciones" },
+      { cmd: "/mystats", copy: "/mystats", cat: "Estadísticas", desc: "Tus estadísticas personales en el servidor (también /stats, /topkills y /toppoints dentro del juego).", kw: "stats ranking" },
+      { cmd: "/musica  /sonido", copy: "/musica", cat: "Audio", desc: "14 temas oficiales de ARK o silencia alertas de eventos.", kw: "musica sonido audio" },
+      { cmd: "/tips off", copy: "/tips off", cat: "Utilidad", desc: "Silencia o reactiva los consejos periódicos en pantalla.", kw: "tips anuncios silenciar" },
+      { cmd: "/die", copy: "/die", cat: "Utilidad", desc: "Destrabe / anti-jaula global (10s espera, funciona dormido o esposado).", kw: "suicidio atascado" },
+      { cmd: "/adminlog", copy: "/adminlog", cat: "Transparencia", desc: "Muestra los últimos 10 comandos administrativos ejecutados en el servidor.", kw: "transparencia logs" }
     ],
     rulesHead: "Reglas Básicas y Protecciones PvP",
     rulesPill: "Juego Limpio",
     rules: [
       "Prohibido el uso de hacks, exploits, mesheo o dupes (tolerancia cero).",
-      "Respetar el límite de 2 jugadores por tribu (2Man), máximo 1 alianza formal y MÁXIMO 2 BASES POR TRIBU.",
-      "No bloquear zonas de spawn ni abusar del borde de la Zona Segura.",
+      "Respetar el límite de 3 jugadores por tribu (3Man), SIN alianzas y MÁXIMO 2 BASES POR TRIBU.",
+      "Anti-Soak No-Raid: tanquear torretas Pesadas/Tek fuera de horario de raid acumula 3 avisos (30 min) y activa 30 min de insta-eliminación (jugador + dino).",
+      "Salir o cambiar de tribu activa bloqueo anti-exploit de 2h en eventos PvP/KillRace y 24h para cobrar Bounties.",
       "Todas las Cuevas de Artefacto, la Cueva de Mutagen (Hongos) y las Arenas de VALHALLA son zonas No-Build permanentes 24/7.",
       "PvP competitivo al 100%: vacilar y el pique sano SÍ se pueden, pero toxiquear, insultar o acosar está PROHIBIDO.",
-      "Protección de Novato 3 días (72h): si atacas primero a otro jugador o base, tu protección se cancela al instante (las torretas de bases enemigas siempre infligen daño).",
-      "Combat Tag 60s y Anti-Popcorn: tras daño PvP espera 60s para entrar a SafeZones; no se puede tirar loot durante raideos."
+      "Protección de Novato 72h (/npp), Combat Tag 60s y Anti-Popcorn activos."
     ]
   },
   en: {
-    badge: "Ragnarok PvP x15 · 2Man · 100% NO ADMIN ABUSE (/adminlog)",
-    title: "Z NEW GEN · Ragnarok PvP x15 [2Man]",
-    sub: "Official server portal. Fair competitive PvP where friendly banter thrives and toxicity has no place. Max 2 bases per tribe, 1 active alliance, live Market with Elite Auctions, fair raid schedule & weekly mega-events.",
-    searchPh: "Search commands, rates, dinos, biomes, rules... (e.g. /heal, auction, newbie, war score, valhalla)",
+    badge: "Ragnarok PvP x15 · 3Man · 100% NO ADMIN ABUSE (/adminlog)",
+    title: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
+    sub: "Official server portal. Fair competitive [3Man] PvP with no alliances, live dynamic economy, ~30k/day personal PvE Contracts, automatic Bounties (10k–25k), silent PvP Radar, Elite/GOD Shop & epic events.",
+    searchPh: "Search commands, rates, dinos, biomes, rules... (e.g. /missions, /bounty, /track, /fill, /spy)",
     copy: "Copy",
     copied: "Copied",
     toastPrefix: "Copied:",
     emptyTitle: "No matching entries found",
     emptySub: "Try another keyword or press Esc to show the full guide.",
-    footerMotto: "Ragnarok PvP x15 · 2Man · Competitive PvP · Full Transparency",
-    footer: "In-game type /info for the modular guide, /dc for Discord & Web, or /es for Spanish.",
+    footerMotto: "Ragnarok PvP x15 · 3Man · Competitive PvP · Full Transparency",
+    footer: "In-game type /help for the modular guide, /dc for Discord & Web, or /es for Spanish.",
     footerCopy: "© @znewgen2026 · All rights reserved",
     nav: [
       { id: "home", label: "Home" },
       { id: "shop", label: "Shop & Kits" },
-      { id: "market", label: "Market & Auctions" },
+      { id: "market", label: "Economy & Missions" },
       { id: "events", label: "Events & Valhalla" },
       { id: "biomes", label: "Dinos & Biomes" },
       { id: "commands", label: "Commands" },
+      { id: "patches", label: "Patches" },
       { id: "all", label: "View All" }
     ],
     startHead: "Start in 60 Seconds",
     startPill: "Step-by-Step Guide",
     startSteps: [
-      { k: "Step 1 · First Login", v: "Grab Your Kit & 3-Day Peace Shield", n: "Type /kit 1 in chat (works anywhere). You start with 3 days (72h) of Newbie Protection (/npp): nobody can kill or raid you, but attacking first or typing /pvp removes it (enemy base turrets always deal full damage). Remember: MAX 2 BASES PER TRIBE." },
-      { k: "Step 2 · Earn Points", v: "Play, /daily & Sell Resources", n: "Just playing earns points every 15m. Claim /daily every day, sell resources at Z-MARKET (/shopsell or 2x Hot Demand /demand) and compete in events (/event, /valhalla)." },
-      { k: "Step 3 · Colored Domes", v: "What Every Bubble Means", n: "Obelisks (Blue, Green, Red) & Z-MARKET (Gold) = SAFE ZONES (no PvP, free-power benches & TPs; wait 60s after combat). Red Dome in open land = LIVE PVP EVENT. Giant rotating Dome (Wed Desert, Sat Swamp, Sun Ice) = VALHALLA." },
-      { k: "Step 4 · Fair Play", v: "100% NO ADMIN ABUSE", n: "Zero favoritism: every admin command is logged live & publicly. Type /adminlog anytime to verify. Competitive PvP & friendly banter are encouraged; toxicity is banned." }
+      { k: "Step 1 · First Login", v: "Grab 3 Free Kits & 72h Peace Shield", n: "Type /kit 1, /kit 2 & /kit 3 anywhere on the map. You start with 3 days (72h) of Newbie Protection (/npp): nobody can kill or raid you, but attacking first or typing /pvp removes it. Remember: 3Man, NO alliances & MAX 2 BASES PER TRIBE." },
+      { k: "Step 2 · Earn 30k–55k/Day", v: "PvE Contracts, PvP Missions & Bounties", n: "Type /missions for your 3 personal daily dino contracts (~30,000 tax-free pts/day), /bounty for your 2 PvP missions (10k–14k) + richest-player Bounties (10k–25k), and /market for Golden Hour (+40%)." },
+      { k: "Step 3 · Zero Boring Grind", v: "Wireless Generator, /fill & /spy", n: "Your Gas Generator powers non-Tek benches WIRELESSLY within 21m. Hold any vanilla Spyglass to inspect base stats & mutations, fill turrets in 1s with /fill, queue ARB with /craftarb & toggle stations manually with /off and /on (never auto-shuts off)." },
+      { k: "Step 4 · Fair Play", v: "100% NO ADMIN ABUSE", n: "Zero favoritism: every admin command is logged live & publicly (/adminlog). During No-Raid hours, Anti-Soak enforces 3 warnings x 10s (held 30m) = 30m insta-kill flag against Heavy/Tek turrets." }
     ],
-    ratesHead: "Server Rates & Format",
-    ratesPill: "Competitive PvP · 2Man",
+    ratesHead: "Server Rates & PvP Balance",
+    ratesPill: "Competitive PvP · 3Man",
     rates: [
-      { k: "Harvest & XP", v: "Harvest x15 · XP x6", n: "Smooth pace + wild hunt point rewards (Alphas, Wyverns, Gigas, Carchas, Titanosaur & Cave Mini-Bosses +40 Element)." },
+      { k: "Harvest & XP", v: "Harvest x15 · XP x6 · Fortitude +8/lvl", n: "Smooth progression + wild hunt point rewards + +10 Mutagen per wild mob killed inside Mushroom Cave." },
       { k: "Taming & Breeding", v: "Taming x15 · 3x Mutations", n: "Hatch x80 · Mature x65 · Comfortable ~21m imprint · 3x boosted mutation chance." },
-      { k: "Wild Dinos", v: "Max Wild Level 300", n: "Tek & Wyverns spawn up to wild level 380 (Ice Wyvern nests boosted)." },
-      { k: "Tribe & Bases", v: "2Man · 1 Alliance · Max 2 Bases", n: "Max 2 players per tribe, 1 formal alliance and max 2 bases per tribe." },
-      { k: "Raid Schedule & Shields", v: "Raids Mon-Fri 15:00-23:00 CR · Weekends 24h", n: "Open-world PvP & events stay 24/7. Off-hours protect bases & unridden passive dinos (06:00-14:00 JST). No ORP (Alliances enabled) & 3-Day (72h) Newbie Shield (/npp · /raidtime)." },
-      { k: "Quality of Life", v: "Cryo 150s · Crops x35 · Buffed Hives", n: "Infinite weight, Cryo Sickness cut to 150s, fast x35 crops, buffed player BeeHives (6 honey/2m w/ Rare Flower) & wireless generator." }
+      { k: "Tribe & Turrets", v: "3Man · No Alliances · 150 Turrets", n: "Max 3 players per tribe, no alliances, max 2 bases. Turrets: Heavy max 4 slots (6,000 ARB) & Tek max 1 slot (5,000 Shards) while keeping global stacks intact (1,500 / 5,000)." },
+      { k: "PvP Dino Balance", v: "Shadowmane · Andrewsarchus · Speed Caps", n: "Shadowmane resistance 0.65 (+54% dmg taken). Andrewsarchus resistance 0.75 (+33% dmg taken) & 145% speed cap. Player 170% · Flyers 175%." },
+      { k: "Raid Hours & Anti-Soak", v: "Raids Mon-Fri 15:00-23:00 CR · Weekends 24h", n: "Open-world PvP 24/7. Off-hours (/raidtime) protect bases with Anti-Soak: 3 warnings x 10s (held 30m) = 30m insta-kill flag by Heavy/Tek turrets. Leaving tribe: 2h events / 24h bounties." },
+      { k: "Quality of Life", v: "Cryo 150s · Crops x35 · Wireless Gen 21m", n: "Infinite weight, exact 150s Cryo Sickness, x35 crops, buffed BeeHives (+3 honey/3m), wireless Gas Generator (21m) & built-in Pro Spyglass." }
     ],
-    marketHead: "Z-MARKET (Safe Zone), Shop & Elite Auctions",
+    marketHead: "Z-MARKET, Dynamic Economy, PvE/PvP Missions & GOD Shop",
     marketPill: "Economic Hub",
     marketCards: [
       {
-        title: "Always-Powered Public Stations (0 Fuel)",
+        title: "Live Dynamic Economy & Market Bank (/market)",
         items: [
-          "Tek Replicator, Industrial Forge, Chemistry Bench, Fabricator & Fridges always active inside Z-MARKET.",
-          "Public Tek Teleporters always powered at Obelisks with Anti-Kidnap TP Shield (other tribes can never drag you or your dinos away).",
-          "Do not leave personal items stored in public stations."
+          "Anti-abuse dynamic pricing: flooded sell items drop while neglected items pay up to +40% (check /market & /shopsell).",
+          "Market Reserve (Healthy / Low / Critical): dynamic tax (3%–12%), Golden Hour (+40% every 2h), Trader Combo (up to +10%), Daily Streak, RESTOCK bonus (+20%) & daily Patron rewards (600 / 300 / 150 pts).",
+          "Always-powered public Tek stations & TPs in Z-MARKET & Obelisks (0 fuel + Anti-Kidnap TP Shield)."
         ]
       },
       {
-        title: "Shop, Kits & Selling",
+        title: "Personal Daily PvE Dino Contracts (~30,000 pts/day)",
         items: [
-          "/kit, /shop pvp, /shop consumables, /shop materials & Cryopods (/buy 37) work anywhere on the map.",
-          "Dinos (Level 350 neutered in Cryopod + saddle + 150 level-ups), Saddles, Tek & /sell are Z-MARKET exclusive.",
-          "16 profitable /sell batches 100% farmable on Ragnarok (Buffed BeeHive Honey, 4 Greenhouse Crops, Medical Brew, Enduro Stew, Calien Soup, Hard Polymer, Veggie Cakes, Kibbles, Black Pearls, Wyvern Milk, Deathworm Horns)."
+          "Type /missions to see YOUR 3 unique daily dino contracts (1 Tier 1 + 1 Tier 2 + 1 Tier 3) totaling ~30,000–32,000 TAX-FREE pts/day (+3,000 3/3 Full-Clear bonus).",
+          "Stand next to your empty dino (no saddle/loot) inside Z-MARKET and type /complete <1|2|3|pvp> (requires base level, adult, 15m+ age; +15% bonus for Imprint >=50%).",
+          "Anti-abuse: /shop or /kit dinos, neutered dinos and already-delivered dino IDs are automatically rejected."
         ]
       },
       {
-        title: "Hot Demand (Pays DOUBLE Every 90 Minutes)",
+        title: "PvP Missions, Auto Bounties (10k–25k) & Silent Radar (/track)",
         items: [
-          "Every 90m the market requests one Ragnarok resource at 2x points (60m active + 30m break).",
-          "1) Type /demand to see what's hot. 2) Go to Z-MARKET (even mounted on your dino carrying the loot) and type /deliver."
+          "Type /bounty to view automatic Bounties on the Top 2 richest online players (10,000–25,000 pts; grows +10%/h & pays +2,500 pts if they survive 2h) plus your 2 daily PvP Missions (10,000–14,000 pts each, auto-paid on kill).",
+          "Silent PvP Radar (/track at Z-MARKET, 3/day, 250 pts): locks onto an enemy away from their base without alerting them & refreshes every 90s for 15m (100% base-safe: never reveals players near own structures).",
+          "Anti-exploit: leaving or switching tribes activates a 2h cooldown on PvP/KillRace events & 24h cooldown on claiming Bounties."
         ]
       },
       {
-        title: "Elite Auctions: How They Work in 4 Steps (Lvl 450 Breedable)",
+        title: "/shop elite, /shop god (Titans) & Astrocetus Auction",
         items: [
-          "1) What's in the pool? 18 exclusive species (Maewing, Rhyniognatha, Rock Drake, Magmasaur, Blood Crystal Wyvern, Carcha, Reaper, Giga, Rock Elemental, Voidwyrm, Tuso & more). Type /auction list to see all 18 dinos & their priority queue.",
-          "2) How to start one? Type /auction. Starts at 4+ players online & 3 votes (max 2 auctions per 12h).",
-          "3) How to bid? You get 5m to reach Z-MARKET. Inside, type /bid <points> (+500 min raise). Outbid points refund instantly.",
-          "4) Anti-abuse & delivery: Requires at least 2 DISTINCT TRIBES bidding; each bid resets 30s (10..1 countdown). Never repeats back-to-back & delivers Cryopod instantly (inventory full: /claim)."
+          "/shop elite: 18 exclusive Lvl 450 neutered dinos (100,000–300,000 pts: Carcha, Rhynio, Reaper King, Giga, Rock Drake, Magmasaur, Voidwyrm, Noglin, Maewing & more).",
+          "/shop god: all 3 Extinction Titans (Desert, Forest & Ice Titan) for 3,000,000 pts each. Feeding enabled (never starve) and spawned in open ground outside Z-MARKET.",
+          "Auction (/auction): reserved exclusively for special admin-hosted Astrocetus events. 2x Hot Demand every 90m: /demand & /demand <batches>."
         ]
       }
     ],
@@ -1442,65 +1464,70 @@ const CONTENT = {
       { title: "Center & Grasslands", items: ["Sinomacrops", "Tropeognathus", "Gasbags", "Shinehorn", "Bulbdog", "Tek Dinos"] },
       { title: "Redwoods & Swamp", items: ["Shadowmane", "Bloodstalker", "Dinopithecus", "Sinomacrops", "Gacha (ultra-rare in Redwoods)"] },
       { title: "Mountains, Highlands & Beaches", items: ["Fjordhawk", "Tropeognathus", "Andrewsarchus", "Ravager", "Glowtail", "Featherlight", "6 Tek Species (Rex, Stego, Raptor, Para, Trike, Quetz)"] },
-      { title: "Auction Exclusives (/auction list)", items: ["Maewing & Rhyniognatha (NOT in shop or wild)", "Rock Drake, Magmasaur & Blood Crystal Wyvern (Lvl 450 breedable)", "Carcharodontosaurus, Reaper, Giga, Voidwyrm, Rock Elemental, Noglin, Tuso, Mosa & more"] }
+      { title: "Elite Shop (/shop elite) & GOD Shop (/shop god)", items: ["18 Lvl 450 Dinos (100k–300k pts): Carcha, Rhyniognatha, Reaper King, Giga, Rock Drake, Magmasaur, Blood Wyvern, Voidwyrm, Noglin, Astrodelphis, Maewing & more", "GOD Shop (3M pts): Desert Titan, Forest Titan & Ice Titan (feedable, spawn outside Z-MARKET)", "Special Auction (/auction): Astrocetus (manual admin event)"] }
     ],
-    cmdsHead: "Player Chat Commands",
+    cmdsHead: "Player Chat Commands (1 Clean Command per Action)",
     cmdsPill: "1-Click Copy",
     commands: [
-      { cmd: "/info  |  /help  |  /ayuda", copy: "/info", cat: "Modular Guide", desc: "Clean on-screen guide with 9 sections: /info pvp, base, shop, market, auction, events, valhalla, dinos, colors.", kw: "help menu guide" },
-      { cmd: "/en  |  /english  |  /es  |  /espanol", copy: "/en", cat: "Language", desc: "Switch all menus, shop & alerts across all 12 plugins to English or Spanish.", kw: "language" },
-      { cmd: "/dc  |  /discord  |  /web  |  /pagina", copy: "/dc", cat: "Community", desc: "Displays the official Discord invite & Website link.", kw: "discord web site" },
-      { cmd: "/groups  |  /grupos", copy: "/groups", cat: "Account", desc: "Displays your active permission groups (Default, VIP, LangEN).", kw: "groups vip rank" },
-      { cmd: "/points  |  /puntos", copy: "/points", cat: "Shop", desc: "Check your current point balance.", kw: "balance" },
-      { cmd: "/kit  |  /kits  |  /kit <1-4>", copy: "/kit", cat: "Shop (Global)", desc: "FREE Starter (1 + Ptero), Farm (2) & Taming (3) Kits + PvP Kit (4) available anywhere on the map.", kw: "starter kits free" },
+      { cmd: "/help", copy: "/help", cat: "Guide", desc: "Clean on-screen guide with 11 sections (/help pvp, base, spy, shop, market, missions, auction, events, valhalla, dinos, colors).", kw: "help menu guide" },
+      { cmd: "/en  /es", copy: "/en", cat: "Language", desc: "Switch all menus, shop & alerts across all 12 plugins to English or Spanish.", kw: "language" },
+      { cmd: "/dc", copy: "/dc", cat: "Community", desc: "Displays the official Discord invite & Website link.", kw: "discord web site" },
+      { cmd: "/groups", copy: "/groups", cat: "Account", desc: "Displays your active permission groups (Default, VIP, LangEN).", kw: "groups vip rank" },
+      { cmd: "/points", copy: "/points", cat: "Shop", desc: "Check your current point balance.", kw: "balance" },
+      { cmd: "/kit <1-4>", copy: "/kit 1", cat: "Shop (Global)", desc: "FREE Starter (1 + Ptero), Farm (2) & Taming (3) Kits + PvP Kit (4) anywhere on the map.", kw: "starter kits free" },
       { cmd: "/buykit <1-4> <Amt>", copy: "/buykit 4 1", cat: "Shop (Global)", desc: "Buy extra uses of any kit with points.", kw: "buy kit" },
-      { cmd: "/shop <dinos|saddles|pvp|consumables|materials|tek>  |  /tienda", copy: "/shop materials", cat: "Shop", desc: "6 clear categories. PvP, Consumables, Materials & Cryopods work anywhere; all others require Z-MARKET.", kw: "catalog buy consumables materials metal paste" },
-      { cmd: "/buy <ID> [Amt]", copy: "/buy 37 5", cat: "Shop", desc: "Buy items or Cryopod dinos (e.g. /buy 37 5 for 5 Cryopods).", kw: "purchase" },
+      { cmd: "/shop <category>", copy: "/shop elite", cat: "Shop", desc: "Categories: dinos, saddles, pvp, consumables, materials, tek, elite (Lvl 450) & god (3M Titans).", kw: "catalog elite god titans" },
+      { cmd: "/buy <ID> [Amt]", copy: "/buy T1 5", cat: "Shop", desc: "Buy items or Cryopod dinos (PvP, Consumables, Materials & Cryopods work anywhere).", kw: "purchase" },
       { cmd: "/shopfind <word>", copy: "/shopfind cryo", cat: "Shop", desc: "Search store items or dinos by keyword.", kw: "search shop" },
-      { cmd: "/shopsell  |  /sell <ID> [Amt]", copy: "/shopsell", cat: "Market", desc: "View and sell resource batches for points inside Z-MARKET.", kw: "sell" },
-      { cmd: "/trade 'Player' <Pts>  |  /pay  |  /pagar", copy: "/pay ", cat: "Economy", desc: "Transfer points to another online player inside Z-MARKET.", kw: "transfer trade" },
-      { cmd: "/heal  |  /heal pay  |  /curar", copy: "/heal", cat: "Market", desc: "100% mounted dino heal + clears Cryo Sickness (5h CD; pay skips CD for 10,000 pts).", kw: "clinic cure" },
+      { cmd: "/shopsell", copy: "/shopsell", cat: "Economy", desc: "Sell catalog with dynamic prices, Golden Hour (+40%) & RESTOCK (+20%) tags.", kw: "sell catalog" },
+      { cmd: "/sell <ID> [Amt]", copy: "/sell 1 1", cat: "Economy", desc: "Sell resource batches in Z-MARKET while building Trader Combo (+10%) & Daily Streak.", kw: "sell" },
+      { cmd: "/market", copy: "/market", cat: "Economy", desc: "Z-MARKET Bank status (Healthy/Low/Critical), dynamic tax, Golden Hour, your combo & Top Patrons.", kw: "market bank reserve tax" },
+      { cmd: "/missions", copy: "/missions", cat: "PvE Missions", desc: "Your 3 personal daily dino delivery contracts (~30,000–32,000 tax-free pts/day).", kw: "missions contracts dinos 30k" },
+      { cmd: "/complete <1|2|3|pvp>", copy: "/complete 1", cat: "PvE Missions", desc: "Stand next to your empty dino (no saddle/loot) inside Z-MARKET (confirm via /complete <n> confirm).", kw: "deliver dino contract" },
+      { cmd: "/bounty", copy: "/bounty", cat: "PvP & Bounties", desc: "Auto Bounties on Top 2 richest players (10,000–25,000 pts) & your 2 daily PvP Missions (10k–14k pts).", kw: "bounty hunt reward pvp" },
+      { cmd: "/track", copy: "/track", cat: "PvP & Bounties", desc: "Silent PvP Radar at Z-MARKET (3/day, 250 pts): tracks an enemy away from base every 90s for 15m.", kw: "track radar hunt enemy" },
+      { cmd: "/pay <Player> <Pts>", copy: "/pay ", cat: "Economy", desc: "Transfer points to another online player inside Z-MARKET.", kw: "transfer trade" },
+      { cmd: "/heal", copy: "/heal", cat: "Market", desc: "100% mounted dino heal + clears Cryo Sickness (5h CD; /heal pay skips CD for 10k pts).", kw: "clinic cure" },
+      { cmd: "/maxlevel", copy: "/maxlevel", cat: "Market", desc: "Instantly unlocks MAX XP level-ups on your mounted tamed dino in Z-MARKET (25,000 pts; Titans excluded).", kw: "maxlevel level xp dino" },
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Market", desc: "Paint mounted dino in Z-MARKET (150 pts · FREE for Top 3 Points).", kw: "paint colors" },
-      { cmd: "/rename <NewName>  |  /nombre", copy: "/rename ", cat: "Market", desc: "Change your survivor character name inside Z-MARKET (500 pts · 30m CD · 3-18 chars).", kw: "rename name survivor character" },
-      { cmd: "/demand  |  /deliver [batches]  |  /demanda  |  /entregar", copy: "/demand", cat: "Market", desc: "Check & turn in 2x Hot Demand material (works straight from your mounted dino's inventory!).", kw: "hot demand" },
-      { cmd: "/auction  |  /auction list  |  /bid <Pts>  |  /claim", copy: "/auction list", cat: "Market", desc: "See all 18 dinos & priority (/auction list), vote (/auction), bid (/bid) & claim Lvl 450 Cryopod (/claim).", kw: "subasta list bid maewing" },
-      { cmd: "/bounty [Player] [Pts]  |  /bounties", copy: "/bounty", cat: "PvP & Market", desc: "View or place persistent bounties (min 500 pts; self-cancel: /bounty cancel).", kw: "hunt reward" },
+      { cmd: "/rename <NewName>", copy: "/rename ", cat: "Market", desc: "Change your survivor character name inside Z-MARKET (500 pts · 30m CD).", kw: "rename name survivor" },
+      { cmd: "/demand", copy: "/demand", cat: "Market", desc: "Check 2x Hot Demand (every 90m) & turn in via /demand <batches>.", kw: "hot demand" },
+      { cmd: "/auction", copy: "/auction", cat: "Market", desc: "Special Astrocetus Auction (admin event). Bid with /bid <Pts> & claim with /claim.", kw: "auction astrocetus bid" },
       { cmd: "/daily", copy: "/daily", cat: "Events", desc: "Claim daily login streak reward (75 to 400 pts; VIP bonuses).", kw: "streak reward" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Event", desc: "Wed/Sat/Sun 19:00: teleport to Valhalla perimeter, view War Score or claim Lvl 450 Cryopod / Chibi / Element.", kw: "valhalla boss guardian altars" },
-      { cmd: "/mutagen", copy: "/mutagen", cat: "PvP Cave", desc: "Mutagen Cave (Mushroom Cave): shows active glowing Bulbs (3 to 5 Mutagen each, 45m respawn) & GPS entrances.", kw: "mutagen mushroom cave bulbs" },
-      { cmd: "/event  |  /evento", copy: "/event", cat: "Events", desc: "Check active world event, live GPS and time until next event.", kw: "event gps" },
-      { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "PvP Events", desc: "View live Top 5 Kill Race leaderboard and prize pool.", kw: "killrace tournament" },
-      { cmd: "/boost  |  /weekend", copy: "/boost", cat: "Events", desc: "Check if Weekend Boost (+25 bonus pts every 15m) is active.", kw: "weekend boost" },
-      { cmd: "/npp  |  /novato  |  /npp off  |  /pvp", copy: "/npp", cat: "Protection", desc: "Check 3-Day (72h) Newbie Protection time left or disable early with /pvp.", kw: "newbie protection" },
-      { cmd: "/raidtime  |  /horario", copy: "/raidtime", cat: "Raid Schedule", desc: "Shows live base raid status (Mon-Fri 15:00-23:00 CR / 06:00-14:00 JST, Weekends 24h; open-world PvP 24/7) and countdown to next switch.", kw: "raidtime schedule base protection pvp" },
-      { cmd: "/mystats  |  /stats [player|dino]", copy: "/mystats", cat: "Leaderboards", desc: "View personal stats and Top 10 PvP Kills & Dino Hunter rankings.", kw: "stats ranking" },
-      { cmd: "/topkills  |  /toppoints", copy: "/topkills", cat: "Leaderboards", desc: "Quick shortcuts to Top 10 PvP Kills & Top 10 Richest Players.", kw: "topkills toppoints" },
-      { cmd: "/music [1-14|on|off]  |  /sound [on|off]", copy: "/music", cat: "Audio (Native)", desc: "14 official ARK soundtracks (calm music in Z-MARKET, boss themes across VALHALLA) or mute alerts (/musica, /sonido).", kw: "music sound audio jukebox" },
-      { cmd: "/fill [arb|tek|status]  |  /llenar", copy: "/fill", cat: "Base Utility", desc: "Equitably splits ARB bullets & Element Shards from your inventory across nearby tribe Auto, Heavy & Tek turrets (blocked during raids or near enemies).", kw: "turrets ammo fill arb tek shards" },
-      { cmd: "/turrets [on|off|range|target|warn]  |  /torretas", copy: "/turrets", cat: "Base Utility", desc: "Batch configure range (low/med/high), target mode (all/tamed/players/mounted), or power for nearby tribe turrets (blocked during raids).", kw: "turrets range target config" },
-      { cmd: "/off [all]  |  /on  |  /apagar  |  /encender", copy: "/off", cat: "Base Utility", desc: "Toggle noisy nearby crafting stations (Chem Bench, Fabricator, Industrial Forge, Grinder, Cooker, Replicator) without touching generators or turrets.", kw: "off on mute stations chem bench fabricator" },
-      { cmd: "/craftarb [max]  |  /balas [max]", copy: "/craftarb", cat: "Base Utility", desc: "Queues Advanced Rifle Bullets crafting inside all nearby powered Fabricators & Tek Replicators (normal crafting speed, no need to open each bench).", kw: "craftarb balas arb bullets fabricator replicator queue" },
-      { cmd: "/mydinos [name|page]  |  /misdinos", copy: "/mydinos", cat: "Base Utility", desc: "Paginated (10/page) & searchable tribe dino locator displaying exact GPS and distance for your live tamed dinos.", kw: "mydinos find dino gps tracker" },
-      { cmd: "/spy [on|off]  |  /catalejo", copy: "/spy", cat: "Base Utility", desc: "Built-in Pro Spyglass: equip a vanilla Spyglass and aim at any dino (or type /spy) to inspect base stat points, HP, Torpor, Food, Melee % & mutations.", kw: "spy spyglass stats points mutations torpor" },
-      { cmd: "/tips [on|off]  |  /adverts", copy: "/tips off", cat: "Utility", desc: "Mute or re-enable periodic server tips on screen (Events & Valhalla always stay active).", kw: "tips adverts mute announcements" },
+      { cmd: "/mutagen", copy: "/mutagen", cat: "PvP Cave", desc: "Mushroom Cave: shows active glowing Bulbs (45m respawn) plus +10 Mutagen per wild mob kill!", kw: "mutagen mushroom cave bulbs" },
+      { cmd: "/event", copy: "/event", cat: "Events", desc: "Check active world event, live GPS and time until next event.", kw: "event gps" },
+      { cmd: "/killrace", copy: "/killrace", cat: "PvP Events", desc: "View live Top 5 Kill Race leaderboard and prize pool.", kw: "killrace tournament" },
+      { cmd: "/boost", copy: "/boost", cat: "Events", desc: "Check if Weekend Boost (+25 bonus pts every 15m) is active.", kw: "weekend boost" },
+      { cmd: "/npp", copy: "/npp", cat: "Protection", desc: "Check 72h Newbie Protection time left or disable early with /pvp.", kw: "newbie protection" },
+      { cmd: "/raidtime", copy: "/raidtime", cat: "Raid Schedule", desc: "Live base raid status (Mon-Fri 15:00-23:00 CR, Weekends 24h; Anti-Soak active during No-Raid).", kw: "raidtime schedule antisoak" },
+      { cmd: "/fill [arb|tek|status]", copy: "/fill", cat: "Base Utility", desc: "Equitably splits ARB & Shards across nearby tribe turrets (4 slots Heavy / 1 slot Tek).", kw: "turrets ammo fill arb tek" },
+      { cmd: "/turrets <on|off|range|target|warn>", copy: "/turrets", cat: "Base Utility", desc: "Batch configure range, target mode, warning or power for nearby tribe turrets.", kw: "turrets range target config" },
+      { cmd: "/off [all]  /on", copy: "/off", cat: "Base Utility", desc: "100% manual toggle for crafting benches (Chem Bench, Fab, Forge, Grinder, Cooker, Replicator). Never auto-shuts off.", kw: "off on mute stations chem bench fabricator" },
+      { cmd: "/craftarb [max]", copy: "/craftarb", cat: "Base Utility", desc: "Queues all possible ARB bullets inside all nearby powered Fabricators & Tek Replicators.", kw: "craftarb arb bullets fabricator replicator" },
+      { cmd: "/mydinos [name|page]", copy: "/mydinos", cat: "Base Utility", desc: "Paginated & searchable tribe dino locator with exact GPS and distance.", kw: "mydinos find dino gps" },
+      { cmd: "/spy [on|off]", copy: "/spy", cat: "Base Utility", desc: "Built-in Pro Spyglass (ON by default): aim at any dino to inspect base stat points, torpor & mutations.", kw: "spy spyglass stats points mutations" },
+      { cmd: "/mystats", copy: "/mystats", cat: "Stats", desc: "View personal stats in-game (also /stats, /topkills & /toppoints).", kw: "stats ranking" },
+      { cmd: "/music  /sound", copy: "/music", cat: "Audio", desc: "14 official ARK soundtracks or mute event alerts.", kw: "music sound audio" },
+      { cmd: "/tips off", copy: "/tips off", cat: "Utility", desc: "Mute or re-enable periodic server tips on screen.", kw: "tips mute announcements" },
       { cmd: "/die", copy: "/die", cat: "Utility", desc: "Global unstuck / anti-cage (10s delay, works knocked out or handcuffed).", kw: "unstuck cage" },
-      { cmd: "/adminlog  |  /adminlogs", copy: "/adminlog", cat: "Transparency", desc: "View the last 10 admin commands executed on the server.", kw: "transparency audit" }
+      { cmd: "/adminlog", copy: "/adminlog", cat: "Transparency", desc: "View the last 10 admin commands executed on the server.", kw: "transparency audit" }
     ],
     rulesHead: "Core Rules & Fair PvP Protections",
     rulesPill: "Fair Play",
     rules: [
       "Zero tolerance for cheats, meshing, duping, or exploits.",
-      "Respect the 2-player tribe cap (2Man), 1 formal alliance max, and MAX 2 BASES PER TRIBE.",
-      "No blocking player spawns or abusing the SafeZone border.",
+      "Respect the 3-player tribe cap (3Man), NO alliances, and MAX 2 BASES PER TRIBE.",
+      "No-Raid Anti-Soak: soaking Heavy/Tek turrets off-hours accumulates 3 warnings (held 30m) and triggers a 30m insta-kill flag (player + dino).",
+      "Leaving or switching tribes activates a 2h cooldown on PvP/KillRace events & 24h cooldown on claiming Bounties.",
       "All Artifact Caves, the Mutagen Cave (Mushroom Cave) and VALHALLA Arenas are permanent 24/7 No-Build zones.",
       "Competitive PvP 100%: friendly banter is welcome, but toxicity, insults, or personal harassment are BANNED.",
-      "3-Day (72h) Newbie Protection: attacking another player, tame, or base cancels your protection immediately (enemy base turrets always deal damage).",
-      "60s Combat Tag & Anti-Popcorn: wait 60s after PvP to enter SafeZones; dropping loot is blocked during active raids."
+      "72h Newbie Protection (/npp), 60s Combat Tag & Anti-Popcorn active."
     ]
   },
   ja: {
     badge: "Ragnarok PvP x15 · 2人トライブ · 管理者不正ゼロ (/adminlog)",
-    title: "Z NEW GEN · Ragnarok PvP x15 [2Man]",
+    title: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
     sub: "公式サーバーガイド。フェアで熱いPvPを楽しめる2人トライブ制サーバー。1トライブ最大2拠点、同盟1枠有効、ライブオークション付きマーケット、レイド時間制、毎週開催の大型イベントを搭載。",
     searchPh: "コマンド、倍率、恐竜、バイオーム、ルールを検索... (例: /heal, オークション, 初心者, ヴァルハラ)",
     copy: "コピー",
@@ -1508,7 +1535,7 @@ const CONTENT = {
     toastPrefix: "コピーしました:",
     emptyTitle: "該当する結果が見つかりません",
     emptySub: "別のキーワードを試すか、Escキーで全ガイドを表示してください。",
-    footerMotto: "Ragnarok PvP x15 · 2Man · フェアPvP · 完全透明運営",
+    footerMotto: "Ragnarok PvP x15 · 3Man · フェアPvP · 完全透明運営",
     footer: "ゲーム内で /info でガイド表示、/dc でDiscordとWebリンク、/en で英語表示に切替できます。",
     footerCopy: "© @znewgen2026 · All rights reserved",
     nav: [
@@ -1518,6 +1545,7 @@ const CONTENT = {
       { id: "events", label: "イベント＆ヴァルハラ" },
       { id: "biomes", label: "恐竜・バイオーム" },
       { id: "commands", label: "コマンド" },
+      { id: "patches", label: "パッチ" },
       { id: "all", label: "すべて表示" }
     ],
     startHead: "60秒で始めるスタートガイド",
@@ -1529,12 +1557,12 @@ const CONTENT = {
       { k: "ステップ4 · フェアプレイ", v: "100% 管理者不正ゼロ", n: "依怙贔屓なし：すべての管理者コマンドはリアルタイムで公開記録されます。いつでも /adminlog で確認可能。熱いPvPと健全な掛け合いは歓迎ですが、暴言・ハラスメントは厳禁です。" }
     ],
     ratesHead: "サーバー倍率・基本仕様",
-    ratesPill: "競技PvP · 2Man",
+    ratesPill: "競技PvP · 3Man",
     rates: [
       { k: "採取・経験値", v: "採取 x15 · 経験値 x6", n: "高速育成＋野生討伐ポイント報酬（アルファ・ワイバーン・ギガ・カルカロ・ティタノサウルス・洞窟ミニボスでエレメント+40）。" },
       { k: "テイム・ブリーディング", v: "テイム x15 · 突然変異3倍", n: "孵化 x80 · 成長 x65 · 快適インプリント約21分間隔 · 突然変異率3倍ブースト。" },
       { k: "野生恐竜レベル", v: "野生最大 Lv.300", n: "Tek恐竜（全6種出現率アップ）とワイバーンは野生最大 Lv.380（アイスワイバーンの巣強化済）。" },
-      { k: "トライブ・拠点制限", v: "2人トライブ · 最大2拠点", n: "1トライブ最大2名、1トライブ最大2拠点。タレット上限200基。" },
+      { k: "トライブ・拠点制限", v: "3人トライブ · 同盟なし · 最大2拠点", n: "1トライブ最大3名、同盟なし、最大2拠点。タレット上限150基（ヘビー4枠・Tek1枠）。" },
       { k: "レイド時間＆保護", v: "平日 06:00-14:00 JST · 土日24時間レイド可", n: "フィールドPvP＆イベントは24時間有効。平日時間外は拠点と騎乗していない無抵抗恐竜を保護。ORP無効（同盟機能ON）＆初心者保護3日間/72h（/npp · /raidtime）。" },
       { k: "快適機能", v: "クライオ酔い150秒 · 菜園x35 · 巣箱強化", n: "重量無限、クライオ酔い150秒短縮、菜園成長速度x35、巣箱ハチミツ生産強化（レアフラワー入りで2分毎+6）、ワイヤレス発電機対応。" }
     ],
@@ -1658,7 +1686,7 @@ const CONTENT = {
       { cmd: "/kit  |  /kits  |  /kit <1-4>", copy: "/kit", cat: "ショップ（全域）", desc: "キット一覧と受取（1:初期・20分自動チャージ最大2回、2:農業、3:テイム、4:PvP）。マップ全域で使用可。", kw: "キット 初期 スターター" },
       { cmd: "/buykit <1-4> <数量>", copy: "/buykit 4 1", cat: "ショップ（全域）", desc: "ポイントを使って各キットの追加使用回数を購入。", kw: "キット購入" },
       { cmd: "/shop <dinos|saddles|pvp|consumables|materials|tek>  |  /tienda", copy: "/shop materials", cat: "ショップ", desc: "6カテゴリ別に整理。PvP・消耗品・基本素材・クライオは全域対応、その他はZ-MARKET内限定。", kw: "ショップ カタログ 購入 消耗品 素材 金属" },
-      { cmd: "/buy <ID> [数量]", copy: "/buy 37 5", cat: "ショップ", desc: "アイテムやクライオ入り恐竜を購入（例：/buy 37 5 でクライオ5個）。", kw: "購入 買う" },
+      { cmd: "/buy <ID> [数量]", copy: "/buy T1 5", cat: "ショップ", desc: "アイテムやクライオ入り恐竜を購入（例：/buy T1 5 でクライオ5個）。", kw: "購入 買う" },
       { cmd: "/shopfind <キーワード>", copy: "/shopfind cryo", cat: "ショップ", desc: "ショップ内のアイテムや恐竜をキーワード検索。", kw: "検索" },
       { cmd: "/shopsell  |  /sell <ID> [数量]", copy: "/shopsell", cat: "マーケット", desc: "Z-MARKET内で資源バッチの買取一覧表示および売却。", kw: "売却 売る" },
       { cmd: "/trade '名前' <Pts>  |  /pay  |  /pagar", copy: "/pay ", cat: "経済", desc: "Z-MARKET内で他のオンラインプレイヤーへポイント送金。", kw: "送金 トレード" },
@@ -1693,7 +1721,7 @@ const CONTENT = {
     rulesPill: "フェアプレイ",
     rules: [
       "チート、メッシュ建築・攻撃、複製（デュープ）、グリッチ悪用は一切禁止（即永久BAN）。",
-      "1トライブ最大2名（2Man）、1トライブ最大2拠点のルールを厳守してください。",
+      "1トライブ最大3名（3Man）、1トライブ最大2拠点のルールを厳守してください。",
       "リスポーン地点の封鎖、およびセーフゾーン境界線の悪用は禁止です。",
       "すべてのアーティファクト洞窟、変異原洞窟（キノコ洞窟）、ヴァルハラアリーナは24時間建築禁止エリアです。",
       "本気のPvPと健全な掛け合いは歓迎ですが、悪質な煽り、誹謗中傷、個人へのハラスメントは禁止です。",
@@ -1808,6 +1836,7 @@ function detectInitialLang() {
 
 function setTab(id) {
   if (id === "shop") { window.location.href = `tienda.html?lang=${lang}`; return; }
+  if (id === "patches") { window.location.href = `parches.html?lang=${lang}`; return; }
   activeTab = id;
   render();
 }
@@ -1847,9 +1876,9 @@ function render() {
   document.getElementById("heroActions").innerHTML = heroActionsMap[lang] || heroActionsMap.es;
 
   const connectNoteMap = {
-    es: "Nombre en Steam: Z New Gen [x15] [2Man] [WIPE 26 Nov] PvP Shop · Favoritos Steam: Ver · Servidores · 198.50.250.196:27015",
-    en: "Steam Server Name: Z New Gen [x15] [2Man] [WIPE 26 Nov] PvP Shop · Steam Favorites: View · Game Servers · 198.50.250.196:27015",
-    ja: "Steamサーバー名: Z New Gen [x15] [2Man] [WIPE 26 Nov] PvP Shop · Steamお気に入り登録: 表示 · ゲームサーバー · 198.50.250.196:27015"
+    es: "Nombre en Steam: Z New Gen [x15] [3Man] [WIPE 26 Nov] PvP Shop · Favoritos Steam: Ver · Servidores · 198.50.250.196:27015",
+    en: "Steam Server Name: Z New Gen [x15] [3Man] [WIPE 26 Nov] PvP Shop · Steam Favorites: View · Game Servers · 198.50.250.196:27015",
+    ja: "Steamサーバー名: Z New Gen [x15] [3Man] [WIPE 26 Nov] PvP Shop · Steamお気に入り登録: 表示 · ゲームサーバー · 198.50.250.196:27015"
   };
   document.getElementById("heroConnectNote").textContent = connectNoteMap[lang] || connectNoteMap.es;
   document.getElementById("searchInput").placeholder = t.searchPh;
@@ -1866,19 +1895,19 @@ function render() {
   const stripMap = {
     es: [
       { k: "Ritmo Ideal", v: "Farmeo & Tame x15 · Peso ∞" },
-      { k: "Formato PvP", v: "2Man · 1 Alianza · Máx. 2 Bases" },
+      { k: "Formato PvP", v: "3Man · Sin Alianzas · Máx. 2 Bases" },
       { k: "Mega-Evento", v: "Valhalla · Mié / Sáb / Dom 19:00" },
       { k: "Transparencia", v: "100% No Admin Abuse (/adminlog)" }
     ],
     en: [
       { k: "Balanced Pace", v: "x15 Harvest & Tame · ∞ Weight" },
-      { k: "PvP Format", v: "2Man · 1 Alliance · Max 2 Bases" },
+      { k: "PvP Format", v: "3Man · No Alliances · Max 2 Bases" },
       { k: "Mega-Event", v: "Valhalla · Wed / Sat / Sun 19:00" },
       { k: "Transparency", v: "100% No Admin Abuse (/adminlog)" }
     ],
     ja: [
       { k: "快適バランス", v: "採取＆テイム x15 · 重量 ∞" },
-      { k: "PvPルール", v: "2Man · 同盟1枠 · 最大2拠点" },
+      { k: "PvPルール", v: "3Man · 同盟なし · 最大2拠点" },
       { k: "大型イベント", v: "Valhalla · 水/土/日 19:00 (UTC-6)" },
       { k: "透明運営", v: "管理者不正ゼロ (/adminlog)" }
     ]
@@ -1910,7 +1939,7 @@ function render() {
       explorePill: "Elige lo que necesitas",
       portals: [
         { tab: "shop", eye: "Catálogo Visual (71 Packs + 4 Kits)", title: "Tienda, Kits y /buy en 1 Clic", desc: "Explora todos los dinos, monturas, packs PvP, consumibles, materiales, Tek y kits con sus imágenes, contenido exacto y selector de cantidad." },
-        { tab: "market", eye: "Economía y Zona Segura", title: "Z-MARKET, Demanda 2x y Subastas", desc: "Estaciones sin combustible, Demanda Caliente 2x, 18 especies Élite Nvl 450 y selector de 42 colores." },
+        { tab: "market", eye: "Economía y Zona Segura", title: "Z-MARKET, Economía Dinámica y Misiones", desc: "Precios dinámicos, Contratos PvE 30k/día, Bounties 10k-25k, Radar PvP silencioso, Tienda Élite/GOD y 42 colores." },
         { tab: "events", eye: "Acción PvP", title: "Valhalla y Eventos cada 45m", desc: "Mega-evento Mié/Sáb/Dom 19:00, 6 Mini-Jefes rotativos, 3 Bóvedas simultáneas, KOTH y Cueva de Mutagen." },
         { tab: "biomes", eye: "Fauna Expandida", title: "Dinos DLC, Ice Wyvern y 6 Tek", desc: "Mapa exacto de dónde encontrar Fjordhawk, Shadowmane, Blood Wyvern (Cañón Sureste), Ice Wyvern y Tek." }
       ],

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Z NEW GEN · Notas del Parche / Patch Notes / パッチノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0a0d;
+    --bg-elev: #131117;
+    --card: rgba(20, 18, 24, 0.9);
+    --border: rgba(230, 185, 106, 0.15);
+    --border-hi: rgba(230, 185, 106, 0.38);
+    --text: #f4eee4;
+    --text-soft: #ded6ca;
+    --muted: #a69c8e;
+    --gold: #e6b96a;
+    --gold-bright: #f7d694;
+    --gold-bg: rgba(230, 185, 106, 0.12);
+    --emerald: #4fd1a5;
+    --emerald-bg: rgba(79, 209, 165, 0.12);
+    --sky: #70c6f5;
+    --sky-bg: rgba(112, 198, 245, 0.12);
+    --lavender: #c996fa;
+    --lavender-bg: rgba(201, 150, 250, 0.13);
+    --amber: #e6825e;
+    --amber-bg: rgba(230, 130, 94, 0.13);
+    --shadow: 0 22px 54px rgba(0, 0, 0, 0.58);
+    --display: "Cinzel", "Noto Sans JP", Georgia, serif;
+    --sans: "Plus Jakarta Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(960px 560px at 10% 10%, rgba(230, 185, 106, 0.08), transparent 65%),
+      radial-gradient(880px 520px at 90% 35%, rgba(112, 198, 245, 0.06), transparent 65%),
+      var(--bg);
+    line-height: 1.72;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(11, 10, 13, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: 0.14em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-bright), #a97327);
+    color: #0b0a0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 18px rgba(230, 185, 106, 0.34);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nav-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--gold-bright);
+    background: rgba(230, 185, 106, 0.1);
+    border: 1px solid rgba(230, 185, 106, 0.32);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.18s ease;
+  }
+  .nav-pill-link:hover { background: rgba(230, 185, 106, 0.22); border-color: var(--gold-bright); }
+  .nav-pill-link.subtle {
+    color: var(--text-soft);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border);
+  }
+  .nav-pill-link.subtle:hover { color: var(--gold-bright); border-color: var(--border-hi); }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: all 0.18s ease;
+  }
+  .lang-btn.active {
+    background: linear-gradient(135deg, var(--gold-bright), #b47c2b);
+    color: #0b0a0d;
+  }
+
+  .hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 52px 24px 28px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold-bright);
+    background: var(--gold-bg);
+    border: 1px solid rgba(230, 185, 106, 0.3);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    letter-spacing: 0.04em;
+    line-height: 1.22;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .controls-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+  .search-wrap {
+    width: 100%;
+    max-width: 620px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 16px;
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 13px 64px 13px 44px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(20, 18, 24, 0.92);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .search-wrap input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(230, 185, 106, 0.14);
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .search-clear:hover { color: var(--text); border-color: var(--border-hi); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .filter-pill {
+    background: rgba(20, 18, 24, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-pill:hover { border-color: var(--border-hi); color: var(--gold-bright); }
+  .filter-pill.active {
+    background: linear-gradient(135deg, var(--gold-bright), #b47c2b);
+    color: #0b0a0d;
+    border-color: transparent;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 14px auto 64px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .patch-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .patch-card.latest {
+    border-color: rgba(230, 185, 106, 0.36);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 34px rgba(230, 185, 106, 0.08);
+  }
+  .patch-head {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(230, 185, 106, 0.07), rgba(11, 10, 13, 0.25));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .patch-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .patch-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pill-gold { background: var(--gold-bg); color: var(--gold-bright); border: 1px solid rgba(230, 185, 106, 0.35); }
+  .pill-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(79, 209, 165, 0.35); }
+  .pill-sky { background: var(--sky-bg); color: var(--sky); border: 1px solid rgba(112, 198, 245, 0.35); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(230, 130, 94, 0.38); }
+  .pill-lavender { background: var(--lavender-bg); color: var(--lavender); border: 1px solid rgba(201, 150, 250, 0.35); }
+  .pill-version {
+    font-family: var(--mono);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .patch-date {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .patch-title {
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .patch-summary {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .patch-body {
+    padding: 24px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-title {
+    font-family: var(--display);
+    font-size: 1.08rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.03em;
+  }
+  .cat-head.amber .cat-title { color: var(--amber); }
+  .cat-head.emerald .cat-title { color: var(--emerald); }
+  .cat-head.sky .cat-title { color: var(--sky); }
+  .cat-head.lavender .cat-title { color: var(--lavender); }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .change-item {
+    background: rgba(11, 10, 13, 0.56);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .change-item:hover {
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+  }
+  .change-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .change-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gold-bright);
+    border: 1px solid rgba(230, 185, 106, 0.25);
+  }
+  .change-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .change-detail {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .copy-btn {
+    background: rgba(230, 185, 106, 0.1);
+    border: 1px solid rgba(230, 185, 106, 0.34);
+    color: var(--gold-bright);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: rgba(230, 185, 106, 0.24); border-color: var(--gold-bright); }
+  .copy-btn.copied { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+
+  details.patch-accordion > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  details.patch-accordion > summary::-webkit-details-marker { display: none; }
+  .acc-hint {
+    font-size: 0.78rem;
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .empty-state h3 { color: var(--text); margin-bottom: 8px; font-family: var(--display); }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--gold-bright); text-decoration: none; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(18px);
+    background: rgba(20, 18, 24, 0.96);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 200;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 720px) {
+    .hero { padding: 36px 16px 20px; }
+    main { padding: 0 14px; }
+    .patch-head, .patch-body { padding: 18px 16px; }
+    .items-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" id="logoLink" href="index.html">
+      <div class="logo-mark">Z</div>
+      <span id="logoText">Z NEW GEN · PARCHES</span>
+    </a>
+    <div class="top-actions">
+      <a class="nav-pill-link" id="backGuideLink" href="index.html">← Guía del Servidor</a>
+      <a class="nav-pill-link subtle" id="shopLink" href="tienda.html">Tienda y Kits</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnJA" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge" id="heroBadge"></div>
+  <h1 id="heroTitle"></h1>
+  <p class="hero-sub" id="heroSub"></p>
+  <div class="controls-bar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="searchInput" type="text" autocomplete="off" />
+      <button class="search-clear" id="clearBtn">Esc</button>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+  </div>
+</header>
+
+<main id="patchesRoot"></main>
+
+<footer id="footerText"></footer>
+<div class="toast" id="toast"></div>
+
+<script src="patch_notes_data.js"></script>
+<script>
+const UI = {
+  es: {
+    pageTitle: "Z NEW GEN · Notas del Parche",
+    logo: "Z NEW GEN · PARCHES",
+    backGuide: "← Guía del Servidor",
+    shop: "Tienda y Kits",
+    badge: "HISTORIAL OFICIAL DE ACTUALIZACIONES · ES / EN / 日本語",
+    title: "Notas del Parche",
+    sub: "Todos los cambios de balance, economía, misiones, tienda y correcciones de Z NEW GEN en un solo lugar, siempre al día en Español, Inglés y Japonés.",
+    searchPh: "Buscar cambios... (ej. torretas, artefactos, 429, /maxlevel, bounty, shadowmane)",
+    cats: [
+      { id: "all", label: "Todos" },
+      { id: "pvp", label: "PvP y Torretas" },
+      { id: "economy", label: "Economía y Mercado" },
+      { id: "missions", label: "Misiones y Bounties" },
+      { id: "shop", label: "Tienda y Dinos" },
+      { id: "qol", label: "QoL y Fixes" }
+    ],
+    latestTag: "ACTUAL",
+    shareBtn: "Copiar enlace",
+    copied: "Copiado",
+    toastPrefix: "Copiado:",
+    expandHint: "Clic para ver todos los cambios ▾",
+    emptyTitle: "Sin cambios para ese filtro",
+    emptySub: "Prueba otra palabra o pulsa Esc para ver todas las notas del parche.",
+    footer: "Z NEW GEN · Ragnarok PvP x15 [3Man | 0 Alianzas] · Portal oficial y catálogo visual."
+  },
+  en: {
+    pageTitle: "Z NEW GEN · Patch Notes",
+    logo: "Z NEW GEN · PATCHES",
+    backGuide: "← Server Guide",
+    shop: "Shop & Kits",
+    badge: "OFFICIAL CHANGELOG · ES / EN / 日本語",
+    title: "Patch Notes",
+    sub: "Every balance change, economy update, mission system, shop overhaul and bug fix for Z NEW GEN — always up to date in Spanish, English and Japanese.",
+    searchPh: "Search changes... (e.g. turrets, artifacts, 429, /maxlevel, bounty, shadowmane)",
+    cats: [
+      { id: "all", label: "All" },
+      { id: "pvp", label: "PvP & Turrets" },
+      { id: "economy", label: "Economy & Market" },
+      { id: "missions", label: "Missions & Bounties" },
+      { id: "shop", label: "Shop & Dinos" },
+      { id: "qol", label: "QoL & Fixes" }
+    ],
+    latestTag: "LATEST",
+    shareBtn: "Copy link",
+    copied: "Copied",
+    toastPrefix: "Copied:",
+    expandHint: "Click to expand changes ▾",
+    emptyTitle: "No matching patch notes",
+    emptySub: "Try another keyword or press Esc to show all patch notes.",
+    footer: "Z NEW GEN · Ragnarok PvP x15 [3Man | No Alliances] · Official Server Portal."
+  },
+  ja: {
+    pageTitle: "Z NEW GEN · パッチノート",
+    logo: "Z NEW GEN · パッチ",
+    backGuide: "← サーバーガイド",
+    shop: "ショップ＆キット",
+    badge: "公式アップデート履歴 · ES / EN / 日本語",
+    title: "パッチノート",
+    sub: "Z NEW GEN のPvPバランス調整・経済システム・ミッション・ショップ刷新・不具合修正をスペイン語・英語・日本語でまとめて確認できます。",
+    searchPh: "変更内容を検索... (例: タレット, アーティファクト, 429, /maxlevel, バウンティ)",
+    cats: [
+      { id: "all", label: "すべて" },
+      { id: "pvp", label: "PvP・タレット" },
+      { id: "economy", label: "経済・市場" },
+      { id: "missions", label: "ミッション・賞金首" },
+      { id: "shop", label: "ショップ・恐竜" },
+      { id: "qol", label: "QoL・修正" }
+    ],
+    latestTag: "最新",
+    shareBtn: "リンクコピー",
+    copied: "コピー済",
+    toastPrefix: "コピーしました:",
+    expandHint: "クリックして詳細を開く ▾",
+    emptyTitle: "該当する変更点はありません",
+    emptySub: "別のキーワードを試すか Esc キーで全件表示してください。",
+    footer: "Z NEW GEN · Ragnarok PvP x15 [3Man | 同盟なし] · 公式ポータル"
+  }
+};
+
+let lang = "es";
+let activeCat = "all";
+let query = "";
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+function norm(s) {
+  return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function pick(obj) {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[lang] || obj.es || obj.en || "";
+}
+function matchesSearch(text) {
+  const q = norm(query.trim());
+  if (!q) return true;
+  const hay = norm(text);
+  return q.split(/\s+/).every(tok => hay.includes(tok));
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = UI[lang];
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = t.copied;
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1200);
+    }
+    const toast = document.getElementById("toast");
+    toast.textContent = `${t.toastPrefix} ${text}`;
+    toast.classList.add("show");
+    clearTimeout(window._t);
+    window._t = setTimeout(() => toast.classList.remove("show"), 1800);
+  });
+}
+
+function sharePatch(patchId, btn) {
+  const url = `${window.location.origin}${window.location.pathname}?lang=${lang}#${patchId}`;
+  copyText(url, btn);
+}
+
+function detectInitialLang() {
+  const p = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+  if (p === "ja" || p === "jp") return "ja";
+  if (p === "en") return "en";
+  if (p === "es") return "es";
+  const saved = (localStorage.getItem("znewgen_lang") || "").toLowerCase();
+  if (saved === "ja" || saved === "en" || saved === "es") return saved;
+  const nl = (navigator.language || "").toLowerCase();
+  if (nl.startsWith("ja")) return "ja";
+  if (nl.startsWith("en")) return "en";
+  return "es";
+}
+
+function setLang(l) {
+  if (!UI[l]) l = "es";
+  lang = l;
+  try { localStorage.setItem("znewgen_lang", l); } catch (_) {}
+  document.documentElement.lang = l;
+  document.title = UI[l].pageTitle;
+  document.getElementById("btnES").classList.toggle("active", l === "es");
+  document.getElementById("btnEN").classList.toggle("active", l === "en");
+  document.getElementById("btnJA").classList.toggle("active", l === "ja");
+  render();
+}
+
+function setCat(c) {
+  activeCat = c;
+  render();
+}
+
+function renderPatchBody(patch, filteredSections) {
+  return `
+    <div class="patch-body">
+      ${filteredSections.map(sec => `
+        <div class="cat-block">
+          <div class="cat-head ${esc(sec.tone || "")}">
+            <div class="cat-title">${esc(pick(sec.title))}</div>
+            <span class="pill pill-${esc(sec.tone || "gold")}">${sec.items.length}</span>
+          </div>
+          <div class="items-grid">
+            ${sec.items.map(it => {
+              const safeCmd = (it.cmd || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+              return `
+                <div class="change-item">
+                  <div class="change-top">
+                    <span class="change-tag">${esc(pick(it.tag))}</span>
+                    ${it.cmd ? `<button type="button" class="copy-btn" onclick="copyText('${safeCmd}', this)">${esc(it.cmd)}</button>` : ""}
+                  </div>
+                  <div class="change-title">${esc(pick(it.title))}</div>
+                  <div class="change-detail">${esc(pick(it.detail))}</div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>`;
+}
+
+function render() {
+  const t = UI[lang];
+  document.getElementById("logoText").textContent = t.logo;
+  document.getElementById("logoLink").href = `index.html?lang=${lang}`;
+  document.getElementById("backGuideLink").textContent = t.backGuide;
+  document.getElementById("backGuideLink").href = `index.html?lang=${lang}`;
+  document.getElementById("shopLink").textContent = t.shop;
+  document.getElementById("shopLink").href = `tienda.html?lang=${lang}`;
+  document.getElementById("heroBadge").textContent = t.badge;
+  document.getElementById("heroTitle").textContent = t.title;
+  document.getElementById("heroSub").textContent = t.sub;
+  document.getElementById("searchInput").placeholder = t.searchPh;
+  document.getElementById("footerText").innerHTML = `${esc(t.footer)} · <a href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">Discord</a>`;
+
+  document.getElementById("filterBar").innerHTML = t.cats.map(c => `
+    <button type="button" class="filter-pill ${activeCat === c.id ? "active" : ""}" onclick="setCat('${c.id}')">${esc(c.label)}</button>
+  `).join("");
+
+  const patches = Array.isArray(window.PATCH_NOTES) ? window.PATCH_NOTES : [];
+  const isSearching = query.trim().length > 0;
+  let renderedCount = 0;
+
+  const html = patches.map(patch => {
+    const filteredSections = (patch.sections || [])
+      .filter(sec => activeCat === "all" || sec.category === activeCat)
+      .map(sec => {
+        const items = (sec.items || []).filter(it => {
+          const blob = `${patch.version} ${pick(patch.title)} ${pick(sec.title)} ${pick(it.tag)} ${pick(it.title)} ${pick(it.detail)} ${it.cmd || ""}`;
+          return matchesSearch(blob);
+        });
+        return { ...sec, items };
+      })
+      .filter(sec => sec.items.length > 0);
+
+    if (!filteredSections.length) return "";
+    renderedCount++;
+
+    const headInner = `
+      <div class="patch-head">
+        <div class="patch-meta-row">
+          <div class="patch-badges">
+            ${patch.latest ? `<span class="pill pill-emerald">${esc(t.latestTag)}</span>` : ""}
+            <span class="pill pill-version">${esc(patch.version)}</span>
+            ${patch.badge ? `<span class="pill pill-gold">${esc(pick(patch.badge))}</span>` : ""}
+            <span class="patch-date">${esc(patch.date)}</span>
+          </div>
+          <button type="button" class="copy-btn" onclick="event.stopPropagation(); sharePatch('${esc(patch.id)}', this)">${esc(t.shareBtn)}</button>
+        </div>
+        <h2 class="patch-title">${esc(pick(patch.title))}</h2>
+        <p class="patch-summary">${esc(pick(patch.summary))}</p>
+        ${!patch.latest && !isSearching ? `<div class="acc-hint">${esc(t.expandHint)}</div>` : ""}
+      </div>`;
+
+    if (patch.latest || isSearching) {
+      return `
+        <article class="patch-card ${patch.latest ? "latest" : ""}" id="${esc(patch.id)}">
+          ${headInner}
+          ${renderPatchBody(patch, filteredSections)}
+        </article>`;
+    }
+
+    return `
+      <article class="patch-card" id="${esc(patch.id)}">
+        <details class="patch-accordion">
+          <summary>${headInner}</summary>
+          ${renderPatchBody(patch, filteredSections)}
+        </details>
+      </article>`;
+  }).join("");
+
+  document.getElementById("patchesRoot").innerHTML = renderedCount > 0 ? html : `
+    <div class="empty-state">
+      <h3>${esc(t.emptyTitle)}</h3>
+      <p>${esc(t.emptySub)}</p>
+    </div>`;
+}
+
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", e => { query = e.target.value; render(); });
+document.getElementById("clearBtn").addEventListener("click", () => {
+  query = ""; searchInput.value = ""; render(); searchInput.focus();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { query = ""; searchInput.value = ""; render(); }
+  else if (e.key === "/" && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); }
+});
+
+setLang(detectInitialLang());
+</script>
+</body>
+</html>
