@@ -304,14 +304,14 @@ window.PATCH_NOTES = [
           {
             tag: { es: "Endgame", en: "Endgame", ja: "エンドゲーム" },
             title: {
-              es: "Nueva Tienda Élite (E1–E18) y Titanes de Extinction (G1–G3)",
-              en: "New Elite Shop (E1–E18) & Extinction Titans (G1–G3)",
-              ja: "エリートショップ（E1〜E18）＆エクスティンクション・タイタン（G1〜G3）"
+              es: "Nueva Tienda Élite (E1–E19 · 100% Impronta), Silla Andrewsarchus S18 y Titanes (G1–G3)",
+              en: "New Elite Shop (E1–E19 · 100% Imprint), Ascendant Andrewsarchus Saddle S18 & Titans (G1–G3)",
+              ja: "エリートショップ（E1〜E19・刷り込み100%）・至高アンドリューサドルS18＆タイタン（G1〜G3）"
             },
             detail: {
-              es: "18 dinos Élite Nivel 450 (100,000–300,000 pts) y los 3 Titanes (10,000,000 pts, sin cryopod, alimentación de Titanes habilitada para que no mueran de hambre). Subastas exclusivas de Astrocetus (puja mín. 50,000 pts).",
-              en: "18 Level 450 Elite dinos (100,000–300,000 pts) and all 3 Extinction Titans (10,000,000 pts, no cryo, raid dino feeding enabled so Titans don't starve). Auctions are now Astrocetus-only (50,000 pts min bid).",
-              ja: "Lv.450エリート恐竜18種（100,000〜300,000 pts）と3種のタイタン（10,000,000 pts・クライオ不可・餌やり有効）を実装。オークションはアストロセタス限定（最低入札50,000 pts）となりました。"
+              es: "19 dinos Élite Nivel 450 con 100% de impronta al comprador (100,000–300,000 pts, incluye nuevo E19 Andrewsarchus), nueva Montura Ascendente de Andrewsarchus (S18: armadura 85, daño 160%, 1,800 pts) y los 3 Titanes permanentes (10,000,000 pts, sin cryopod).",
+              en: "19 Level 450 Elite dinos with 100% buyer imprint (100,000–300,000 pts, including new E19 Andrewsarchus), new Ascendant Andrewsarchus Saddle (S18: 85 armor, 160% dmg, 1,800 pts) and all 3 permanent Titans (10,000,000 pts, no cryo).",
+              ja: "購入者へ刷り込み100%付与のLv.450エリート恐竜19種（100,000〜300,000 pts・新E19アンドリューサルクス追加）、至高アンドリューサルクスサドル（S18：防御85・攻撃160%・1,800 pts）、永久タイタン3種（10,000,000 pts）を実装。"
             },
             cmd: "/shop elite"
           },
