@@ -1134,10 +1134,11 @@ const CONTENT = {
     startHead: "Empieza en 60 Segundos",
     startPill: "Guía Paso a Paso",
     startSteps: [
-      { k: "Paso 1 · Al Entrar", v: "Saca tus 3 Kits Gratis y 72h de Paz", n: "Escribe /kit 1, /kit 2 y /kit 3 (funcionan en todo el mapa). Tienes 3 días (72h) de Protección de Novato (/npp): nadie puede matarte ni raidearte, pero si atacas tú primero o usas /pvp la pierdes. Recuerda: 3Man, SIN alianzas y MÁXIMO 2 BASES POR TRIBU." },
-      { k: "Paso 2 · Gana 30k–55k/Día", v: "Contratos PvE, Misiones PvP y Bounties", n: "Escribe /misiones para ver tus 3 contratos diarios personales de dinos (~30,000 pts/día sin impuestos), /bounty para tus 2 misiones PvP (10k–14k) + Bounties a los más ricos (10k–25k), y /mercado para la Hora Dorada (+40%)." },
+      { k: "Paso 1 · Al Entrar", v: "Saca tus 3 Kits Gratis y 72h de Paz", n: "Escribe /kit 1, /kit 2 y /kit 3 (funcionan en todo el mapa). Tienes 3 días (72h) de Protección de Novato (/npp): nadie puede matarte ni raidearte y NUNCA se pierde por accidente (solo escribiendo /npp off o /pvp). Recuerda: 3Man, SIN alianzas y MÁXIMO 2 BASES POR TRIBU." },
+      { k: "Paso 2 · Gana 30k–55k/Día", v: "Contratos PvE, Misiones PvP y Bounties", n: "Escribe /misiones para ver tus 3 contratos diarios personales de dinos (~30,000 pts/día sin impuestos), /bounty para tus 2 misiones PvP (10k–14k) + Bounties a los más ricos (10k–25k), y /mercado para la Hora Dorada (+40%). Solo Players ganan 300 pts/15m y tope de 300k/día en /sell." },
       { k: "Paso 3 · Base Sin Farmeo Aburrido", v: "Generador Inalámbrico, /llenar y /spy", n: "Tu generador de gasolina da luz SIN CABLES en 21m (no-Tek). Equipa cualquier Catalejo para ver stats base y mutaciones, llena torretas en 1s con /llenar, encola balas con /balas y controla tus mesas con /apagar y /encender (nunca se apagan solas)." },
-      { k: "Paso 4 · Juego Limpio", v: "100% NO ADMIN ABUSE", n: "Cero favoritismos: cada comando administrativo queda público en vivo (/adminlog). En horario No-Raid hay Anti-Soak (3 avisos de 10s acumulados 30m = bandera 30m de insta-eliminación por torretas Pesadas/Tek)." }
+      { k: "Paso 4 · Alertas de Raideo al Celular", v: "DM Privado en Discord (/raidalerta)", n: "Recibe un DM privado en Discord si atacan tu base: 1) Únete a nuestro Discord con DMs abiertos. 2) En Discord ve a Ajustes (⚙️) → Avanzado → activa Modo Desarrollador. 3) Clic derecho en tu perfil (o ⋮ en celular) → Copiar ID de usuario (17–20 dígitos). 4) En el juego escribe /raidalerta <TuID> (te llegará un DM de prueba). Desactivar: /raidalerta off." },
+      { k: "Paso 5 · Juego Limpio", v: "100% NO ADMIN ABUSE", n: "Cero favoritismos: cada comando administrativo queda público en vivo (/adminlog). En horario No-Raid hay Anti-Soak (3 avisos de 10s acumulados 30m = bandera 30m de insta-eliminación por torretas Pesadas/Tek)." }
     ],
     ratesHead: "Rates y Balance del Servidor",
     ratesPill: "PvP Competitivo · 3Man",
@@ -1296,6 +1297,7 @@ const CONTENT = {
       { cmd: "/subasta", copy: "/subasta", cat: "Mercado", desc: "Subasta especial de Astrocetus (evento admin). Puja con /pujar <Pts> y reclama con /reclamar.", kw: "auction astrocetus pujar" },
       { cmd: "/daily", copy: "/daily", cat: "Eventos", desc: "Reclama tu recompensa diaria de racha (75 a 400 pts; bonos VIP).", kw: "diaria racha" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Evento", desc: "Mié/Sáb/Dom 19:00 (aviso 18:50): tepea a la Zona Segura PvE de Valhalla (CD 10s), muestra tu posición privada War Score o reclama Cryopod 450 / Chibi / Elemento.", kw: "valhalla boss guardian altares" },
+      { cmd: "/raidalerta <DiscordID>  |  /raidalerta off", copy: "/raidalerta ", cat: "Discord & Base", desc: "Vincula tu Discord User ID (Modo Desarrollador → Copiar ID) para recibir alertas de raideo por DM privado si atacan tu base.", kw: "raidalerta raidalert discord dm aviso base" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "Cueva PvP", desc: "Cueva de los Hongos: muestra Bulbos activos (respawn 45m) y recuerda que cada mob salvaje da +10 Mutagen.", kw: "mutagen hongos cueva bulbos" },
       { cmd: "/evento", copy: "/evento", cat: "Eventos", desc: "Consulta evento mundial activo, GPS en vivo y minutos para el próximo.", kw: "evento gps" },
       { cmd: "/racha", copy: "/racha", cat: "Eventos PvP", desc: "Muestra el Top 5 en vivo del torneo KillRace PvP y el premio en juego.", kw: "racha kills torneo killrace" },
@@ -1353,10 +1355,11 @@ const CONTENT = {
     startHead: "Start in 60 Seconds",
     startPill: "Step-by-Step Guide",
     startSteps: [
-      { k: "Step 1 · First Login", v: "Grab 3 Free Kits & 72h Peace Shield", n: "Type /kit 1, /kit 2 & /kit 3 anywhere on the map. You start with 3 days (72h) of Newbie Protection (/npp): nobody can kill or raid you, but attacking first or typing /pvp removes it. Remember: 3Man, NO alliances & MAX 2 BASES PER TRIBE." },
-      { k: "Step 2 · Earn 30k–55k/Day", v: "PvE Contracts, PvP Missions & Bounties", n: "Type /missions for your 3 personal daily dino contracts (~30,000 tax-free pts/day), /bounty for your 2 PvP missions (10k–14k) + richest-player Bounties (10k–25k), and /market for Golden Hour (+40%)." },
+      { k: "Step 1 · First Login", v: "Grab 3 Free Kits & 72h Peace Shield", n: "Type /kit 1, /kit 2 & /kit 3 anywhere on the map. You start with 3 days (72h) of Newbie Protection (/npp): nobody can kill or raid you and it is NEVER lost accidentally (only by typing /npp off or /pvp). Remember: 3Man, NO alliances & MAX 2 BASES PER TRIBE." },
+      { k: "Step 2 · Earn 30k–55k/Day", v: "PvE Contracts, PvP Missions & Bounties", n: "Type /missions for your 3 personal daily dino contracts (~30,000 tax-free pts/day), /bounty for your 2 PvP missions (10k–14k) + richest-player Bounties (10k–25k), and /market for Golden Hour (+40%). Solo players earn 300 pts/15m and a 300k/day /sell cap." },
       { k: "Step 3 · Zero Boring Grind", v: "Wireless Generator, /fill & /spy", n: "Your Gas Generator powers non-Tek benches WIRELESSLY within 21m. Hold any vanilla Spyglass to inspect base stats & mutations, fill turrets in 1s with /fill, queue ARB with /craftarb & toggle stations manually with /off and /on (never auto-shuts off)." },
-      { k: "Step 4 · Fair Play", v: "100% NO ADMIN ABUSE", n: "Zero favoritism: every admin command is logged live & publicly (/adminlog). During No-Raid hours, Anti-Soak enforces 3 warnings x 10s (held 30m) = 30m insta-kill flag against Heavy/Tek turrets." }
+      { k: "Step 4 · Mobile Raid Alerts", v: "Private Discord DMs (/raidalert)", n: "Get instant Discord DMs if your base is attacked: 1) Join our Discord with DMs open. 2) Discord Settings (⚙️) → Advanced → enable Developer Mode. 3) Right-click your profile (or ⋮ on mobile) → Copy User ID (17–20 digits). 4) In-game type /raidalert <YourID> (instant test DM!). Disable: /raidalert off." },
+      { k: "Step 5 · Fair Play", v: "100% NO ADMIN ABUSE", n: "Zero favoritism: every admin command is logged live & publicly (/adminlog). During No-Raid hours, Anti-Soak enforces 3 warnings x 10s (held 30m) = 30m insta-kill flag against Heavy/Tek turrets." }
     ],
     ratesHead: "Server Rates & PvP Balance",
     ratesPill: "Competitive PvP · 3Man",
@@ -1515,6 +1518,7 @@ const CONTENT = {
       { cmd: "/auction", copy: "/auction", cat: "Market", desc: "Special Astrocetus Auction (admin event). Bid with /bid <Pts> & claim with /claim.", kw: "auction astrocetus bid" },
       { cmd: "/daily", copy: "/daily", cat: "Events", desc: "Claim daily login streak reward (75 to 400 pts; VIP bonuses).", kw: "streak reward" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Event", desc: "Wed/Sat/Sun 19:00 (18:50 prep): teleport to Valhalla PvE Prep SafeZone (10s CD), view private War Score rank or claim Lvl 450 Cryopod / Chibi / Element.", kw: "valhalla boss guardian altars" },
+      { cmd: "/raidalert <DiscordID>  |  /raidalert off", copy: "/raidalert ", cat: "Discord & Base", desc: "Link your Discord User ID (Settings → Advanced → Developer Mode → Copy User ID) to get private Discord DMs whenever your base takes enemy damage.", kw: "raidalert raidalerta discord dm base" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "PvP Cave", desc: "Mushroom Cave: shows active glowing Bulbs (45m respawn) plus +10 Mutagen per wild mob kill!", kw: "mutagen mushroom cave bulbs" },
       { cmd: "/event", copy: "/event", cat: "Events", desc: "Check active world event, live GPS and time until next event.", kw: "event gps" },
       { cmd: "/killrace", copy: "/killrace", cat: "PvP Events", desc: "View live Top 5 Kill Race leaderboard and prize pool.", kw: "killrace tournament" },
@@ -1572,10 +1576,11 @@ const CONTENT = {
     startHead: "60秒で始めるスタートガイド",
     startPill: "ステップ別ガイド",
     startSteps: [
-      { k: "ステップ1 · 初回ログイン", v: "初期キット受取＆3日間（72h）初心者保護", n: "チャットで /kit 1 と入力（マップどこでも使用可・20分ごとに自動チャージ・最大2回分ストック）。開始後3日間（72時間）は初心者保護（/npp）が有効で攻撃やレイドを受けませんが、自分から攻撃するか /pvp を入力すると解除されます（敵拠点のタレットは通常通りダメージを受けます）。1トライブ最大2拠点までです。" },
-      { k: "ステップ2 · ポイント獲得", v: "プレイ報酬・/daily・資源売却", n: "ログインしているだけで15分ごとにポイント獲得。毎日 /daily を受け取り、Z-MARKETで資源売却（/shopsell や2倍買取のホットデマンド /demand）やイベント参加（/event, /valhalla）で稼げます。" },
-      { k: "ステップ3 · カラーバリアの意味", v: "各ドームの役割", n: "オベリスク（青・緑・赤）とZ-MARKET（金）＝セーフゾーン（PvP禁止・燃料不要の作業台＆無料TPあり・戦闘後は60秒待機）。フィールドの赤ドーム＝PvPイベント開催中。大型ローテーションドーム（水:砂漠・土:沼地・日:雪原）＝ヴァルハラ。" },
-      { k: "ステップ4 · フェアプレイ", v: "100% 管理者不正ゼロ", n: "依怙贔屓なし：すべての管理者コマンドはリアルタイムで公開記録されます。いつでも /adminlog で確認可能。熱いPvPと健全な掛け合いは歓迎ですが、暴言・ハラスメントは厳禁です。" }
+      { k: "ステップ1 · 初回ログイン", v: "初期キット受取＆3日間（72h）初心者保護", n: "チャットで /kit 1, /kit 2, /kit 3 を入力。開始後3日間（72時間）の初心者保護（/npp）は誤爆で解除されず、/npp off または /pvp を手動入力した時のみ解除されます。3Man・同盟なし・最大2拠点。" },
+      { k: "ステップ2 · ポイント獲得", v: "プレイ報酬・/daily・資源売却（ソロ優遇あり）", n: "15分ごとに自動ポイント獲得（ソロ勢は15分毎300 pts＆/sell上限300k/日）。毎日 /daily・/missions・Z-MARKET資源売却やイベント参加で効率よく稼げます。" },
+      { k: "ステップ3 · カラーバリアの意味", v: "各ドームの役割", n: "オベリスク（青・緑・赤）とZ-MARKET（金）＝セーフゾーン。フィールドの赤ドーム＝PvPイベント開催中。大型ローテーションドーム（水:砂漠・土:沼地・日:雪原）＝ヴァルハラ。" },
+      { k: "ステップ4 · レイド警報DM連携", v: "Discord DM通知（/raidalert）", n: "拠点攻撃時にスマホへ即時DM通知：1) 公式Discordに参加しDMを開放。2) Discord設定（⚙️）→詳細設定→開発者モードをON。3) 自分のプロフィールを右クリック（スマホは⋮）→「ユーザーIDをコピー」（17〜20桁）。4) ゲーム内で /raidalert <ユーザーID> と入力（テストDMが届きます）。解除は /raidalert off。" },
+      { k: "ステップ5 · フェアプレイ", v: "100% 管理者不正ゼロ", n: "依怙贔屓なし：すべての管理者コマンドはリアルタイムで公開記録されます（/adminlog）。熱いPvPと健全な掛け合いは歓迎ですが、暴言・ハラスメントは厳禁です。" }
     ],
     ratesHead: "サーバー倍率・基本仕様",
     ratesPill: "競技PvP · 3Man",
@@ -1728,6 +1733,7 @@ const CONTENT = {
       { cmd: "/bounty [名前] [Pts]  |  /bounties", copy: "/bounty", cat: "PvP＆マーケット", desc: "懸賞金の確認・設定（最低500pts・キャンセルは /bounty cancel）。", kw: "懸賞金 バウンティ" },
       { cmd: "/daily", copy: "/daily", cat: "イベント", desc: "毎日ログイン連続ボーナスを受け取る（75〜400pts・VIP特典あり）。", kw: "デイリー 毎日" },
       { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "大型イベント", desc: "水土日19:00(18:50予告)：ヴァルハラPvE準備セーフゾーンへ転送(CD10秒)、個人War Score順位確認、Lv.450クライオ・チビ・エレメント受取。", kw: "ヴァルハラ ボス 祭壇" },
+      { cmd: "/raidalert <DiscordID>  |  /raidalert off", copy: "/raidalert ", cat: "Discord・拠点", desc: "DiscordユーザーID（設定→詳細設定→開発者モード→IDをコピー）を連携し、拠点攻撃時にDMで即時通知を受け取ります。", kw: "レイド 通知 discord dm 拠点" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "PvP洞窟", desc: "変異原洞窟（キノコ洞窟）：発生中のバルブ（各3〜5変異原・45分リスポーン）とGPS座標を表示。", kw: "変異原 洞窟 ムタジェン" },
       { cmd: "/event  |  /evento", copy: "/event", cat: "イベント", desc: "開催中のワールドイベント、GPS座標、次回までの残り時間を確認。", kw: "イベント 座標" },
       { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "PvPイベント", desc: "開催中のキルレース上位5名と賞金プールを表示。", kw: "キルレース 大会" },

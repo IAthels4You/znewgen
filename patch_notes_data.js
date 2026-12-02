@@ -152,6 +152,20 @@ window.PATCH_NOTES = [
             }
           },
           {
+            tag: { es: "Tienda", en: "Shop", ja: "ショップ" },
+            title: {
+              es: "Nueva Caña de Pescar Artesanal (T6 · Farmeo de Planos) y Dinos Élite con 100% Impronta",
+              en: "New Mastercraft Fishing Rod (T6 · BP Farming) & 100% Imprint on All Elite Dinos",
+              ja: "新商品「名工の釣り竿（T6・設計図集め用）」追加＆全エリート恐竜100%刷り込み対応"
+            },
+            detail: {
+              es: "Basado en el feedback de la comunidad: añadimos la Caña de Pescar Artesanal / Mastercraft (ID: T6 · 1,200 pts) en la tienda para ofrecer una alternativa sólida de farmeo de planos sin depender 24/7 del Gólem de Lava. Además, todos los Dinos Élite Nivel 450 (E1–E19) ahora se entregan con 100% Impronta al comprador, manteniéndose castrados para preservar el equilibrio: dinos fuertes listos para usar en tienda, mientras el tameo salvaje, la crianza, las mutaciones y los eventos siguen siendo el camino real para criar líneas superiores.",
+              en: "Based on community feedback: added a Mastercraft Fishing Rod (ID: T6 · 1,200 pts) to the shop to give everyone a solid way to farm blueprints without having to grind Lava Golem 24/7. Additionally, all Level 450 Elite Shop dinos (E1–E19) are upgraded to 100% buyer imprint while staying neutered—giving you a strong, ready-to-go dino while keeping wild hunting, breeding, mutations, and events as the true path for breeders.",
+              ja: "コミュニティの意見を受け、溶岩ゴーレム周回に頼らず設計図を集められる「名工の釣り竿（ID: T6 · 1,200 pts）」をショップに追加しました。また、全Lv.450エリート恐竜（E1〜E19）を購入者への刷り込み100%へ強化（去勢済み仕様は維持）。即戦力としての強さと、野生厳選・ブリーディング・変異・イベントの価値を両立しています。"
+            },
+            cmd: "/buy T6"
+          },
+          {
             tag: { es: "Mercado", en: "Market", ja: "経済調整" },
             title: {
               es: "Piso protegido de reserva (10,000), curación en 25k y /toppoints privado",
