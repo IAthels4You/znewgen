@@ -4,10 +4,227 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.1",
+    version: "v2.1",
+    date: "2026-12-02",
+    latest: true,
+    badge: {
+      es: "NUEVO PARCHE",
+      en: "NEW PATCH",
+      ja: "最新パッチ"
+    },
+    title: {
+      es: "Valhalla 2.0 (1 Hora y Luna de Sangre), Paridad Solo Player y Mejoras PvP",
+      en: "Valhalla 2.0 (1-Hour Blood Moon), Solo Player Parity & PvP Upgrades",
+      ja: "ヴァルハラ2.0（1時間・ブラッドムーン）・ソロプレイヤー均衡化＆PvP改善"
+    },
+    summary: {
+      es: "Valhalla evoluciona a un Mega-Evento de 1 hora con 4 fases (incluyendo Fase 4: Luna de Sangre + KillRace), 3 fases de furia del Guardián, cúpulas temáticas neón, Zona Segura PvE de preparación, podio completo con Lobo Solitario, Mártir Glorioso y Venganza x2, respawn PvP en 10s, paridad económica para Solo Players (300 pts/15m y cap 300k/día) y catch-up de 5 días para nuevos jugadores.",
+      en: "Valhalla evolves into a 1-hour, 4-phase Mega-Event (featuring Phase 4: Blood Moon + automatic KillRace), 3 Guardian rage phases, neon boss-themed domes, a PvE Prep SafeZone, full War Score podium with Lone Wolf, Glorious Martyr & 2x Revenge, flat 10s PvP respawn, Solo Player economic parity (300 pts/15m & 300k/day sell cap), and 5-day new-player catch-up.",
+      ja: "ヴァルハラが1時間・4フェーズ構成へ進化（フェーズ4「ブラッドムーン＋KillRace自動発動」追加）、ボス3段階激怒、ボス別ネオンドーム、PvE準備セーフゾーン、War Score表彰台・一匹狼・栄光の殉教者・リベンジ2倍、PvPリスポーン10秒固定、ソロ勢の経済均衡化（15分毎300pts＆売却上限30万/日）、新規5日間キャッチアップを実装。"
+    },
+    sections: [
+      {
+        category: "events",
+        tone: "purple",
+        title: {
+          es: "Mega-Evento VALHALLA 2.0: 1 Hora, 4 Fases y Zona Segura PvE",
+          en: "VALHALLA 2.0 Mega-Event: 1 Hour, 4 Phases & PvE Prep SafeZone",
+          ja: "大型イベント VALHALLA 2.0：1時間構成・4フェーズ＆PvE準備セーフゾーン"
+        },
+        items: [
+          {
+            tag: { es: "1 Hora", en: "1 Hour", ja: "1時間構成" },
+            title: {
+              es: "Nueva Fase 4: LUNA DE SANGRE (16m) + KillRace automático tras 7m de Extracción",
+              en: "New Phase 4: BLOOD MOON (16m) + Auto KillRace after 7m Extraction",
+              ja: "新フェーズ4「ブラッドムーン（16分）」＋KillRace自動発動（撤収7分後）"
+            },
+            detail: {
+              es: "Tras Fase 2 (Altares) la Cúpula Dorada se abre 7 minutos para saquear la Bóveda y guardar botín en base. Luego vuelve a sellarse en ROJO por 16 minutos para LUNA DE SANGRE con KillRace automático, Kills PvP x3 (+1,500 pts), bono Shutdown (+1,000 pts al cortar racha de 3+), Drops Rojos cada 45s, +400 pts/min y premio final Señor de la Sangre (+3,000 pts + 150 Elemento).",
+              en: "After Phase 2 (Altars), the Gold Dome opens for 7 minutes so winners can extract loot and regroup. It then re-seals in RED for 16 minutes of BLOOD MOON featuring an automatic KillRace, 3x PvP Kills (+1,500 pts), Shutdown bonus (+1,000 pts for ending a 3+ streak), faster Red Drops every 45s, +400 pts/min, and the Blood Lord closing prize (+3,000 pts + 150 Element).",
+              ja: "フェーズ2終了後、金ドームが7分間開放され戦利品を回収・再装備できます。その後再び赤ドームが16分間封印され「ブラッドムーン」が開幕。KillRace自動連動、PvPキル3倍（+1,500 pts）、3連キル阻止シャットダウン（+1,000 pts）、45秒毎の赤ドロップ、毎分+400 pts、最終賞「血の覇者（+3,000 pts＋エレメント150）」が発動します。"
+            },
+            cmd: "/valhalla"
+          },
+          {
+            tag: { es: "Guardián", en: "Guardian", ja: "ボス激怒" },
+            title: {
+              es: "3 Fases de Furia del Guardián y Cúpula Inicial Temática Neón",
+              en: "3 Guardian Rage Phases & Boss-Themed Neon Opening Dome",
+              ja: "ガーディアン3段階激怒フェーズ＆ボス別ネオン開始ドーム"
+            },
+            detail: {
+              es: "El Guardián ahora escala su daño dinámicamente al 50% HP (Modo Furia: +25% daño) y al 25% HP (Modo Berserker: +55% daño) en todas las dificultades (Fácil, Normal y Difícil). Al iniciar el evento, la cúpula adopta el color neón del Jefe: Morado venenoso (Broodmother), Naranja lava (Megapithecus), Verde radiactivo (Forest Titan) o Cyan fosforescente (Ice Titan).",
+              en: "The Guardian now dynamically escalates its damage at 50% HP (Enraged Mode: +25% damage) and 25% HP (Berserker Mode: +55% damage) across Easy, Normal and Hard. During Prep & Phase 1, the dome glows with the Guardian's signature neon color: Venom Purple (Broodmother), Lava Orange (Megapithecus), Radioactive Green (Forest Titan) or Neon Cyan (Ice Titan).",
+              ja: "ガーディアンは難易度（Easy/Normal/Hard）を問わずHP50%で激怒モード（与ダメ+25%）、HP25%でバーサーカーモード（与ダメ+55%）へ段階強化されます。準備＆フェーズ1のドームもボス固有ネオン色（クモ:毒紫／ゴリラ:溶岩オレンジ／森タイタン:蛍光緑／氷タイタン:蛍光シアン）で発光します。"
+            }
+          },
+          {
+            tag: { es: "Zona PvE", en: "PvE Zone", ja: "準備エリア" },
+            title: {
+              es: "Preaviso 10 min antes (con Dino #1 anunciado) + Zona Segura PvE + /valhalla en 10s",
+              en: "10-Min Pre-Notice (with #1 Dino Revealed) + PvE Prep SafeZone + 10s /valhalla",
+              ja: "10分前予告（1位恐竜の事前発表）＋PvE準備セーフゾーン＆/valhalla 10秒CD"
+            },
+            detail: {
+              es: "Valhalla avisa ahora 10 minutos antes (18:50) revelando desde el principio el Dino Élite Nvl 450 sin castrar del día. Se crea una Zona Segura PvE temporal (burbuja verde) justo afuera del domo principal donde te lleva /valhalla (CD bajado de 90s a 10s) para sacar dinos de Cryopod y equiparte antes de cruzar al combate.",
+              en: "Valhalla now announces 10 minutes early (18:50) revealing that match's Breedable Lvl 450 Elite Dino upfront. A temporary PvE Prep SafeZone (green bubble) spawns right outside the main dome—/valhalla (cooldown reduced from 90s to 10s) teleports you there to uncryo dinos and gear up safely before crossing into battle.",
+              ja: "開催10分前（18:50）から当日の1位賞品Lv.450恐竜を事前発表。メインドーム直外に緑色の一時PvEセーフゾーンが出現し、/valhalla（クールダウン90秒→10秒短縮）で安全に転送されて恐竜展開・装備準備を行えます。"
+            },
+            cmd: "/valhalla"
+          },
+          {
+            tag: { es: "Elemento", en: "Element", ja: "エレメント" },
+            title: {
+              es: "Nueva economía de Elemento y reparto al Top 3 de daño al Guardián",
+              en: "Rebalanced Element economy & Top 3 Guardian Damage split",
+              ja: "エレメント経済の最適化＆ボス与ダメTop3分配"
+            },
+            detail: {
+              es: "Bóveda Suprema ajustada a 250 Elemento y Drops Rojos a 5–10 Elemento. Al caer el Guardián, los 500 Elemento se reparten al Top 3 de daño al Jefe (250 / 150 / 100 con 3+, 300 / 200 con 2, 500 con 1) y el Chibi Épico del Guardián se entrega al #1 en daño.",
+              en: "Supreme Vault adjusted to 250 Element and Red Drops to 5–10 Element. On Guardian kill, 500 total Element is split among the Top 3 Boss damage dealers (250 / 150 / 100 for 3+, 300 / 200 for 2, 500 for 1) and the Epic Chibi goes to the #1 damage dealer.",
+              ja: "至高の宝物庫をエレメント250個、赤ドロップを5〜10個へ調整。ボス討伐時のエレメント500個は与ダメージTop3へ分配（3人以上:250/150/100、2人:300/200、1人:500）され、エピックチビは与ダメ1位へ授与されます。"
+            }
+          },
+          {
+            tag: { es: "Podio", en: "Podium", ja: "表彰台" },
+            title: {
+              es: "Podio War Score ampliado, Pool PvP curado (11 dinos), Lobo Solitario y Mártir Glorioso",
+              en: "Expanded War Score Podium, Curated 11-Dino PvP Pool, Lone Wolf & Glorious Martyr",
+              ja: "War Score表彰台拡大・精選PvP恐竜11種・一匹狼＆栄光の殉教者"
+            },
+            detail: {
+              es: "#1 Campeón (+5,000 pts + Cryopod Nvl 450 SIN CASTRAR de 11 dinos meta PvP: Giga, Carcha, Shadowmane, Managarmr, Rhyniognatha, Reaper King, Voidwyrm, Astrodelphis, Andrewsarchus, Golem de Roca y Noglin), #2 Escudo de Odín (+3,000 pts + 150 Elemento), #3 Guerrero de Sangre (+2,000 pts + 100 Elemento), #4+ con >=50 WS (+1,000 pts). Además: Bono Lobo Solitario (+35% War Score automático al pelear solo contra tribus de 2+) y Mártir Glorioso (+2,000 pts + 100 Elemento al guerrero con más muertes peleando).",
+              en: "#1 Champion (+5,000 pts + Breedable Lvl 450 Cryopod from 11 curated PvP dinos: Giga, Carcha, Shadowmane, Managarmr, Rhyniognatha, Reaper King, Voidwyrm, Astrodelphis, Andrewsarchus, Rock Elemental & Noglin), #2 Shield of Odin (+3,000 pts + 150 Element), #3 Blood Warrior (+2,000 pts + 100 Element), #4+ with >=50 WS (+1,000 pts). Plus: automatic Lone Wolf (+35% War Score when fighting solo vs 2+ tribes) and Glorious Martyr (+2,000 pts + 100 Element for most active combat deaths).",
+              ja: "1位（+5,000 pts＋精選PvP恐竜11種Lv.450クライオ：ギガ、カルカロ、シャドウメイン、マナガルム、リニオグナタ、リーパー、ヴォイドワーム、アストロデルフィス、アンドリュー、ゴーレム、ノグリン）、2位（+3,000 pts＋エレメント150）、3位（+2,000 pts＋エレメント100）、4位以下WS50以上（+1,000 pts）。さらに一匹狼ボーナス（War Score+35%）と栄光の殉教者（+2,000 pts＋エレメント100）を追加。"
+            }
+          },
+          {
+            tag: { es: "Remontada", en: "Comeback", ja: "逆転要素" },
+            title: {
+              es: "Venganza x2 War Score, Ranking Privado y Alertas Moradas sin solapamiento",
+              en: "2x War Score Revenge, Private Live Rank & Non-Overlapping Purple Alerts",
+              ja: "リベンジWar Score2倍・個人順位通知＆視認性向上"
+            },
+            detail: {
+              es: "Al morir en PvP, al aterrizar con /valhalla en la Zona Segura PvE verás quién te mató: si te vengas ganas x2 War Score (+80 WS). Durante el evento tu posición (#X de Y) se envía en privado cada 45s sin revelar al líder, y todas las alertas usan estilo morado grande con cola espaciada para que nunca se encimen.",
+              en: "When killed in PvP, landing in the PvE Prep SafeZone via /valhalla shows your killer—getting Revenge awards 2x War Score (+80 WS). Your live rank (#X of Y) is sent privately every 45s without exposing the leader, and all alerts use large vivid-purple banners with an anti-overlap queue.",
+              ja: "PvPで倒された後、/valhalla で準備セーフゾーンへ戻ると自分を倒した相手が表示され、リベンジ達成でWar Score2倍（+80 WS）。進行中は自分の順位（#X/Y）のみ45秒ごとに個別通知され、全アラートは重なり防止キュー付きの見やすい大型パープル表示へ刷新しました。"
+            }
+          }
+        ]
+      },
+      {
+        category: "economy",
+        tone: "gold",
+        title: {
+          es: "Paridad para Solo Players, Catch-Up Nuevos y Protección del Mercado",
+          en: "Solo Player Parity, New-Player Catch-Up & Market Protection",
+          ja: "ソロプレイヤー均衡化・新規救済＆マーケット保護"
+        },
+        items: [
+          {
+            tag: { es: "Solo", en: "Solo", ja: "ソロ優遇" },
+            title: {
+              es: "Paridad 1:1 para Solo Players: 300 pts/15m y cap diario de 300,000 pts en /sell",
+              en: "1:1 Solo Player Parity: 300 pts/15m & 300,000 pts/day /sell cap",
+              ja: "ソロ勢1:1均衡化：15分毎300 pts＆/sell上限300,000 pts/日"
+            },
+            detail: {
+              es: "Los jugadores verdaderamente solos (sin tribu o tribu de 1 solo miembro real) ahora reciben 300 pts cada 15 minutos y un límite diario de venta directa de 300,000 pts/día para competir de igual a igual frente a tribus de 3. Incluye un candado persistente de 24 horas al salir de una tribu de 2+ miembros para evitar abusos.",
+              en: "True solo players (no tribe or a 1-member tribe total) now earn 300 pts every 15 minutes and get a 300,000 pts/day /sell cap for fair parity against 3-man tribes. Includes a persistent 24-hour anti-exploit cooldown after leaving any 2+ member tribe.",
+              ja: "完全なソロプレイヤー（無所属または実質1名トライブ）は、3人トライブと対等に渡り合えるよう時間報酬300 pts/15分・/sell日次上限300,000 ptsへ引き上げました。2人以上のトライブ脱退後は不正防止のため24時間のクールダウンが適用されます。"
+            },
+            cmd: "/shopsell"
+          },
+          {
+            tag: { es: "Nuevos", en: "Newbies", ja: "新規支援" },
+            title: {
+              es: "5 días sin tope diario en /sell para jugadores nuevos (hasta alcanzar al Top #1)",
+              en: "5-day uncapped /sell catch-up for new players (up to Top #1 balance)",
+              ja: "新規プレイヤー向け5日間/sell上限解除（1位残高到達まで）"
+            },
+            detail: {
+              es: "Quienes ingresen nuevos al servidor pueden vender sin tope diario durante sus primeros 5 días para alcanzar a los veteranos. En cuanto igualen el saldo del Top #1 actual, el tope diario normal se activa automáticamente.",
+              en: "New players joining the server bypass the daily /sell cap during their first 5 days so they can catch up fairly. As soon as their balance reaches the current #1 player, the regular daily cap activates automatically.",
+              ja: "新規参加プレイヤーは最初の5日間、/sellの日次上限なしで稼ぐことができます。現在のポイント1位の残高に追いついた時点で自動的に通常上限が適用されます。"
+            }
+          },
+          {
+            tag: { es: "Mercado", en: "Market", ja: "経済調整" },
+            title: {
+              es: "Piso protegido de reserva (10,000), curación en 25k y /toppoints privado",
+              en: "Protected Market Reserve floor (10,000), 25k heal bypass & private /toppoints",
+              ja: "マーケットリザーブ下限10,000保護・回復25k調整＆/toppoints非公開化"
+            },
+            detail: {
+              es: "La reserva del Banco del Mercado nunca bajará de 10,000 aunque las ventas excedan el balance. El pago para saltar el cooldown de /curar sube a 25,000 pts (la curación gratis cada 5h se mantiene intacta). /toppoints ahora es privado para dar mayor suspenso a la economía y los bounties.",
+              en: "The Market Bank reserve is now floored at 10,000 so heavy selling never drains it below that mark. Bypassing the 5-hour free /heal cooldown now costs 25,000 pts. /toppoints is now private to keep economy rankings and bounties exciting.",
+              ja: "マーケット銀行リザーブの下限を10,000に保護。5時間毎の無料/healのクールダウン解除費用を25,000 ptsへ調整し、/toppointsを非公開化しました。"
+            },
+            cmd: "/curar"
+          }
+        ]
+      },
+      {
+        category: "pvp",
+        tone: "sky",
+        title: {
+          es: "PvP Frenético y Correcciones Críticas",
+          en: "Fast-Paced PvP & Critical Fixes",
+          ja: "PvPテンポ改善＆重要不具合修正"
+        },
+        items: [
+          {
+            tag: { es: "Respawn", en: "Respawn", ja: "リスポーン" },
+            title: {
+              es: "Reaparición por muerte PvP fijada en 10 segundos",
+              en: "PvP death respawn timer lowered to a flat 10 seconds",
+              ja: "PvP死亡時のリスポーン待機時間を10秒固定へ短縮"
+            },
+            detail: {
+              es: "Se elimina la penalización escalada de 60s / 120s / 240s al morir en PvP: ahora siempre puedes reaparecer en 10 segundos para mantener el combate ágil y frenético.",
+              en: "Removed the escalating 60s / 120s / 240s PvP respawn penalty—respawns are now a flat 10 seconds for faster, non-stop PvP action.",
+              ja: "PvP死亡時の60秒→120秒→240秒と伸びる待機ペナルティを撤廃し、常に10秒固定で素早く戦線復帰できるようになりました。"
+            }
+          },
+          {
+            tag: { es: "Novatos", en: "NPP", ja: "初心者保護" },
+            title: {
+              es: "Escudo de Novato (NPP 72h) protegido contra pérdida accidental",
+              en: "72h New Player Protection (NPP) safeguarded against accidental loss",
+              ja: "72時間初心者保護（NPP）の誤解除を防止"
+            },
+            detail: {
+              es: "Ahora el Escudo de Novato (NPP) NUNCA se cancela por golpes accidentales al farmear o rozar estructuras/dinos; el daño PvP se bloquea en ambos sentidos y la única forma de desactivarlo antes de las 72h es escribir manualmente /npp off o /pvp.",
+              en: "New Player Protection (NPP) is no longer lost accidentally when farming near structures or dinos—PvP damage is safely blocked both ways and the ONLY way to disable NPP early is typing /npp off or /pvp.",
+              ja: "採取時の誤爆や建築物への接触などで初心者保護（NPP）が意図せず解除されないよう修正。PvPダメージは双方ブロックされ、72時間未満で解除する方法は /npp off または /pvp の手動入力のみとなりました。"
+            },
+            cmd: "/npp"
+          },
+          {
+            tag: { es: "Fixes", en: "Fixes", ja: "不具合修正" },
+            title: {
+              es: "Silla S18 de Andrewsarchus (80 Arm / 300% Daño), Bounties PvP y Subasta Élite",
+              en: "Andrewsarchus Saddle S18 (80 Arm / 300% Dmg), PvP Bounties & Elite Auction fixes",
+              ja: "アンドリューサルクスサドルS18（防御80／攻撃300%）・バウンティ・オークション修正"
+            },
+            detail: {
+              es: "Corregida la silla S18 de Andrewsarchus para entregar siempre calidad Ascendente real con 80 de Armadura y 300% de Daño. Corregida la detección de muertes en Bounties PvP para garantizar el pago completo y anuncio morado, y eliminado el spam del aviso recordatorio de Subasta Élite.",
+              en: "Fixed Andrewsarchus Saddle S18 to reliably deliver true Ascendant quality with 80 Armor and 300% Damage. Fixed PvP Bounty kill detection so full bounty payouts and purple alerts always trigger, and removed the repeating Elite Auction reminder spam.",
+              ja: "S18アンドリューサルクスサドルが確実に至高（防御80・攻撃300%）で付与されるよう修正。PvPバウンティの討伐報酬付与・通知漏れ修正、およびエリートオークションの通知連投不具合を解消しました。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.0",
     version: "v2.0",
     date: "2026-12-01",
-    latest: true,
+    latest: false,
     badge: {
       es: "GRAN ACTUALIZACION",
       en: "MAJOR UPDATE",

@@ -1196,40 +1196,40 @@ const CONTENT = {
     colorsTitle: "IDs de Colores Populares para /color <región 0-5> <ID> (clic para copiar)",
     valhallaHead: "Mega-Evento PvPvE: VALHALLA",
     valhallaPill: "Mié Desierto · Sáb Pantano · Dom Hielo · 19:00",
-    valhallaIntro: "Cada Miércoles, Sábado y Domingo a las 19:00 se activa una arena gigante en terreno plano que rota entre tres biomas con jefes temáticos y dificultad progresiva. Una Cúpula translúcida marca cada fase del combate. Entras a pie con /valhalla, enfrentas al Guardián y a las demás tribus, disputas 3 Altares Azules y compites por liderar el Puntaje de Guerra (War Score) para coronarte Campeón.",
+    valhallaIntro: "Cada Miércoles, Sábado y Domingo a las 19:00 se activa un Mega-Evento de 1 hora en terreno plano con 4 fases, cúpulas temáticas neón por Guardián y una Zona Segura PvE de preparación afuera del domo. Entras con /valhalla (CD 10s), enfrentas al Guardián con 3 fases de furia, disputas 3 Altares Azules, saqueas la Bóveda Suprema y culminas con la Fase 4: Luna de Sangre + KillRace.",
     valhallaArenas: [
-      { k: "Miércoles · 19:00", v: "Arena del Desierto (Mono o Araña)", n: "Dificultad Clásica. Planicie abierta con visibilidad total y calor seco. El Guardián sale al azar entre Megapithecus o Broodmother." },
-      { k: "Sábado · 19:00", v: "Arena del Pantano (Titán del Bosque)", n: "Dificultad Media-Alta. Terreno plano con atmósfera densa y emboscadas cerradas. Guardián fijo: Titán del Bosque." },
-      { k: "Domingo · 19:00", v: "Arena del Hielo (Titán de Hielo)", n: "Dificultad Extrema. Planicie helada de frío severo que exige ropa térmica y preparación total. Guardián fijo: Titán de Hielo." }
+      { k: "Miércoles · 19:00", v: "Arena del Desierto (Mono o Araña)", n: "Dificultad Clásica. Cúpula inicial Naranja Lava (Megapithecus) o Morado Venenoso (Broodmother). Planicie abierta con visibilidad total." },
+      { k: "Sábado · 19:00", v: "Arena del Pantano (Titán del Bosque)", n: "Dificultad Media-Alta. Cúpula inicial Verde Fosforescente Radiactivo. Terreno plano con atmósfera densa y emboscadas cerradas." },
+      { k: "Domingo · 19:00", v: "Arena del Hielo (Titán de Hielo)", n: "Dificultad Extrema. Cúpula inicial Celeste/Cyan Fosforescente. Planicie helada de frío severo que exige ropa térmica y preparación total." }
     ],
     valhallaPhases: [
-      { k: "18:55 · Preaviso (5m)", v: "Cúpula Púrpura: Prepárate", n: "Aún no despierta el Guardián. Equípate, guarda tu dino en Cryopod y escribe /valhalla (a pie) para entrar al perímetro." },
-      { k: "Fase 1 · El Guardián (20m)", v: "Derrota al Jefe + Drops Rojos", n: "Tienes 20 minutos para derribar al Guardián en el centro mientras caen Drops Rojos. Si lo matan: +5,000 pts a TODO el servidor por igual, curación 100% en la arena y se desbloquea la Bóveda Suprema. Si se acaba el tiempo, el Guardián se retira, la Bóveda queda sellada y el evento continúa a Fase 2 (Altares)." },
-      { k: "Fase 2 · Frenesí Altares", v: "Cúpula Roja: 3 Altares Azules", n: "Los puntos por minuto estallan al máximo (x4), aparecen 2 Bestias Míticas domables y se activan 3 Altares Azules: quédate 10 segundos dentro de su cúpula azul sin enemigos para conquistarlo." },
-      { k: "Fase 3 · Extracción (4m)", v: "Cúpula Dorada: Barrera Abierta", n: "La cúpula se abre SIEMPRE al terminar Altares y se corona al Campeón #1 en Puntaje de Guerra. Si derrotaron al Guardián en Fase 1, también se abre la Bóveda Suprema central (Elemento, Planos de alto nivel y equipo Tek)." }
+      { k: "18:50 · Preaviso (10m)", v: "Zona Segura PvE + Dino #1 Anunciado", n: "10 minutos antes se revela el Dino Élite Nvl 450 sin castrar del día y se abre una Zona Segura PvE verde afuera del domo. Escribe /valhalla (a pie, CD 10s) para preparar tus Cryopods sin riesgo." },
+      { k: "Fase 1 · El Guardián (20m)", v: "3 Fases de Furia + Top 3 Daño (500 Elem)", n: "El Guardián escala al 50% HP (Modo Furia +25% daño) y 25% HP (Modo Berserker +55% daño). Al caer: +5,000 pts a todos, curación 100%, 500 Elemento al Top 3 daño (250/150/100) + Chibi Épico al #1 en daño y se desbloquea la Bóveda Suprema." },
+      { k: "Fase 2 · 3 Altares Azules", v: "Cúpula Roja: Podio War Score", n: "Puntos/min x4, 2 Bestias Míticas domables y 3 Altares Azules (10s sin enemigos para capturar). Al terminar se corona el Podio completo (#1–#4+), Mártir Glorioso y se abre la Bóveda Suprema (250 Elemento + Planos + 10% Mek/Skiff)." },
+      { k: "Fase 3 · Extracción (7m)", v: "Cúpula Dorada: Barrera Abierta", n: "La barrera se libera 7 minutos para saquear el centro, guardar tu botín/Cryopod en base y reequiparte en la Zona Segura PvE antes del cierre sangriento." },
+      { k: "Fase 4 · Luna de Sangre (16m)", v: "Cúpula Roja + KillRace + Kills x3", n: "La cúpula vuelve a sellarse en ROJO con KillRace automático, Kills PvP x3 (+1,500 pts), Shutdown racha 3+ (+1,000 pts), Drops Rojos cada 45s (5–10 Elemento), +400 pts/min y premio final Señor de la Sangre (+3,000 pts + 150 Elemento)." }
     ],
     valhallaCards: [
       {
-        title: "Puntaje de Guerra (War Score): Cómo se Define el Ganador",
+        title: "Podio de War Score, Lobo Solitario, Venganza y Mártir Glorioso",
         items: [
-          "El ganador de Valhalla se define por impacto real en combate y objetivo: durante la arena acumulas Puntaje de Guerra (War Score) y al iniciar la Cúpula Dorada en Fase 3, el jugador #1 se corona Campeón.",
-          "+10 War Score por cada 10,000 de daño infligido al Guardián (quien ignore al Jefe difícilmente podrá ganar).",
-          "+50 War Score al jugador que dé el Golpe Final al Guardián (además de Chibi Épico y 500 Elemento) y +30 War Score al Top #1 de daño total al Jefe.",
-          "+40 War Score por cada Kill PvP conseguida dentro del perímetro de Valhalla.",
-          "+20 War Score al conquistar un Altar Azul (10 segundos sin tribus rivales dentro) y +15 War Score cada 30 segundos por cada Altar bajo el control de tu tribu.",
-          "+5 War Score por cada minuto que permanezcas peleando dentro de la arena.",
-          "Premio al Campeón (#1 War Score): +5,000 puntos de tienda + un Dino Élite Nvl 450 sin castrar en Cryopod. Consulta el Top en vivo con /valhalla y reclámalo con /valhalla claim si tu inventario está lleno."
+          "El Podio se define por Puntaje de Guerra (War Score) al cerrar Fase 2: +10 WS c/10k daño al Jefe, +50 WS golpe final, +30 WS Top #1 daño, +40 WS por Kill PvP, +20 WS capturar Altar / +15 WS c/30s sostenerlo y +5 WS/min dentro.",
+          "#1 Campeón: +5,000 pts + Cryopod Nvl 450 SIN CASTRAR (pool curado de 11 dinos PvP: Giga, Carcha, Shadowmane, Managarmr, Rhyniognatha, Reaper King, Voidwyrm, Astrodelphis, Andrewsarchus, Golem de Roca y Noglin).",
+          "#2 Escudo de Odín: +3,000 pts + 150 Elemento | #3 Guerrero de Sangre: +2,000 pts + 100 Elemento | #4+ Participación Activa (>=50 WS): +1,000 pts.",
+          "Bono Lobo Solitario (+35% War Score): automático al pelear solo contra tribus de 2+ en la arena (aplica a Jefe, Kills y Altares).",
+          "Venganza (x2 War Score = +80 WS): al morir en PvP, al volver con /valhalla a la Zona Segura PvE verás quién te mató; si te vengas ganas doble War Score.",
+          "Mártir Glorioso (+2,000 pts + 100 Elemento): para el guerrero (distinto al #1) con más muertes peleando con actividad real (daño al Jefe o kills).",
+          "Ranking Privado: cada 45s y con /valhalla ves únicamente tu propia posición (#X de Y) sin revelar al líder. Reclama premios pendientes con /valhalla claim."
         ]
       },
       {
-        title: "Recompensas de Combate y Cómo Volver Si Mueres",
+        title: "Zona Segura PvE, Respawn 10s y Recompensas de Combate",
         items: [
-          "Puntos activos por pelear dentro de la arena (explotan x4 al activar los Altares), por cada Kill PvP, por conquistar Altares Azules y bono de Honor del Caído si mueres. Mientras un Altar esté disputado con enemigos dentro, la curación del Altar se pausa hasta ganar el choque.",
-          "Rachas de Berserker (sin morir): cada Kill PvP dentro de Valhalla te cura al instante a ti y a tu montura de forma progresiva (Kill 1: +10%, Kill 2: +20%, Kill 3 en adelante: +40% siempre hasta que te derriben y reinicien tu racha), más Chibi-Dino Épico por mérito real.",
-          "Drops Rojos periódicos y Bóveda Suprema central con Elemento, Planos exclusivos y botín Tek de alto valor.",
-          "¿Cómo entro? Quédate a pie (mete tu dino en Cryopod) y escribe /valhalla para aparecer en el perímetro.",
-          "¿Qué pasa si muero? Reapareces en tu base (tus bolsas permanecen disponibles), sacas otro kit con /kit 4, guardas tu dino en Cryopod y vuelves directo al combate con /valhalla (a pie, CD 90s).",
-          "Perímetro sellado con retorno libre: puedes entrar cuando quieras, pero en Fases 1 y 2 nadie puede salir hasta que se abre la Cúpula Dorada en Fase 3."
+          "Zona Segura PvE de Preparación: burbuja verde afuera del domo principal. /valhalla te lleva ahí (a pie, CD de solo 10s) para sacar dinos de Cryopod y equiparte sin que la barrera te jale; solo se activa cuando cruzas voluntariamente al combate.",
+          "Respawn PvP rápido (10s fijos): morir ya no te saca del evento — reapareces en 10 segundos, agarras kit y regresas de inmediato con /valhalla + bono Venganza x2 WS.",
+          "Rachas de Berserker (sin morir): cada Kill PvP te cura al instante a ti y a tu montura (Kill 1: +10%, Kill 2: +20%, Kill 3+: +40% continuo), más Chibi-Dino Épico por racha.",
+          "Economía de Elemento balanceada: Drops Rojos con 5–10 Elemento + Tek/Planos (cada 60s en Fases 1–2 y cada 45s en Fase 4 Luna de Sangre), Bóveda Suprema con 250 Elemento y 500 Elemento repartidos al Top 3 de daño al Guardián.",
+          "Fase 4 Luna de Sangre: 16 minutos extra de PvP frenético con KillRace automático, Kills x3 (+1,500 pts), Shutdown +1,000 pts y título Señor de la Sangre (+3,000 pts + 150 Elemento)."
         ]
       }
     ],
@@ -1287,7 +1287,7 @@ const CONTENT = {
       { cmd: "/bounty", copy: "/bounty", cat: "PvP & Bounties", desc: "Bounties automáticos a los Top 2 más ricos (10,000–25,000 pts) y tus 2 Misiones PvP diarias (10k–14k pts).", kw: "bounty recompensa caza pvp" },
       { cmd: "/rastrear", copy: "/rastrear", cat: "PvP & Bounties", desc: "Radar PvP silencioso en Z-MARKET (3/día, 250 pts): rastrea un enemigo fuera de su base cada 90s por 15m.", kw: "rastrear radar track buscar enemigo" },
       { cmd: "/pagar <Jugador> <Pts>", copy: "/pagar ", cat: "Economía", desc: "Transfiere puntos a otro jugador conectado dentro de Z-MARKET.", kw: "pay trade transferir" },
-      { cmd: "/curar", copy: "/curar", cat: "Mercado", desc: "Cura al 100% tu dino montado y quita Cryo Sickness (CD 5h; /curar pagar salta CD por 10k pts).", kw: "clinica heal" },
+      { cmd: "/curar", copy: "/curar", cat: "Mercado", desc: "Cura al 100% tu dino montado y quita Cryo Sickness (CD 5h; /curar pagar salta CD por 25k pts).", kw: "clinica heal" },
       { cmd: "/maxlevel", copy: "/maxlevel", cat: "Mercado", desc: "Desbloquea al instante el nivel MAXIMO de XP de tu dino tameado montado en Z-MARKET (25,000 pts; no aplica a Titanes).", kw: "maxlevel subirnivel nivel xp dino" },
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Mercado", desc: "Pinta tu dino montado en Z-MARKET (150 pts · GRATIS Top 3 Puntos).", kw: "pintar colores" },
       { cmd: "/nombre <NuevoNombre>", copy: "/nombre ", cat: "Mercado", desc: "Cambia el nombre de tu personaje dentro de Z-MARKET (500 pts · CD 30m).", kw: "nombre rename cambiar" },
@@ -1295,7 +1295,7 @@ const CONTENT = {
       { cmd: "/casino  |  /jackpot  |  /slot <pts>  |  /dados <pts>  |  /riesgo <pts>", copy: "/casino", cat: "Mercado", desc: "Casino de Z-MARKET (100–5,000 pts): Slots con Jackpot Progresivo (base 15k, CD 24h al ganador), Dados 1–100 y Escalera /riesgo (/subir y /retirar).", kw: "casino slot girar dados dice riesgo risk jackpot" },
       { cmd: "/subasta", copy: "/subasta", cat: "Mercado", desc: "Subasta especial de Astrocetus (evento admin). Puja con /pujar <Pts> y reclama con /reclamar.", kw: "auction astrocetus pujar" },
       { cmd: "/daily", copy: "/daily", cat: "Eventos", desc: "Reclama tu recompensa diaria de racha (75 a 400 pts; bonos VIP).", kw: "diaria racha" },
-      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Evento", desc: "Mié/Sáb/Dom 19:00: tepea al perímetro de Valhalla, muestra Puntaje de Guerra o reclama Cryopod 450 / Chibi / Elemento.", kw: "valhalla boss guardian altares" },
+      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Evento", desc: "Mié/Sáb/Dom 19:00 (aviso 18:50): tepea a la Zona Segura PvE de Valhalla (CD 10s), muestra tu posición privada War Score o reclama Cryopod 450 / Chibi / Elemento.", kw: "valhalla boss guardian altares" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "Cueva PvP", desc: "Cueva de los Hongos: muestra Bulbos activos (respawn 45m) y recuerda que cada mob salvaje da +10 Mutagen.", kw: "mutagen hongos cueva bulbos" },
       { cmd: "/evento", copy: "/evento", cat: "Eventos", desc: "Consulta evento mundial activo, GPS en vivo y minutos para el próximo.", kw: "evento gps" },
       { cmd: "/racha", copy: "/racha", cat: "Eventos PvP", desc: "Muestra el Top 5 en vivo del torneo KillRace PvP y el premio en juego.", kw: "racha kills torneo killrace" },
@@ -1415,40 +1415,40 @@ const CONTENT = {
     colorsTitle: "Popular Color IDs for /color <region 0-5> <ID> (click to copy)",
     valhallaHead: "PvPvE Mega-Event: VALHALLA",
     valhallaPill: "Wed Desert · Sat Swamp · Sun Ice · 19:00",
-    valhallaIntro: "Every Wednesday, Saturday and Sunday at 19:00 a giant flat-ground arena spawns across three distinct biomes with thematic Guardians and escalating difficulty. A translucent Dome marks every phase. Join on foot with /valhalla, battle the Guardian and rival tribes, hold 3 Blue Altars, and climb the War Score leaderboard to be crowned Champion.",
+    valhallaIntro: "Every Wednesday, Saturday and Sunday at 19:00 a 1-hour, 4-phase Mega-Event activates across three flat-ground biomes with neon boss-themed domes and a PvE Prep SafeZone right outside the perimeter. Join via /valhalla (10s CD), battle a 3-stage enraged Guardian, contest 3 Blue Altars, extract Supreme Vault loot, and clash in Phase 4: Blood Moon + automatic KillRace.",
     valhallaArenas: [
-      { k: "Wednesday · 19:00", v: "Desert Arena (Gorilla or Spider)", n: "Classic Difficulty. Flat open dunes with clean sightlines and dry heat. Guardian spawns randomly as Megapithecus or Broodmother." },
-      { k: "Saturday · 19:00", v: "Swamp Arena (Forest Titan)", n: "Medium-High Difficulty. Flat marshland with dense mist and close-quarters ambushes. Fixed Guardian: Forest Titan." },
-      { k: "Sunday · 19:00", v: "Ice Arena (Ice Titan)", n: "Extreme Difficulty. Flat frozen plains with harsh cold demanding thermal gear and full preparation. Fixed Guardian: Ice Titan." }
+      { k: "Wednesday · 19:00", v: "Desert Arena (Gorilla or Spider)", n: "Classic Difficulty. Opening dome glows Lava Orange (Megapithecus) or Venom Purple (Broodmother). Open dunes with clear sightlines." },
+      { k: "Saturday · 19:00", v: "Swamp Arena (Forest Titan)", n: "Medium-High Difficulty. Opening dome glows Radioactive Green. Flat marshland with dense mist and close-quarters ambushes." },
+      { k: "Sunday · 19:00", v: "Ice Arena (Ice Titan)", n: "Extreme Difficulty. Opening dome glows Neon Cyan. Flat frozen plains with harsh cold demanding thermal gear." }
     ],
     valhallaPhases: [
-      { k: "18:55 · Prep (5m)", v: "Purple Dome: Gear Up", n: "No boss yet. Grab gear, cryo your dino and type /valhalla (on foot) to teleport safely to the perimeter." },
-      { k: "Phase 1 · Guardian (20m)", v: "Defeat the Boss + Red Drops", n: "You have 20 minutes to slay the Guardian at center while Red Drops spawn. Slaying it awards +5,000 pts to ALL online players equally, heals everyone inside 100% and unlocks the Supreme Vault. If time expires, the Guardian retreats, the Vault stays sealed and the match still advances to Phase 2 (Altars)." },
-      { k: "Phase 2 · Altars Frenzy", v: "Red Dome: 3 Blue Altars", n: "Points per minute surge to peak levels (4x), 2 tamable Mythic Beasts spawn and 3 Blue Altars activate: stand 10 seconds inside a Blue dome uncontested to capture it." },
-      { k: "Phase 3 · Extract (4m)", v: "Gold Dome: Barrier Opens", n: "The Gold Dome barrier ALWAYS opens after Altars and crowns the #1 War Score Champion. If the Guardian was slain in Phase 1, the central Supreme Vault also opens (Element, high-tier Blueprints & Tek gear)." }
+      { k: "18:50 · Prep (10m)", v: "PvE SafeZone + #1 Dino Revealed", n: "10 minutes early, that match's Breedable Lvl 450 Dino is announced and a green PvE Prep SafeZone spawns outside the dome. Type /valhalla (on foot, 10s CD) to uncryo and gear up safely." },
+      { k: "Phase 1 · Guardian (20m)", v: "3 Rage Stages + Top 3 Dmg (500 Elem)", n: "The Guardian escalates at 50% HP (Enraged +25% dmg) and 25% HP (Berserker +55% dmg). On defeat: +5,000 pts to all, 100% heal, 500 Element split among Top 3 Boss dmg (250/150/100) + Epic Chibi to #1 dmg, and Vault unlocks." },
+      { k: "Phase 2 · 3 Blue Altars", v: "Red Dome: War Score Podium", n: "4x points/min, 2 tamable Mythic Beasts and 3 Blue Altars (10s uncontested to capture). Ending Phase 2 awards the full Podium (#1–#4+), Glorious Martyr and opens the Supreme Vault (250 Element + BPs + 10% Mek/Skiff)." },
+      { k: "Phase 3 · Extract (7m)", v: "Gold Dome: Barrier Released", n: "The barrier opens for 7 full minutes so winners can loot the Vault, store Cryopods/gear at base and regroup in the PvE SafeZone before Blood Moon." },
+      { k: "Phase 4 · Blood Moon (16m)", v: "Red Dome + KillRace + 3x Kills", n: "The dome re-seals in RED with an automatic KillRace, 3x PvP Kills (+1,500 pts), 3+ streak Shutdown (+1,000 pts), Red Drops every 45s (5–10 Element), +400 pts/min and the Blood Lord closing prize (+3,000 pts + 150 Element)." }
     ],
     valhallaCards: [
       {
-        title: "War Score: How the Arena Winner Is Decided",
+        title: "War Score Podium, Lone Wolf, Revenge & Glorious Martyr",
         items: [
-          "Winning Valhalla rewards real objective play and PvP: throughout the match you build War Score, and when the Gold Dome opens in Phase 3, the #1 fighter is crowned Champion.",
-          "+10 War Score for every 10,000 damage dealt to the Guardian (ignoring the Boss makes winning nearly impossible).",
-          "+50 War Score for landing the Guardian Killing Blow (plus Epic Chibi & 500 Element) and +30 War Score for finishing Top #1 in total Boss damage.",
-          "+40 War Score for every PvP Kill scored inside the Valhalla perimeter.",
-          "+20 War Score for capturing a Blue Altar (10 seconds uncontested) and +15 War Score every 30 seconds for each Altar your tribe controls.",
-          "+5 War Score for every minute spent fighting inside the arena.",
-          "Champion Prize (#1 War Score): +5,000 shop points + a Breedable Lvl 450 Elite Dino in Cryopod. Check live standings with /valhalla and claim via /valhalla claim if your inventory is full."
+          "The Podium is decided by War Score at the end of Phase 2: +10 WS per 10k Boss dmg, +50 WS killing blow, +30 WS Top #1 Boss dmg, +40 WS per PvP Kill, +20 WS Altar capture / +15 WS per 30s hold, and +5 WS/min inside.",
+          "#1 Champion: +5,000 pts + Breedable Lvl 450 Cryopod (curated 11-dino PvP pool: Giga, Carcha, Shadowmane, Managarmr, Rhyniognatha, Reaper King, Voidwyrm, Astrodelphis, Andrewsarchus, Rock Elemental & Noglin).",
+          "#2 Shield of Odin: +3,000 pts + 150 Element | #3 Blood Warrior: +2,000 pts + 100 Element | #4+ Active Participation (>=50 WS): +1,000 pts.",
+          "Lone Wolf Bonus (+35% War Score): automatic when fighting solo against 2+ member tribes in the arena (applies to Boss, Kills & Altars).",
+          "Revenge (2x War Score = +80 WS): after dying in PvP, teleporting to the PvE SafeZone via /valhalla shows your killer—killing them back awards double War Score.",
+          "Glorious Martyr (+2,000 pts + 100 Element): awarded to the fighter (other than #1) with the most active combat deaths (requires Boss dmg or PvP kills).",
+          "Private Live Rank: every 45s and via /valhalla you see ONLY your own rank (#X of Y) without exposing the leader. Claim pending items with /valhalla claim."
         ]
       },
       {
-        title: "Combat Rewards & How to Rejoin If You Die",
+        title: "PvE Prep SafeZone, 10s Respawn & Combat Rewards",
         items: [
-          "Earn shop points for fighting inside the arena (surging 4x once Altars activate), for PvP kills, for holding Blue Altars, plus a Fallen Honor bonus if you die. Whenever an Altar is contested by enemy tribes, Altar healing pauses until the fight is won.",
-          "Berserker Streaks (without dying): every PvP Kill inside Valhalla heals you and your mount progressively (Kill 1: +10%, Kill 2: +20%, Kill 3 onwards: +40% every kill until someone breaks your streak), plus an Epic Chibi-Dino earned strictly by skill.",
-          "Periodic Red Drops and the central Supreme Vault filled with Element, exclusive Blueprints and high-tier Tek loot.",
-          "How do I join? Stay on foot (cryo your dino) and type /valhalla to enter the perimeter.",
-          "What if I die? Respawn at base (loot bags stay available), grab another kit with /kit 4, cryo your dino and jump right back in with /valhalla (on foot, 90s CD).",
-          "Sealed perimeter, open entry: you can enter anytime, while during Phases 1 & 2 nobody can exit until the Gold Dome opens in Phase 3."
+          "PvE Prep SafeZone: green bubble right outside the main dome. /valhalla (on foot, 10s CD) teleports you there to uncryo dinos and prep without the barrier pulling you in until you voluntarily cross into battle.",
+          "Flat 10s PvP Respawn: dying never knocks you out of the event—respawn in 10 seconds, grab a kit and jump right back via /valhalla with 2x Revenge active.",
+          "Berserker Streaks (without dying): every PvP Kill heals you and your mount progressively (Kill 1: +10%, Kill 2: +20%, Kill 3+: +40% continuously), plus an Epic Chibi for kill streaks.",
+          "Balanced Element Economy: Red Drops with 5–10 Element + Tek/BPs (every 60s in Phases 1–2, every 45s in Blood Moon), Supreme Vault with 250 Element and 500 Element split to Top 3 Guardian damage.",
+          "Phase 4 Blood Moon: 16 extra minutes of non-stop PvP with automatic KillRace, 3x Kills (+1,500 pts), +1,000 pts Shutdowns and the Blood Lord title (+3,000 pts + 150 Element)."
         ]
       }
     ],
@@ -1506,7 +1506,7 @@ const CONTENT = {
       { cmd: "/bounty", copy: "/bounty", cat: "PvP & Bounties", desc: "Auto Bounties on Top 2 richest players (10,000–25,000 pts) & your 2 daily PvP Missions (10k–14k pts).", kw: "bounty hunt reward pvp" },
       { cmd: "/track", copy: "/track", cat: "PvP & Bounties", desc: "Silent PvP Radar at Z-MARKET (3/day, 250 pts): tracks an enemy away from base every 90s for 15m.", kw: "track radar hunt enemy" },
       { cmd: "/pay <Player> <Pts>", copy: "/pay ", cat: "Economy", desc: "Transfer points to another online player inside Z-MARKET.", kw: "transfer trade" },
-      { cmd: "/heal", copy: "/heal", cat: "Market", desc: "100% mounted dino heal + clears Cryo Sickness (5h CD; /heal pay skips CD for 10k pts).", kw: "clinic cure" },
+      { cmd: "/heal", copy: "/heal", cat: "Market", desc: "100% mounted dino heal + clears Cryo Sickness (5h CD; /heal pay skips CD for 25k pts).", kw: "clinic cure" },
       { cmd: "/maxlevel", copy: "/maxlevel", cat: "Market", desc: "Instantly unlocks MAX XP level-ups on your mounted tamed dino in Z-MARKET (25,000 pts; Titans excluded).", kw: "maxlevel level xp dino" },
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "Market", desc: "Paint mounted dino in Z-MARKET (150 pts · FREE for Top 3 Points).", kw: "paint colors" },
       { cmd: "/rename <NewName>", copy: "/rename ", cat: "Market", desc: "Change your survivor character name inside Z-MARKET (500 pts · 30m CD).", kw: "rename name survivor" },
@@ -1514,7 +1514,7 @@ const CONTENT = {
       { cmd: "/casino  |  /jackpot  |  /slot <pts>  |  /dice <pts>  |  /risk <pts>", copy: "/casino", cat: "Market", desc: "Z-MARKET Casino (100–5,000 pts): ARK Slots + Progressive Jackpot (15k base reseed, 24h winner CD), Dice 1–100 & Risk Ladder (/push, /cashout).", kw: "casino slot dice risk jackpot gamble" },
       { cmd: "/auction", copy: "/auction", cat: "Market", desc: "Special Astrocetus Auction (admin event). Bid with /bid <Pts> & claim with /claim.", kw: "auction astrocetus bid" },
       { cmd: "/daily", copy: "/daily", cat: "Events", desc: "Claim daily login streak reward (75 to 400 pts; VIP bonuses).", kw: "streak reward" },
-      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Event", desc: "Wed/Sat/Sun 19:00: teleport to Valhalla perimeter, view War Score or claim Lvl 450 Cryopod / Chibi / Element.", kw: "valhalla boss guardian altars" },
+      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "Mega-Event", desc: "Wed/Sat/Sun 19:00 (18:50 prep): teleport to Valhalla PvE Prep SafeZone (10s CD), view private War Score rank or claim Lvl 450 Cryopod / Chibi / Element.", kw: "valhalla boss guardian altars" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "PvP Cave", desc: "Mushroom Cave: shows active glowing Bulbs (45m respawn) plus +10 Mutagen per wild mob kill!", kw: "mutagen mushroom cave bulbs" },
       { cmd: "/event", copy: "/event", cat: "Events", desc: "Check active world event, live GPS and time until next event.", kw: "event gps" },
       { cmd: "/killrace", copy: "/killrace", cat: "PvP Events", desc: "View live Top 5 Kill Race leaderboard and prize pool.", kw: "killrace tournament" },
@@ -1634,40 +1634,40 @@ const CONTENT = {
     colorsTitle: "人気カラーID一覧 · /color <部位 0-5> <ID>（クリックでコピー）",
     valhallaHead: "大型PvPvEイベント：VALHALLA（ヴァルハラ）",
     valhallaPill: "水:砂漠 · 土:沼地 · 日:雪原 · 19:00 (UTC-6)",
-    valhallaIntro: "毎週 水・土・日曜 19:00（サーバー時刻 UTC-6 / 日本時間 翌10:00）に、3つのバイオームをローテーションする巨大な平地アリーナが出現。半透明のドームがフェーズ進行を示します。徒歩で /valhalla から入場し、ガーディアンと他トライブと戦い、3つの青い祭壇を制圧してウォー・スコア（War Score）1位のチャンピオンを目指します。",
+    valhallaIntro: "毎週 水・土・日曜 19:00（UTC-6 / 日本時間 翌10:00）に開催される1時間・4フェーズ構成の大型PvPvEイベント。ボス別のネオンドームとドーム直外のPvE準備セーフゾーンを備え、/valhalla（10秒CD）から参加して3段階激怒ボス、3つの青い祭壇、至高の宝物庫、そしてフェーズ4「ブラッドムーン＋KillRace」へ挑みます。",
     valhallaArenas: [
-      { k: "水曜 · 19:00 (UTC-6)", v: "砂漠アリーナ（ゴリラまたはクモ）", n: "クラシック難易度。見通しの良い広大な砂丘地帯。ガーディアンはメガピテクスかブルードマザーがランダム出現。" },
-      { k: "土曜 · 19:00 (UTC-6)", v: "沼地アリーナ（フォレストタイタン）", n: "中〜高難易度。霧が立ち込める近接奇襲戦エリア。固定ガーディアン：フォレストタイタン。" },
-      { k: "日曜 · 19:00 (UTC-6)", v: "雪原アリーナ（アイスタイタン）", n: "最高難易度。極寒装備と万全の準備が必要な凍土決戦。固定ガーディアン：アイスタイタン。" }
+      { k: "水曜 · 19:00 (UTC-6)", v: "砂漠アリーナ（ゴリラまたはクモ）", n: "クラシック難易度。開始ドームは溶岩オレンジ（メガピテクス）または毒紫（ブルードマザー）。見通しの良い広大な砂丘地帯。" },
+      { k: "土曜 · 19:00 (UTC-6)", v: "沼地アリーナ（フォレストタイタン）", n: "中〜高難易度。開始ドームは蛍光グリーン。霧が立ち込める近接奇襲戦エリア。" },
+      { k: "日曜 · 19:00 (UTC-6)", v: "雪原アリーナ（アイスタイタン）", n: "最高難易度。開始ドームは蛍光シアン。極寒装備と万全の準備が必要な凍土決戦。" }
     ],
     valhallaPhases: [
-      { k: "18:55 · 準備 (5分)", v: "紫ドーム：装備準備", n: "ボス未出現。装備を整え、恐竜をクライオにしまって徒歩で /valhalla と入力すると外周へ安全に転送されます。" },
-      { k: "フェーズ1 · ガーディアン (20分)", v: "ボス討伐＋赤ドロップ", n: "制限時間20分以内に中央のガーディアンを撃破（同時に赤ドロップ落下）。撃破するとサーバー全員に一律+5,000ポイント、アリーナ内100%回復、至高の宝物庫が解放されます。時間切れの場合は宝物庫が封印されたままフェーズ2（祭壇戦）へ進みます。" },
-      { k: "フェーズ2 · 祭壇争奪戦", v: "赤ドーム：3つの青い祭壇", n: "毎分ポイントが4倍に急増し、テイム可能な神話級恐竜2体と3つの青い祭壇が出現。敵のいない青いドーム内に10秒留まると占拠できます。" },
-      { k: "フェーズ3 · 撤収 (4分)", v: "金ドーム：バリア解除", n: "祭壇フェーズ終了後に外周バリアが必ず解除され、War Score 1位がチャンピオンに輝きます。フェーズ1でガーディアンを撃破していれば、中央の至高の宝物庫（エレメント・設計図・Tek装備）も解放されます。" }
+      { k: "18:50 · 準備 (10分)", v: "PvEセーフゾーン＋1位恐竜予告", n: "開催10分前に当日の1位賞品Lv.450恐竜が発表され、ドーム直外に緑のPvE準備エリアが出現。徒歩で /valhalla（10秒CD）から安全に恐竜展開・装備準備が可能です。" },
+      { k: "フェーズ1 · ガーディアン (20分)", v: "3段階激怒＋与ダメTop3(500 Elem)", n: "ボスはHP50%で激怒(+25%ダメ)、HP25%でバーサーカー(+55%ダメ)へ強化。討伐で全員+5,000 pts、100%回復、与ダメTop3へエレメント500個分配(250/150/100)＋1位へエピックチビ、宝物庫が解放されます。" },
+      { k: "フェーズ2 · 3つの青い祭壇", v: "赤ドーム：War Score表彰台決定", n: "毎分ポイント4倍、テイム可能神話級恐竜2体、3つの青い祭壇（敵なし10秒で占拠）。終了時に表彰台(#1〜#4+)と栄光の殉教者が授与され、至高の宝物庫（エレメント250個＋設計図＋10%メック/スキフ）が開きます。" },
+      { k: "フェーズ3 · 撤収＆再編 (7分)", v: "金ドーム：バリア解除", n: "バリアが7分間開放され、戦利品やクライオを拠点に持ち帰ったりPvE準備エリアで再装備できます。" },
+      { k: "フェーズ4 · ブラッドムーン (16分)", v: "赤ドーム再封印＋KillRace＋キル3倍", n: "赤ドームが再封印されKillRace自動発動。PvPキル3倍(+1,500 pts)、3連キル阻止(+1,000 pts)、45秒毎の赤ドロップ(エレメント5〜10個)、毎分+400 pts、最終賞「血の覇者(+3,000 pts＋エレメント150)」！" }
     ],
     valhallaCards: [
       {
-        title: "ウォー・スコア（War Score）：勝者の決定ルール",
+        title: "War Score表彰台・一匹狼・リベンジ・栄光の殉教者",
         items: [
-          "ヴァルハラの勝者は戦闘と目標への実貢献で決まります。フェーズ3で金ドームが開放された時点でWar Score 1位のプレイヤーがチャンピオンになります。",
-          "ガーディアンへ10,000ダメージ与えるごとに +10 War Score（ボスを無視すると優勝は困難）。",
-          "ガーディアンにとどめを刺したプレイヤーに +50 War Score（さらにエピックチビ＆エレメント500個）、ボス総ダメージ1位に +30 War Score。",
-          "ヴァルハラ内でのPvPキルごとに +40 War Score。",
-          "青い祭壇の占拠で +20 War Score（敵なし10秒）、占拠維持30秒ごとに +15 War Score。",
-          "アリーナ内で戦い続けた時間1分ごとに +5 War Score。",
-          "チャンピオン賞品（War Score 1位）：+5,000ポイント ＋ Lv.450 繁殖可能エリート恐竜（クライオ入り）。/valhalla で順位確認、所持品満杯時は /valhalla claim で受取。"
+          "フェーズ2終了時のWar Scoreで表彰台が決定：ボス10kダメ毎+10 WS、トドメ+50 WS、ボス総ダメ1位+30 WS、PvPキル+40 WS、祭壇占拠+20 WS／維持30秒毎+15 WS、滞在1分毎+5 WS。",
+          "1位チャンピオン：+5,000 pts＋精選PvP恐竜11種Lv.450クライオ（ギガ、カルカロ、シャドウメイン、マナガルム、リニオグナタ、リーパー、ヴォイドワーム、アストロデルフィス、アンドリュー、ゴーレム、ノグリン）。",
+          "2位オーディンの盾：+3,000 pts＋エレメント150 ｜ 3位血の戦士：+2,000 pts＋エレメント100 ｜ 4位以下（WS 50以上）：+1,000 pts。",
+          "一匹狼ボーナス（War Score +35%）：2人以上のトライブに対して単独で戦うとボス・キル・祭壇すべてに自動適用。",
+          "リベンジ（War Score 2倍 = +80 WS）：PvPで倒された後、/valhallaで準備エリアへ戻ると相手が表示され、討ち取れば2倍スコア。",
+          "栄光の殉教者（+2,000 pts＋エレメント100）：1位以外で実戦参加（ボスダメまたはキル）しつつ最も多く戦死した戦士へ贈呈。",
+          "個人順位通知：45秒毎と/valhallaで自分の順位(#X/Y)のみ非公開表示。未受取賞品は /valhalla claim で回収。"
         ]
       },
       {
-        title: "戦闘報酬・死亡時の復帰方法",
+        title: "PvE準備セーフゾーン・10秒復帰＆戦闘報酬",
         items: [
-          "アリーナ内滞在（祭壇フェーズで4倍）、PvPキル、祭壇占拠、さらに倒されても戦死者の名誉ボーナスでポイント獲得。敵と競合中の祭壇は勝利するまで回復効果が一時停止します。",
-          "バーサーカー連キル効果（無死）：ヴァルハラ内でPvPキルするたびに自分と騎乗恐竜が即時回復（1キル:+10%、2キル:+20%、3キル以降:+40%が倒されるまで継続）＋実力限定のエピックチビ獲得。",
-          "定期的な赤ドロップと中央の至高の宝物庫からエレメント、限定設計図、上位Tek戦利品を獲得可能。",
-          "入場方法：徒歩状態（恐竜はクライオ収納）で /valhalla と入力すると外周に転送されます。",
-          "死亡したら：拠点でリスポーン（戦利品バッグは残ります）し、/kit 4 で再装備、恐竜をクライオにしまって徒歩で /valhalla（クールダウン90秒）から即復帰できます。",
-          "外周バリア仕様：入場はいつでも可能ですが、フェーズ1・2の間はフェーズ3で金ドームが開くまで外周から脱出できません。"
+          "PvE準備セーフゾーン：メインドーム直外の緑の安全エリア。/valhalla（徒歩・CD10秒）で安全に到着し、自ら本戦ドームへ入るまでバリアに引き込まれません。",
+          "PvPリスポーン10秒固定：倒されても10秒で復帰し、/valhalla＋リベンジ2倍ですぐ逆転を狙えます。",
+          "バーサーカー連キル回復：キルごとに自分と騎乗恐竜が即時回復（1キル:+10%、2キル:+20%、3キル以降:+40%継続）＋連キルでエピックチビ獲得。",
+          "エレメント経済最適化：赤ドロップ5〜10個（フェーズ1〜2は60秒毎、ブラッドムーン中は45秒毎）、至高の宝物庫250個、ボス討伐500個を与ダメTop3へ分配。",
+          "フェーズ4 ブラッドムーン：KillRace自動連動、キル3倍(+1,500 pts)、シャットダウン+1,000 pts、血の覇者(+3,000 pts＋エレメント150)で1時間フルに白熱！"
         ]
       }
     ],
@@ -1719,7 +1719,7 @@ const CONTENT = {
       { cmd: "/shopfind <キーワード>", copy: "/shopfind cryo", cat: "ショップ", desc: "ショップ内のアイテムや恐竜をキーワード検索。", kw: "検索" },
       { cmd: "/shopsell  |  /sell <ID> [数量]", copy: "/shopsell", cat: "マーケット", desc: "Z-MARKET内で資源バッチの買取一覧表示および売却。", kw: "売却 売る" },
       { cmd: "/trade '名前' <Pts>  |  /pay  |  /pagar", copy: "/pay ", cat: "経済", desc: "Z-MARKET内で他のオンラインプレイヤーへポイント送金。", kw: "送金 トレード" },
-      { cmd: "/heal  |  /heal pay  |  /curar", copy: "/heal", cat: "マーケット", desc: "騎乗中の恐竜をHP100%回復＋クライオ酔い解除（CD5時間・10,000ptsで即解除可）。", kw: "回復 クリニック" },
+      { cmd: "/heal  |  /heal pay  |  /curar", copy: "/heal", cat: "マーケット", desc: "騎乗中の恐竜をHP100%回復＋クライオ酔い解除（CD5時間・25,000ptsで即解除可）。", kw: "回復 クリニック" },
       { cmd: "/color <0-5> <1-100>", copy: "/color 0 55", cat: "マーケット", desc: "Z-MARKET内で騎乗中の恐竜をカラー変更（150pts・ポイントTop3は無料）。", kw: "色 ペイント カラー" },
       { cmd: "/rename <新しい名前>  |  /nombre", copy: "/rename ", cat: "マーケット", desc: "Z-MARKET内でサバイバーのキャラクター名を変更（500pts・CD30分・3〜18文字）。", kw: "名前 変更 リネーム サバイバー" },
       { cmd: "/demand  |  /deliver [数]  |  /demanda  |  /entregar", copy: "/demand", cat: "マーケット", desc: "2倍買取のホットデマンド確認＆納品（騎乗中恐竜のインベントリから直接納品可能）。", kw: "ホットデマンド 納品" },
@@ -1727,7 +1727,7 @@ const CONTENT = {
       { cmd: "/auction  |  /auction list  |  /bid <Pts>  |  /claim", copy: "/auction list", cat: "マーケット", desc: "限定18種と優先度確認（/auction list）、投票（/auction）、入札（/bid）、Lv.450受取（/claim）。", kw: "オークション 入札 メイウィング" },
       { cmd: "/bounty [名前] [Pts]  |  /bounties", copy: "/bounty", cat: "PvP＆マーケット", desc: "懸賞金の確認・設定（最低500pts・キャンセルは /bounty cancel）。", kw: "懸賞金 バウンティ" },
       { cmd: "/daily", copy: "/daily", cat: "イベント", desc: "毎日ログイン連続ボーナスを受け取る（75〜400pts・VIP特典あり）。", kw: "デイリー 毎日" },
-      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "大型イベント", desc: "水土日19:00(UTC-6)：ヴァルハラ外周へ転送、War Score確認、Lv.450クライオ・チビ・エレメント受取。", kw: "ヴァルハラ ボス 祭壇" },
+      { cmd: "/valhalla  |  /valhalla info  |  /valhalla claim", copy: "/valhalla", cat: "大型イベント", desc: "水土日19:00(18:50予告)：ヴァルハラPvE準備セーフゾーンへ転送(CD10秒)、個人War Score順位確認、Lv.450クライオ・チビ・エレメント受取。", kw: "ヴァルハラ ボス 祭壇" },
       { cmd: "/mutagen", copy: "/mutagen", cat: "PvP洞窟", desc: "変異原洞窟（キノコ洞窟）：発生中のバルブ（各3〜5変異原・45分リスポーン）とGPS座標を表示。", kw: "変異原 洞窟 ムタジェン" },
       { cmd: "/event  |  /evento", copy: "/event", cat: "イベント", desc: "開催中のワールドイベント、GPS座標、次回までの残り時間を確認。", kw: "イベント 座標" },
       { cmd: "/killrace  |  /racha", copy: "/killrace", cat: "PvPイベント", desc: "開催中のキルレース上位5名と賞金プールを表示。", kw: "キルレース 大会" },
