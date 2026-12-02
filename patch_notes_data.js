@@ -190,6 +190,20 @@ window.PATCH_NOTES = [
             }
           },
           {
+            tag: { es: "Discord", en: "Discord", ja: "Discord通知" },
+            title: {
+              es: "Alertas de Raideo por Mensaje Privado en Discord (/raidalerta)",
+              en: "Private Discord DM Raid Alerts (/raidalert)",
+              ja: "Discord DMによるレイド警報システム（/raidalert）"
+            },
+            detail: {
+              es: "Vincula tu cuenta de Discord en el juego con /raidalerta <TuDiscordUserID> (y /raidalerta off para quitarlo). Recibirás un DM de prueba al instante y, cada vez que una estructura o torreta de tu tribu reciba daño enemigo, el Bot oficial te avisará al privado con la estructura y coordenadas GPS (debes estar en nuestro Discord oficial con DMs abiertos).",
+              en: "Link your Discord account in-game with /raidalert <YourDiscordUserID> (or /raidalert off to disable). You get an instant test DM, and whenever any structure or turret of your tribe takes enemy damage, our official Bot sends a private DM with the structure name and GPS coordinates (requires being in our Discord server with DMs open).",
+              ja: "ゲーム内で /raidalert <DiscordユーザーID> と入力して連携（解除は /raidalert off）。即座にテストDMが届き、トライブの建築物やタレットが敵からダメージを受けると公式Botから建築名とGPS座標がDMで通知されます（公式Discord参加＆DM開放が必要）。"
+            },
+            cmd: "/raidalerta"
+          },
+          {
             tag: { es: "Novatos", en: "NPP", ja: "初心者保護" },
             title: {
               es: "Escudo de Novato (NPP 72h) protegido contra pérdida accidental",
