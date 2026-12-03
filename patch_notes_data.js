@@ -4,10 +4,58 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.1.1",
+    version: "v2.1.1",
+    date: "2026-12-03",
+    latest: true,
+    badge: {
+      es: "BALANCE RAPIDO",
+      en: "HOTFIX BALANCE",
+      ja: "バランス調整"
+    },
+    title: {
+      es: "Ajuste al Tope Diario de /sell para Tribus (150k/día por jugador)",
+      en: "Daily /sell Cap Buff for Tribes (150k/day per player)",
+      ja: "トライブ向け /sell 日次上限の引き上げ（1人15万pts/日）"
+    },
+    summary: {
+      es: "Aumentamos el límite diario de venta directa (/sell) para jugadores en tribus de 2+ miembros de 100,000 a 150,000 pts/día por jugador (hasta 300k en Dúos y 450k en Tríos), manteniendo el equilibrio con los Solo Players (300k/día). Aplicado en vivo sin reinicio.",
+      en: "Raised the daily /sell cap for players in 2+ member tribes from 100,000 to 150,000 pts/day per player (up to 300k for Duos and 450k for Trios), ensuring fair balance alongside Solo Players (300k/day). Applied live with zero downtime.",
+      ja: "2人以上トライブ所属プレイヤーの /sell 日次上限を1人あたり100,000 ptsから150,000 ptsへ引き上げました（2人トライブ最大30万／3人トライブ最大45万）。ソロプレイヤー（30万/日）との公平なバランスを維持しつつ、再起動なしでライブ適用済みです。"
+    },
+    sections: [
+      {
+        category: "economy",
+        tone: "gold",
+        title: {
+          es: "Balance Económico en Vivo",
+          en: "Live Economy Balance",
+          ja: "ライブ経済バランス調整"
+        },
+        items: [
+          {
+            tag: { es: "Ventas", en: "Sell Cap", ja: "売却上限" },
+            title: {
+              es: "Tope diario en /sell subido de 100k a 150k por integrante en tribus de 2+",
+              en: "Daily /sell cap raised from 100k to 150k per member in 2+ tribes",
+              ja: "2人以上トライブの /sell 上限を1人10万 → 15万pts/日へ上方修正"
+            },
+            detail: {
+              es: "Para mantener un equilibrio justo entre todos los tamaños de tribu: Solo Players mantienen 300,000 pts/día, los Dúos ahora igualan ese techo con 300,000 pts/día totales (150k c/u) y los Tríos (3Man) alcanzan hasta 450,000 pts/día (150k c/u). El contador se reinicia todos los días a las 18:00 (UTC-6 / 00:00 UTC).",
+              en: "To keep progression fair across all group sizes: Solo Players remain at 300,000 pts/day, Duos now match that ceiling at 300,000 pts/day total (150k each), and full 3-man Trios reach up to 450,000 pts/day (150k each). The daily cap resets every day at 00:00 UTC (6:00 PM UTC-6).",
+              ja: "全編成サイズで公平な成長バランスを保つため、ソロは30万pts/日を維持し、2人トライブは合計30万pts/日（1人15万）、3人トライブは最大45万pts/日（1人15万）まで売却可能になりました。上限は毎日00:00 UTC（日本時間09:00）にリセットされます。"
+            },
+            cmd: "/shopsell"
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.1",
     version: "v2.1",
     date: "2026-12-02",
-    latest: true,
+    latest: false,
     badge: {
       es: "NUEVO PARCHE",
       en: "NEW PATCH",
