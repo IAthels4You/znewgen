@@ -14,14 +14,14 @@ window.PATCH_NOTES = [
       ja: "今週土曜リリース"
     },
     title: {
-      es: "Coliseo de Duelos y Torneos + Nueva Experiencia Zero-Command UX (/yes y /no) y Racha Acumulable 7+",
-      en: "Colosseum Duels & Tournaments + New Zero-Command UX (/yes & /no) & Cumulative Day 7+ Streak",
-      ja: "コロシアム決闘＆トーナメント＋新Zero-Command UX(/yes・/no)＆継続デイリーボーナス実装"
+      es: "Coliseo de Duelos y Torneos + Nueva Experiencia Sin Memorizar Comandos (/yes y /no) y Racha Acumulable 7+",
+      en: "Colosseum Duels & Tournaments + Easier Experience Without Memorizing Commands (/yes & /no) & Day 7+ Streak",
+      ja: "コロシアム決闘＆トーナメント＋コマンド暗記不要の新体験(/yes・/no)＆継続デイリーボーナス"
     },
     summary: {
-      es: "Este sábado estrenamos dos grandes mejoras juntas: (1) el Coliseo oficial 100% vanilla con 7 modalidades (1v1/3v3 Armas, Dinos Azul vs Verde, FFA Armas, Bola Royale y Solo Garrote), equipos con nombre, apuestas ZShop (tope 10k) y Top Semanal; y (2) el rework completo Zero-Command UX para que nadie memorice comandos: entregas PvE automáticas en Z-Market con /yes o /no, ficha única /yo, Racha Diaria automática que NO se reinicia al Día 7 y solo 4 comandos maestros (/yo, /kit, /shop, /arena).",
-      en: "This Saturday we launch two major upgrades together: (1) the 100% vanilla official Colosseum with 7 modes (1v1/3v3 Weapons, Blue vs Green Dinos, FFA Weapons, Bola Royale & Club KO), named teams, ZShop betting (10k cap) & Weekly Top; and (2) the full Zero-Command UX rework: auto-detected Z-Market PvE deliveries with /yes or /no, unified /me profile, auto-claimed Daily Streak that NEVER resets at Day 7, and just 4 master commands (/me, /kit, /shop, /arena).",
-      ja: "今週土曜日、2大大型アップデートを同時公開！(1) 100%バニラ公式コロシアム全7モード・チーム作成・賭け・週間Top、(2) コマンド暗記不要の「Zero-Command UX」：Z-Marketでの /yes・/no 自動納品、統合プロフィール /me、7日目以降も最大報酬が維持される自動デイリーボーナス、基本4コマンド（/me・/kit・/shop・/arena）へ刷新！"
+      es: "Este sábado estrenamos dos grandes mejoras juntas: (1) el Coliseo oficial 100% vanilla con 7 modalidades (1v1/3v3 Armas, Dinos Azul vs Verde, FFA Armas, Bola Royale y Solo Garrote), equipos con nombre, apuestas de puntos (tope 10k) y Top Semanal; y (2) una experiencia mucho más fácil para que nadie memorice comandos: entregas PvE automáticas en Z-Market con /yes o /no, ficha única /yo, Racha Diaria automática que NO se reinicia al Día 7 y solo 4 comandos maestros (/yo, /kit, /shop, /arena).",
+      en: "This Saturday we launch two major upgrades together: (1) the 100% vanilla official Colosseum with 7 modes (1v1/3v3 Weapons, Blue vs Green Dinos, FFA Weapons, Bola Royale & Club KO), named teams, point betting (10k cap) & Weekly Top; and (2) a streamlined player experience: auto-detected Z-Market PvE deliveries with /yes or /no, unified /me profile, auto-claimed Daily Streak that NEVER resets at Day 7, and just 4 master commands (/me, /kit, /shop, /arena).",
+      ja: "今週土曜日、2大大型アップデートを同時公開！(1) 100%バニラ公式コロシアム全7モード・チーム作成・ポイント賭け・週間Top、(2) コマンド暗記不要の新体験：Z-Marketでの /yes・/no 自動納品、統合プロフィール /me、7日目以降も最大報酬が維持される自動デイリーボーナス、基本4コマンド（/me・/kit・/shop・/arena）へ刷新！"
     },
     sections: [
       {
@@ -89,28 +89,28 @@ window.PATCH_NOTES = [
           {
             tag: { es: "Sin Pérdidas", en: "Safe Combat", ja: "完全保護" },
             title: {
-              es: "Respaldo Atómico en SQLite, Muerte Interceptada y Duelos entre la Misma Tribu",
-              en: "Atomic SQLite Backup, Intercepted Deaths & Same-Tribe Duels",
-              ja: "SQLite自動バックアップ＆同トライブ同士の対戦に対応"
+              es: "Inventario 100% Seguro, Sin Caída de Bolsas y Duelos entre la Misma Tribu",
+              en: "100% Safe Inventory, Zero Loot Drops & Same-Tribe Duels",
+              ja: "所持品完全保護＆同トライブ同士の対戦に対応"
             },
             detail: {
-              es: "Tu inventario, armadura y hotbar se respaldan en SQLite antes de entrar y se devuelven íntegros al salir (incluso tras crash o desconexión). La muerte se intercepta antes de caer bolsa y te regresa a las gradas con anuncio grande de eliminación. Puedes pelear contra compañeros de tribu sin salir de tu tribu real.",
-              en: "Your inventory, armor, and hotbar are backed up to SQLite before entering and restored in full on exit (even after a disconnect or crash). Lethal hits are intercepted before dropping a bag and teleport you to the stands with a big elimination banner. Fight tribemates without leaving your real tribe.",
-              ja: "入場前に所持品・防具をSQLiteへ安全保存し終了時に完全復元（切断・クラッシュ時も自動復旧）。致死ダメージはバッグを落とさず自動帰還。トライブを抜けずに仲間同士で対戦可能です。"
+              es: "Tu inventario, armadura y barra rápida se guardan de forma segura antes de entrar y se te devuelven completos al salir (incluso si te desconectas). Al caer eliminado vuelves automáticamente a las gradas sin soltar bolsa y puedes pelear contra compañeros sin salir de tu tribu real.",
+              en: "Your inventory, armor, and hotbar are safely saved before entering and restored in full on exit (even if you disconnect). Eliminated players return straight to the stands with zero loot dropped, and you can fight tribemates without leaving your real tribe.",
+              ja: "入場前に所持品・防具・ホットバーを安全に保存し、終了時に完全復元（切断時も自動復旧）。倒れてもバッグを落とさず観客席へ帰還し、トライブを抜けずに仲間同士で対戦可能です。"
             },
-            cmd: "/coliseo"
+            cmd: "/arena"
           },
           {
             tag: { es: "Equipos & Apuestas", en: "Teams & Bets", ja: "チーム＆賭け" },
             title: {
-              es: "Equipos Personalizados (/equipo), Apuestas ZShop (Máx 10k) y Anti-Amaño",
-              en: "Named Custom Teams (/team), ZShop Betting (10k Cap) & Anti-Fixing",
-              ja: "オリジナルチーム(/team)・ZShop賭け(上限1万)・八百長検知"
+              es: "Equipos Personalizados (/equipo), Apuestas de Puntos (Máx 10k) y Anti-Amaño",
+              en: "Named Custom Teams (/team), Point Betting (10k Cap) & Anti-Fixing",
+              ja: "オリジナルチーム(/team)・ポイント賭け(上限1万)・不正防止"
             },
             detail: {
-              es: "Crea tu equipo con nombre (/equipo crear), invita amigos o ábrelo al público (/equipo abrir) para entrar juntos a 3v3 y competir en el Ranking Semanal. Los espectadores pueden apostar hasta 10,000 pts ZShop durante la ventana de espera (3m en FFA; baja automáticamente a 60s cuando 1v1/3v3 se llena). Si el sistema detecta que un equipo se deja ganar, anula el duelo y devuelve las apuestas.",
-              en: "Create a named team (/team create), invite friends or open it to anyone (/team open) to queue together in 3v3 and climb the Weekly Ranking. Spectators can bet up to 10,000 ZShop points during the wait window (3m for FFA; auto-shortens to 60s when 1v1/3v3 fills). Match-fixing is automatically detected, annulling the match and refunding all bets.",
-              ja: "名前付きチームを作成し3v3で週間上位を目指せます。観戦者は待機中に最大10,000 ZShopポイントを賭け可能（満員時は賭け時間60秒へ短縮）。八百長行為は自動検知し無効化・全額返金します。"
+              es: "Crea tu equipo con nombre (/equipo crear), invita amigos o ábrelo al público (/equipo abrir) para entrar juntos a 3v3 y competir en el Ranking Semanal. Los espectadores pueden apostar hasta 10,000 puntos durante la espera (3m en FFA; baja automáticamente a 60s cuando 1v1/3v3 se llena). Si alguien se deja ganar, el duelo se anula y se devuelven las apuestas.",
+              en: "Create a named team (/team create), invite friends or open it to anyone (/team open) to queue together in 3v3 and climb the Weekly Ranking. Spectators can bet up to 10,000 points during the wait window (3m for FFA; auto-shortens to 60s when 1v1/3v3 fills). Match-fixing is automatically caught, annulling the match and refunding all bets.",
+              ja: "名前付きチームを作成し3v3で週間上位を目指せます。観戦者は待機中に最大10,000ポイントを賭け可能（満員時は賭け時間60秒へ短縮）。不正行為は自動検知し無効化・全額返金します。"
             },
             cmd: "/apostar"
           }
@@ -120,9 +120,9 @@ window.PATCH_NOTES = [
         category: "qol",
         tone: "sky",
         title: {
-          es: "Rework Zero-Command UX: Más Fácil que Nunca (/yes, /no y 4 Comandos Maestros)",
-          en: "Zero-Command UX Rework: Easier Than Ever (/yes, /no & 4 Master Commands)",
-          ja: "Zero-Command UX刷新：/yes・/no＆基本4コマンドで超シンプルに"
+          es: "Más Fácil que Nunca: Responde /yes o /no + Solo 4 Comandos Maestros",
+          en: "Easier Than Ever: Just Reply /yes or /no + 4 Master Commands",
+          ja: "さらに快適に：/yes・/no＆基本4コマンドで超シンプルに"
         },
         items: [
           {
