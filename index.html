@@ -454,6 +454,94 @@
     .cmd-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .cmd-desc { font-size: 0.85rem; color: var(--text-soft); }
 
+    /* ARK WIKI DINO COLOR PALETTE */
+    .color-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 10px;
+    }
+    .color-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .color-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .color-pill:hover { border-color: var(--gold); color: var(--text); }
+    .color-pill.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .color-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .color-card:hover {
+      border-color: var(--gold);
+      background: rgba(230, 185, 106, 0.08);
+      transform: translateY(-1px);
+    }
+    .color-card.copied {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+    .color-meta { min-width: 0; }
+    .color-id {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: block;
+    }
+    .color-name {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
     /* ARTWORK BANNERS */
     .art-banner {
       position: relative;
@@ -554,6 +642,7 @@
 
   <main class="wrap" id="app"></main>
 
+  <script src="ark_colors_data.js"></script>
   <script>
     const DATA = {
       es: {
@@ -1153,6 +1242,114 @@
 
     let lang = "es";
     let cmdQuery = "";
+    let colorRegion = 0;
+    let colorFam = "all";
+    let colorQuery = "";
+
+    const COLOR_UI = {
+      es: {
+        summary: "Paleta Oficial de Colores de Dino (ARK Wiki · 100 Colores · /color)",
+        regionLabel: "Región del dino:",
+        wikiLink: "Referencia oficial: ARK Wiki Color IDs",
+        searchPh: "Buscar color por nombre o número (ej: 79, Cyan, Black, Gold, Magenta)...",
+        hint: "Haz clic en cualquier color para copiar /color <región> <id> y pegarlo dentro de Z-Market (150 pts).",
+        fams: [
+          { id: "all", label: "Todos (100)" },
+          { id: "red", label: "Rojos / Naranjas" },
+          { id: "blue", label: "Azules / Cian" },
+          { id: "green", label: "Verdes" },
+          { id: "yellow", label: "Amarillos / Oro" },
+          { id: "purple", label: "Morados / Rosas" },
+          { id: "mono", label: "Blancos / Negros" },
+          { id: "earth", label: "Naturales / Tierra" }
+        ]
+      },
+      en: {
+        summary: "Official ARK Wiki Dino Color Palette (100 Colors · /color)",
+        regionLabel: "Dino Region:",
+        wikiLink: "Official reference: ARK Wiki Color IDs",
+        searchPh: "Search color by name or ID (e.g. 79, Cyan, Black, Gold, Magenta)...",
+        hint: "Click any swatch to copy /color <region> <id> and paste it inside Z-Market (150 pts).",
+        fams: [
+          { id: "all", label: "All (100)" },
+          { id: "red", label: "Red / Orange" },
+          { id: "blue", label: "Blue / Cyan" },
+          { id: "green", label: "Green" },
+          { id: "yellow", label: "Yellow / Gold" },
+          { id: "purple", label: "Purple / Pink" },
+          { id: "mono", label: "White / Black" },
+          { id: "earth", label: "Natural / Earth" }
+        ]
+      },
+      ja: {
+        summary: "ARK公式Wiki準拠 恐竜カラーパレット（全100色・/color）",
+        regionLabel: "部位リージョン:",
+        wikiLink: "公式参照: ARK Wiki Color IDs",
+        searchPh: "色名または番号で検索（例: 79, Cyan, Black, Gold）...",
+        hint: "クリックで /color <部位> <ID> をコピーし、Z-Market内で貼り付けて染色（150 pts）。",
+        fams: [
+          { id: "all", label: "すべて (100)" },
+          { id: "red", label: "赤・オレンジ" },
+          { id: "blue", label: "青・シアン" },
+          { id: "green", label: "緑" },
+          { id: "yellow", label: "黄・ゴールド" },
+          { id: "purple", label: "紫・ピンク" },
+          { id: "mono", label: "白・黒・灰" },
+          { id: "earth", label: "自然色" }
+        ]
+      }
+    };
+
+    function renderColorGrid() {
+      const root = document.getElementById("colorGridRoot");
+      if (!root || !Array.isArray(window.ARK_DINO_COLORS)) return;
+      const q = colorQuery.trim().toLowerCase();
+      const rows = window.ARK_DINO_COLORS.filter(c => {
+        if (colorFam !== "all" && c.fam !== colorFam) return false;
+        if (!q) return true;
+        return String(c.id).includes(q) || c.name.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q);
+      });
+      root.innerHTML = rows.map(c => {
+        const cmd = `/color ${colorRegion} ${c.id}`;
+        return `
+          <button type="button" class="color-card" onclick="copyColorCard('${cmd}', this)" title="${esc(cmd)} · ${esc(c.hex)}">
+            <span class="color-swatch" style="background:${esc(c.hex)};"></span>
+            <span class="color-meta">
+              <span class="color-id">#${c.id} · /color ${colorRegion} ${c.id}</span>
+              <span class="color-name">${esc(c.name)}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function copyColorCard(cmd, btn) {
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+      btn.classList.add("copied");
+      const idEl = btn.querySelector(".color-id");
+      const prev = idEl ? idEl.textContent : "";
+      if (idEl) idEl.textContent = DATA[lang].copied + " " + cmd;
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        if (idEl) idEl.textContent = prev;
+      }, 1100);
+    }
+
+    function setColorRegion(r) {
+      colorRegion = r;
+      document.querySelectorAll(".region-pill").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.region) === r);
+      });
+      renderColorGrid();
+    }
+
+    function setColorFam(f) {
+      colorFam = f;
+      document.querySelectorAll(".fam-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.fam === f);
+      });
+      renderColorGrid();
+    }
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1320,6 +1517,24 @@
               </div>
             </div>
           </details>
+          <details class="drawer">
+            <summary>${esc((COLOR_UI[lang] || COLOR_UI.es).summary)}</summary>
+            <div class="drawer-body">
+              <div class="color-toolbar">
+                <div class="color-pill-group">
+                  <span style="font-size:0.82rem;color:var(--text-soft);font-weight:600;">${esc((COLOR_UI[lang] || COLOR_UI.es).regionLabel)}</span>
+                  ${[0, 1, 2, 3, 4, 5].map(r => `<button type="button" class="color-pill region-pill ${colorRegion === r ? "active" : ""}" data-region="${r}" onclick="setColorRegion(${r})">${r}</button>`).join("")}
+                </div>
+                <a href="https://ark.wiki.gg/wiki/Color_IDs" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--gold-bright);text-decoration:underline;">${esc((COLOR_UI[lang] || COLOR_UI.es).wikiLink)}</a>
+              </div>
+              <div class="color-pill-group" style="margin-bottom:8px;">
+                ${(COLOR_UI[lang] || COLOR_UI.es).fams.map(f => `<button type="button" class="color-pill fam-pill ${colorFam === f.id ? "active" : ""}" data-fam="${f.id}" onclick="setColorFam('${f.id}')">${esc(f.label)}</button>`).join("")}
+              </div>
+              <input type="search" class="search-box" placeholder="${esc((COLOR_UI[lang] || COLOR_UI.es).searchPh)}" value="${esc(colorQuery)}" oninput="colorQuery=this.value;renderColorGrid();" />
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">${esc((COLOR_UI[lang] || COLOR_UI.es).hint)}</div>
+              <div class="color-grid" id="colorGridRoot"></div>
+            </div>
+          </details>
         </section>
 
         <section class="section" id="coliseo">
@@ -1452,6 +1667,7 @@
       `;
 
       renderCmdRows();
+      renderColorGrid();
     }
 
     function setLang(next) {
