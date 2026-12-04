@@ -41,11 +41,11 @@ window.PATCH_NOTES = [
               ja: "弾薬＆回復たっぷり！武器ローテーション決闘"
             },
             detail: {
-              es: "Todos pelean en igualdad total con armadura teñida Azul vs Verde y presets rotativos de alto impacto (Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica y Látigo — sin ballesta ni arco primitivo). Incluye 1 Red (Net Projectile) por equipo para jugadas tácticas.",
-              en: "Everyone fights on a level playing field with Blue vs Green dyed armor and rotating high-action weapon presets (Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike & Whip — no crossbow or primitive bow). Includes 1 Net Projectile per team.",
-              ja: "全員同一条件（青vs緑の染色防具＋ショットガン・スナイパー・ロングネック・コンパウンドボウ・剣・ムチ等の武器ローテ、クロスボウ/原始弓除外）。各チームにネット弾1発を配布。"
+              es: "Todos pelean en igualdad total con armadura Flak teñida en Azul y Verde reales y presets rotativos balanceados (165%–185% de daño: Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica y Látigo). Todas las armas llegan cargadas — incluido el Arpón ya cargado con Red y la cantimplora llena — y colocadas automáticamente en tus teclas 1–0 para que solo entres a pelear.",
+              en: "Everyone fights on a level playing field with bright Blue vs Green dyed Flak armor and balanced rotating presets (165%–185% damage: Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike & Whip). Every weapon spawns pre-loaded — including the Harpoon pre-loaded with a Net Projectile and a full Canteen — and auto-placed on hotbar keys 1–0 so you just jump in and fight.",
+              ja: "全員同一条件（青・緑の染色金属防具＋165%〜185%火力調整済みの武器ローテ）。すべての武器とネット弾装填済みのハープーン、水筒が自動でホットバー1〜0に配置された状態で開始するため、インベントリ整理なしで即バトル可能！"
             },
-            cmd: "/duelo 1v1"
+            cmd: "/duelo"
           },
           {
             tag: { es: "Dinos", en: "Dinos", ja: "恐竜戦" },
@@ -62,18 +62,18 @@ window.PATCH_NOTES = [
             cmd: "/duelo dinos3v3"
           },
           {
-            tag: { es: "FFA Sin Límite", en: "Unlimited FFA", ja: "無制限FFA" },
+            tag: { es: "Eventos Admin", en: "Admin Events", ja: "管理者イベント" },
             title: {
-              es: "Todos vs Todos: Armas, Bola Royale y Solo Garrote (KO)",
-              en: "Free-For-All: Primitive Weapons, Bola Royale & Club Knockout",
-              ja: "全員バトルロイヤル：武器戦・ボーラ戦・こん棒気絶戦"
+              es: "Modos Especiales FFA: Armas, Bola Royale y Solo Garrote (Sin Ranking)",
+              en: "Special FFA Events: Weapons, Bola Royale & Club Knockout (Unranked)",
+              ja: "特別FFAイベント：武器戦・ボーラ戦・こん棒気絶戦（ランク外）"
             },
             detail: {
-              es: "Sin límite de participantes (60, 100+ jugadores): en Bola Royale el primero que te atrapa con boleadora te elimina al instante; en Solo Garrote recibes un garrote irrompible y quien se duerme queda fuera. Ambos incluyen boost controlado de velocidad que se quita automáticamente al salir.",
-              en: "No player cap (60–100+ players): in Bola Royale getting bola'd eliminates you instantly; in Club Knockout everyone gets a high-durability club and falling unconscious eliminates you. Both feature a safe temporary speed boost restored on exit.",
-              ja: "人数無制限！ボーラ戦は絡められた瞬間に脱落、こん棒戦は超耐久こん棒で気絶させられたら脱落。両モードとも試合終了時に元に戻る安全な移動速度ブースト付き。"
+              es: "Modos especiales organizados por administración sin afectar el ranking ELO (sin límite de participantes): en Bola Royale el primero que te atrapa con boleadora te elimina al instante; en Solo Garrote recibes un garrote irrompible y quien se duerme queda fuera.",
+              en: "Special admin-hosted events that never affect Ranked ELO (no player cap): in Bola Royale getting bola'd eliminates you instantly; in Club Knockout everyone gets a high-durability club and falling unconscious eliminates you.",
+              ja: "ランクに影響しない管理者主催の人数無制限特別イベント！ボーラ戦は絡められた瞬間に脱落、こん棒戦は気絶させられたら脱落。"
             },
-            cmd: "/duelo bolas"
+            cmd: "/unirse"
           }
         ]
       },
@@ -125,6 +125,20 @@ window.PATCH_NOTES = [
           ja: "さらに快適に：/yes・/no＆基本4コマンドで超シンプルに"
         },
         items: [
+          {
+            tag: { es: "Asistentes /1-/9", en: "Wizards /1-/9", ja: "案内メニュー /1-/9" },
+            title: {
+              es: "Asistentes Interactivos Paso a Paso en /duelo, /shop, /base y /misiones + Reto Directo /retar",
+              en: "Step-by-Step Interactive Wizards for /duel, /shop, /base & /missions + Direct /challenge",
+              ja: "/duel・/shop・/base・/missions の番号選択式ガイドメニュー＆直接対戦 /challenge"
+            },
+            detail: {
+              es: "Ahora basta con escribir /duelo, /shop, /base o /misiones y responder con un número (/1, /2, /3... o /0 para cerrar): en /duelo eliges modalidad, Ranked o Casual y si es abierto al aire o reto directo con /retar <Jugador o Equipo> (aceptan con /yes); en /shop navegas categorías, páginas y compras x1/x5/x10 sin memorizar IDs.",
+              en: "Simply type /duel, /shop, /base, or /missions and reply with a number (/1, /2, /3... or /0 to close): /duel walks you through mode, Ranked/Casual, and open match vs direct /challenge <Player or Team> (accepted with /yes); /shop lets you browse categories, pages, and buy x1/x5/x10 without memorizing item IDs.",
+              ja: "/duel・/shop・/base・/missions と入力して番号（/1〜/9、/0で終了）を選ぶだけで操作可能！/duel ではモード・ランク/カジュアル・全体募集か /challenge で指名対戦まで対話形式で完結。/shop もカテゴリ選択から個数確認までID暗記不要で購入できます。"
+            },
+            cmd: "/duelo"
+          },
           {
             tag: { es: "/yes y /no", en: "/yes & /no", ja: "/yes・/no" },
             title: {

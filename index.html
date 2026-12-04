@@ -647,11 +647,11 @@
           colGuideSummary: "Abrir Guía Detallada del Coliseo (Paso a Paso: 1v1, Equipos 3v3, Dinos, Apuestas y Comandos)",
           colGuide: [
             {
-              title: "1. Cómo retar 1v1 a un amigo específico",
+              title: "1. Asistente paso a paso (/duelo) y Reto Directo (/retar)",
               steps: [
-                { cmd: "/arena", desc: "Ambos van a las gradas (requiere 60s fuera de combate PvP)." },
-                { cmd: "/duelo 1v1", desc: "Uno abre la partida (o /duelo dinos1v1). Agrega 'amistoso' al final si no quieres ranking." },
-                { cmd: "/unirse verde", desc: "Tu rival se une al lado contrario (o responde /yes). Al llenarse, el conteo baja a 60s y arranca." }
+                { cmd: "/duelo", desc: "Abre el asistente interactivo en 3 pasos: eliges modalidad (/1–/4), Ranked o Casual (/1–/2) y si lo lanzas abierto al aire (/1) o contra un rival específico." },
+                { cmd: "/retar NombreJugador", desc: "Envía un reto 1v1 directo (o /retar NombreEquipo en 3v3). Tu rival solo escribe /yes y ambos entran automáticamente (Azul vs Verde)." },
+                { cmd: "/unirse", desc: "Si alguien lanzó un duelo abierto al aire, únete al instante (también puedes ir a las gradas con /arena). Armas ya cargadas y colocadas en teclas 1–0." }
               ]
             },
             {
@@ -724,12 +724,12 @@
           drawerSummary: "Abrir lista completa de comandos y alias (con buscador)",
           searchPh: "Buscar comando (ej: /duelo, /fill, /misiones, /bounty)...",
           list: [
-            { cmd: "/yes  |  /no", copy: "/yes", cat: "Universal", desc: "Responde a cualquier aviso en pantalla (entregas, kits, duelos, equipos, idioma)." },
+            { cmd: "/yes  |  /no  |  /1–/9", copy: "/yes", cat: "Universal", desc: "Responde avisos (/yes, /no) y navega los asistentes paso a paso (/1–/9, /0 cerrar)." },
             { cmd: "/yo", copy: "/yo", cat: "Maestro", desc: "Tu ficha única: puntos, rango, kits listos y misiones activas." },
             { cmd: "/kit", copy: "/kit", cat: "Maestro", desc: "Ver o reclamar tus kits disponibles." },
-            { cmd: "/shop", copy: "/shop", cat: "Maestro", desc: "Ver la tienda y comprar ítems (/buy <id>)." },
+            { cmd: "/shop", copy: "/shop", cat: "Maestro", desc: "Asistente interactivo de tienda por categorías (/1–/8) y compra rápida." },
             { cmd: "/arena", copy: "/arena", cat: "Maestro", desc: "Ir a las gradas del Coliseo (alias: /coliseo)." },
-            { cmd: "/duelo", copy: "/duelo 1v1", cat: "Coliseo", desc: "Abrir un duelo (1v1, 3v3, 1v1dino, 3v3dino, ffa, bola, garrote)." },
+            { cmd: "/duelo  |  /retar", copy: "/duelo", cat: "Coliseo", desc: "Asistente de duelos en 3 pasos (/duelo) o reto directo a jugador/equipo (/retar Nombre)." },
             { cmd: "/unirse", copy: "/unirse", cat: "Coliseo", desc: "Unirte al duelo abierto o usar /yes al entrar." },
             { cmd: "/equipo", copy: "/equipo", cat: "Coliseo", desc: "Crear o gestionar tu equipo fijo con nombre." },
             { cmd: "/apostar", copy: "/apostar azul 1000", cat: "Coliseo", desc: "Apostar hasta 10,000 pts en el duelo actual." },
@@ -848,11 +848,11 @@
           colGuideSummary: "Open Detailed Colosseum Guide (Step-by-Step: 1v1, 3v3 Teams, Dinos, Betting & All Commands)",
           colGuide: [
             {
-              title: "1. How to challenge a specific friend to a 1v1",
+              title: "1. Step-by-Step Duel Wizard (/duel) & Direct Challenge (/challenge)",
               steps: [
-                { cmd: "/arena", desc: "Both players teleport to the stands (requires 60s out of PvP combat)." },
-                { cmd: "/duel 1v1", desc: "One opens the match (or /duel dinos1v1). Add 'friendly' at the end for unranked." },
-                { cmd: "/join green", desc: "Your opponent joins the opposite side (or replies /yes). Once full, countdown drops to 60s and starts." }
+                { cmd: "/duel", desc: "Opens the 3-step interactive wizard: pick mode (/1–/4), Ranked or Casual (/1–/2), and open match (/1) or direct rival." },
+                { cmd: "/challenge PlayerName", desc: "Sends a direct 1v1 invite (or /challenge TeamName for 3v3). Your rival simply replies /yes and both sides enroll automatically (Blue vs Green)." },
+                { cmd: "/join", desc: "Join any open match instantly (or visit stands with /arena). All weapons spawn pre-loaded and auto-placed on hotbar keys 1–0." }
               ]
             },
             {
@@ -925,12 +925,12 @@
           drawerSummary: "Open full command & alias directory (searchable)",
           searchPh: "Search command (e.g. /duel, /fill, /missions, /bounty)...",
           list: [
-            { cmd: "/yes  |  /no", copy: "/yes", cat: "Universal", desc: "Answer any on-screen prompt (deliveries, kits, duels, teams, language)." },
+            { cmd: "/yes  |  /no  |  /1–/9", copy: "/yes", cat: "Universal", desc: "Answer prompts (/yes, /no) and navigate step-by-step wizards (/1–/9, /0 close)." },
             { cmd: "/me", copy: "/me", cat: "Master", desc: "Unified profile card: points, rank, ready kits, and active missions." },
             { cmd: "/kit", copy: "/kit", cat: "Master", desc: "View or claim available starter and VIP kits." },
-            { cmd: "/shop", copy: "/shop", cat: "Master", desc: "Browse the shop and buy items (/buy <id>)." },
+            { cmd: "/shop", copy: "/shop", cat: "Master", desc: "Interactive category shop wizard (/1–/8) with one-step purchasing." },
             { cmd: "/arena", copy: "/arena", cat: "Master", desc: "Teleport to the Colosseum stands (alias: /colosseum)." },
-            { cmd: "/duel", copy: "/duel 1v1", cat: "Colosseum", desc: "Open a match (1v1, 3v3, 1v1dino, 3v3dino, ffa, bola, club)." },
+            { cmd: "/duel  |  /challenge", copy: "/duel", cat: "Colosseum", desc: "3-step duel wizard (/duel) or direct player/team challenge (/challenge Name)." },
             { cmd: "/join", copy: "/join", cat: "Colosseum", desc: "Join the open duel (or just reply /yes)." },
             { cmd: "/team", copy: "/team", cat: "Colosseum", desc: "Create or manage your saved named team." },
             { cmd: "/bet", copy: "/bet blue 1000", cat: "Colosseum", desc: "Bet up to 10,000 pts on the active duel." },
