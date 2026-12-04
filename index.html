@@ -454,6 +454,66 @@
     .cmd-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .cmd-desc { font-size: 0.85rem; color: var(--text-soft); }
 
+    /* ARTWORK BANNERS */
+    .art-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-hi);
+      margin-bottom: 18px;
+      min-height: 170px;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px 24px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+    .art-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(11, 10, 13, 0.92) 28%, rgba(11, 10, 13, 0.45) 100%);
+    }
+    .art-banner-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+    .art-banner h3 {
+      font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .art-banner p {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .phase-pill {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(230, 185, 106, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .phase-pill strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+    .phase-pill span {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+      display: block;
+    }
+
     /* FOOTER */
     footer {
       margin-top: 56px;
@@ -542,6 +602,8 @@
           eyebrow: "Tienda y Puntos",
           title: "Catálogo real al día y 4 formas fáciles de ganar puntos",
           lead: "Todos los ítems, kits y ventas del catálogo web están 100% sincronizados con el servidor.",
+          bannerTitle: "Z-Market · Oasis Comercial Seguro",
+          bannerSub: "Zona segura libre de PvP para entregar misiones con /yes, vender recursos, pujar en subastas y curar o pintar tus dinos.",
           ctaTitle: "Catálogo Visual de la Tienda",
           ctaBody: "Explora los 96 ítems, 4 kits y 26 recursos de venta con filtros por categoría y botón de copiar comando en 1 clic.",
           ctaBtn: "Ir al Catálogo de Tienda →",
@@ -562,8 +624,16 @@
         },
         events: {
           eyebrow: "Acción y Competencia",
-          title: "Coliseo de Duelos y Eventos del Mapa",
-          lead: "Combate justo sin perder tus cosas, torneos semanales y eventos globales todos los días.",
+          title: "Coliseo de Duelos y Mega-Evento Valhalla",
+          lead: "Combate justo sin perder tus cosas, torneos semanales y el evento más épico de Ragnarok.",
+          bannerTitle: "Arena Valhalla · 1 Hora · 4 Fases · Sin Dinos Apex",
+          bannerSub: "Dinos permitidos: Rex, Spino, Wyvern, Reaper y menores (Peso <= 550 · NO Giga, Carcha ni Titanes). El servidor te guía en vivo al iniciar cada fase.",
+          valhallaPhases: [
+            { k: "Fase 1 · Guardián", v: "Derrota al Jefe: Top 3 daño gana +500 Elemento y todos +5,000 pts al caer." },
+            { k: "Fase 2 · 3 Altares", v: "Captura cúpulas azules (+300 pts c/30s) y suma WarScore x2 en PvP." },
+            { k: "Fase 3 · Bóveda", v: "Cúpula dorada abierta para extraer loot y premiar al Podio Top 3 WarScore." },
+            { k: "Fase 4 · Luna de Sangre", v: "PvP x3 + KillRace activo. Quien más mate gana Señor de la Sangre." }
+          ],
           colosseum: {
             pill: "Coliseo Oficial · 7 Modos",
             title: "Pelea sin perder tu inventario ni salir de tu tribu",
@@ -587,8 +657,10 @@
         },
         rules: {
           eyebrow: "Juego limpio",
-          title: "Reglas y Rates vigentes",
+          title: "Reglas, Biomas y Rates vigentes",
           lead: "Claras, cortas y transparentes para todos (con /adminlog público).",
+          bannerTitle: "Ragnarok Salvaje · Progresión Ágil x15",
+          bannerSub: "Caza criaturas especiales en todo el mapa, farmea Mutagen en la Cueva de los Hongos y compite en igualdad con tribus 3Man sin alianzas.",
           rates: [
             { pill: "Progresión", tone: "gold", title: "x15 Farmeo y Tameo · x6 XP", body: "Incubación x80, Maduración x65, Mutaciones x3 y Fortitud +8 por nivel." },
             { pill: "Tribus y Bases", tone: "sky", title: "3Man · Sin Alianzas · Máx. 2 Bases", body: "Hasta 3 jugadores por tribu y 150 torretas (Pesada 4 slots = 6,000 ARB; Tek 1 slot = 5,000 Shards)." },
@@ -691,6 +763,8 @@
           eyebrow: "Shop & Points",
           title: "Live catalog & 4 easy ways to earn points",
           lead: "Every item, kit, and sellable resource in the web catalog is 100% synced with the live server.",
+          bannerTitle: "Z-Market · Safe Trade Oasis",
+          bannerSub: "PvP-free safe zone to turn in missions with /yes, sell resources, bid on elite auctions, and heal or paint your dinos.",
           ctaTitle: "Visual Shop Catalog",
           ctaBody: "Browse all 96 shop items, 4 kits, and 26 sellable resources with category filters and 1-click command copy.",
           ctaBtn: "Open Shop Catalog →",
@@ -711,8 +785,16 @@
         },
         events: {
           eyebrow: "Action & Competition",
-          title: "Colosseum Duels & World Events",
-          lead: "Fair fights with zero loot loss, weekly rankings, and daily map-wide events.",
+          title: "Colosseum Duels & Valhalla Mega-Event",
+          lead: "Fair fights with zero loot loss, weekly rankings, and Ragnarok's flagship 1-hour battle.",
+          bannerTitle: "Valhalla Arena · 1 Hour · 4 Phases · No Apex Giants",
+          bannerSub: "Allowed dinos: Rex, Spino, Wyvern, Reaper & smaller (Drag Weight <= 550 · NO Giga, Carcha or Titans). Live briefings guide you at every phase.",
+          valhallaPhases: [
+            { k: "Phase 1 · Guardian", v: "Slay the Boss: Top 3 damage wins +500 Element & everyone gets +5,000 pts." },
+            { k: "Phase 2 · 3 Altars", v: "Capture blue domes (+300 pts/30s) and earn 2x PvP WarScore." },
+            { k: "Phase 3 · Vault", v: "Golden dome opens for loot extraction & Top 3 WarScore Podium rewards." },
+            { k: "Phase 4 · Blood Moon", v: "3x PvP + KillRace live. Most kills wins Blood Lord (+3,000 pts & Element)." }
+          ],
           colosseum: {
             pill: "Official Colosseum · 7 Modes",
             title: "Fight with zero loot loss & without leaving your tribe",
@@ -736,8 +818,10 @@
         },
         rules: {
           eyebrow: "Fair Play",
-          title: "Live Server Rules & Rates",
+          title: "Live Server Rules, Biomes & Rates",
           lead: "Short, clear, and transparent for everyone (public /adminlog).",
+          bannerTitle: "Wild Ragnarok · Fast x15 Progression",
+          bannerSub: "Hunt wild creatures across every biome, farm extra Mutagen in the Mushroom Cave, and compete fairly in 3Man tribes with no alliances.",
           rates: [
             { pill: "Progression", tone: "gold", title: "x15 Harvest & Taming · x6 XP", body: "x80 Hatching, x65 Maturation, x3 Mutation chance, and +8 Fortitude per level." },
             { pill: "Tribes & Bases", tone: "sky", title: "3Man · No Alliances · Max 2 Bases", body: "Up to 3 players per tribe and 150 turrets (Heavy 4 slots = 6,000 ARB; Tek 1 slot = 5,000 Shards)." },
@@ -840,6 +924,8 @@
           eyebrow: "ショップ＆ポイント",
           title: "最新カタログ＆ポイントの稼ぎ方4選",
           lead: "Webカタログのアイテム・キット・売却リストはサーバーと100%同期しています。",
+          bannerTitle: "Z-Market · 安全な交易オアシス",
+          bannerSub: "PvP禁止の安全地帯で /yes ミッション納品・資源売却・オークション入札・恐竜回復/染色が可能。",
           ctaTitle: "ビジュアル・ショップカタログ",
           ctaBody: "全96アイテム・4キット・26売却資源をカテゴリ検索＆1クリックコピー。",
           ctaBtn: "ショップカタログを開く →",
@@ -860,8 +946,16 @@
         },
         events: {
           eyebrow: "対戦＆イベント",
-          title: "コロシアム決闘＆マップイベント",
-          lead: "アイテムロスト無しの公平なバトルと、毎日開催のグローバルイベント。",
+          title: "コロシアム決闘＆ヴァルハラ大型イベント",
+          lead: "アイテムロスト無しの公平なバトルと、ラグナロク最大の1時間イベント。",
+          bannerTitle: "ヴァルハラ闘技場 · 1時間 · 4フェーズ · 大型Apex禁止",
+          bannerSub: "参加可能：レックス・スピノ・ワイバーン・リーパー以下（重量<=550・ギガ/カルカロ/タイタン禁止）。各フェーズ開始時に画面案内あり。",
+          valhallaPhases: [
+            { k: "第1段階 · ガーディアン", v: "ボス討伐：ダメージ上位3名にエレメント500＆討伐で全員+5,000 pts。" },
+            { k: "第2段階 · 3つの祭壇", v: "青い祭壇を占拠（30秒毎+300 pts）＆PvPキル2倍でWarScore獲得。" },
+            { k: "第3段階 · 至高の金庫", v: "金ドーム開放で戦利品回収＆WarScore上位3名を表彰。" },
+            { k: "第4段階 · 紅月PvP", v: "PvP3倍＆KillRace同時開催。最多撃破でブラッドロード報酬。" }
+          ],
           colosseum: {
             pill: "公式コロシアム · 全7モード",
             title: "アイテムロスト無し・トライブ脱退不要で対戦",
@@ -885,8 +979,10 @@
         },
         rules: {
           eyebrow: "フェアプレイ",
-          title: "サーバールール＆倍率",
+          title: "サーバールール・バイオーム＆倍率",
           lead: "全員が安心して遊べる明確なルール（/adminlog公開）。",
+          bannerTitle: "ワイルド・ラグナロク · 快適x15成長",
+          bannerSub: "各バイオームの野生討伐やキノコ洞窟ムタゲン周回、同盟なしの3Man PvPを公平に楽しめます。",
           rates: [
             { pill: "倍率", tone: "gold", title: "採取・テイム x15 · 経験値 x6", body: "孵化x80・成熟x65・変異確率x3・忍耐+8/Lv。" },
             { pill: "トライブ＆拠点", tone: "sky", title: "3Man · 同盟禁止 · 最大2拠点", body: "最大3人、タレット150基（ヘビー4枠=6,000弾、Tek1枠=5,000シャード）。" },
@@ -1080,6 +1176,12 @@
               <p class="sub-lead">${esc(d.economy.lead)}</p>
             </div>
           </div>
+          <div class="art-banner" style="background-image:url('img/market-oasis.svg');">
+            <div class="art-banner-inner">
+              <h3>${esc(d.economy.bannerTitle)}</h3>
+              <p>${esc(d.economy.bannerSub)}</p>
+            </div>
+          </div>
           <div class="grid-2">
             <article class="card highlight" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
               <div>
@@ -1121,6 +1223,20 @@
               <p class="sub-lead">${esc(d.events.lead)}</p>
             </div>
           </div>
+          <div class="art-banner" style="background-image:url('img/valhalla-arena.svg');">
+            <div class="art-banner-inner" style="max-width:100%;width:100%;">
+              <h3>${esc(d.events.bannerTitle)}</h3>
+              <p>${esc(d.events.bannerSub)}</p>
+              <div class="phase-strip">
+                ${d.events.valhallaPhases.map(p => `
+                  <div class="phase-pill">
+                    <strong>${esc(p.k)}</strong>
+                    <span>${esc(p.v)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
           <div class="grid-2">
             <article class="card highlight">
               <div class="card-head-ico">
@@ -1153,6 +1269,12 @@
               <span class="eyebrow">${esc(d.rules.eyebrow)}</span>
               <h2>${esc(d.rules.title)}</h2>
               <p class="sub-lead">${esc(d.rules.lead)}</p>
+            </div>
+          </div>
+          <div class="art-banner" style="background-image:url('img/biomes-wild.svg');">
+            <div class="art-banner-inner">
+              <h3>${esc(d.rules.bannerTitle)}</h3>
+              <p>${esc(d.rules.bannerSub)}</p>
             </div>
           </div>
           <div class="grid-4">
