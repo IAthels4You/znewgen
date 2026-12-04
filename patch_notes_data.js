@@ -168,6 +168,59 @@ window.PATCH_NOTES = [
             cmd: "/yo"
           }
         ]
+      },
+      {
+        category: "balance",
+        tone: "amber",
+        title: {
+          es: "Balance de Valhalla, Blindaje de Zona Segura y Comandos Cortos",
+          en: "Valhalla Balance, Safe Zone Fixes & Shorter Commands",
+          ja: "ヴァルハラ調整・安全地帯修正＆短縮コマンド"
+        },
+        items: [
+          {
+            tag: { es: "Valhalla", en: "Valhalla", ja: "ヴァルハラ" },
+            title: {
+              es: "Sin Dinos Apex Gigantes (Peso <= 550) + Guías Automáticas en cada Fase",
+              en: "No Giant Apex Dinos (Drag Weight <= 550) + Live Phase Briefings",
+              ja: "大型Apex恐竜を制限（重量550以下）＆各フェーズのライブ案内"
+            },
+            detail: {
+              es: "Para devolver la esencia táctica al Valhalla, ahora solo se permiten dinos desde Rex, Spino, Wyvern y Reaper King hacia abajo (Peso <= 550). Gigas, Carchas, Titanes, Meks, Brontos y Golems son empujados suavemente fuera del domo sin morir ni hacer daño. Además, el servidor explica de forma clara cada fase al iniciar (premios de daño al Jefe, captura de altares, WarScore y Luna de Sangre).",
+              en: "To restore Valhalla's tactical essence, only dinos from Rex, Spino, Wyvern, and Reaper King down (Drag Weight <= 550) are allowed. Gigas, Carchas, Titans, Meks, Brontos, and Golems are gently pushed outside the dome without harm and deal zero damage inside. Plus, concise live briefings now explain every phase as it starts (Boss damage split, Altars, WarScore & Blood Moon).",
+              ja: "戦略的なバトルを守るため、ヴァルハラ内はレックス・スピノ・ワイバーン・リーパー以下（重量550以下）のみ参加可能に。ギガ・カルカロ・タイタン等は傷つけずドーム外へ押し出されます。さらに各フェーズ開始時にルールと報酬配分を画面案内します。"
+            },
+            cmd: "/valhalla"
+          },
+          {
+            tag: { es: "Fix PvP", en: "SafeZone Fix", ja: "安全地帯修正" },
+            title: {
+              es: "Blindaje Total en Z-Market (Golpe Cargado Tek y Sillas Corregidos)",
+              en: "Full Z-Market Protection (Tek Charged Punch & Chair Bug Fixed)",
+              ja: "Z-Market完全保護（Tekチャージ攻撃＆椅子バグ修正）"
+            },
+            detail: {
+              es: "Corregidos dos fallos en la zona segura: el golpe cargado del traje Tek ya no puede dañar a jugadores montados en dinos dentro del mercado, y sentarse en sillas o bancos ya no desactiva la protección PvP.",
+              en: "Fixed two Safe Zone bypasses: the Tek Suit charged punch can no longer damage players mounted on dinos inside the market, and sitting on chairs or benches no longer triggers PvP.",
+              ja: "安全地帯内の2つの不具合を修正：恐竜騎乗中のプレイヤーへのTekチャージパンチ貫通と、椅子に座るとPvPが有効になる問題を完全に解消しました。"
+            },
+            cmd: "/shop"
+          },
+          {
+            tag: { es: "Comandos", en: "Shortcuts", ja: "短縮コマンド" },
+            title: {
+              es: "Nuevos Alias Cortos en Español e Inglés",
+              en: "New Short Command Aliases (ES & EN)",
+              ja: "スペイン語・英語の短縮コマンド追加"
+            },
+            detail: {
+              es: "Agregados atajos más cómodos para los comandos largos: /topcol y /toparena (ranking), /salirq y /leaveq (salir de cola), /dem, /dardem y /selldem (demanda caliente), /alerta y /alert (alertas de raideo), /nivel y /maxlvl. Los comandos anteriores siguen funcionando igual.",
+              en: "Added shorter shortcuts for longer commands: /toparena & /topcol (rankings), /leaveq & /salirq (leave queue), /dem, /selldem & /dardem (hot demand), /alert & /alerta (raid alerts), /maxlvl & /nivel. All previous commands still work.",
+              ja: "長いコマンドの短縮版を追加：/toparena・/leaveq・/dem・/selldem・/alert・/maxlvl。従来のコマンドも引き続き利用できます。"
+            },
+            cmd: "/toparena"
+          }
+        ]
       }
     ]
   },
