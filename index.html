@@ -528,7 +528,7 @@
           moreSummary: "Ver actividades extra de Z-Market (Subastas, Demanda Caliente, Casino y Servicios de Dino)",
           moreItems: [
             { title: "Subastas de Dinos Élite", body: "Dinos de alto nivel salen a subasta global periódicamente. Puja con /pujar y reclama en Z-Market con /reclamar." },
-            { title: "Demanda Caliente 2x", body: "Cada cierto tiempo el mercado paga el doble por un recurso específico (/demanda y /entregardemanda)." },
+            { title: "Demanda Caliente 2x", body: "Cada cierto tiempo el mercado paga el doble por un recurso específico (/dem y /dardem)." },
             { title: "Servicios de Dino en Z-Market", body: "Cura tus dinos al instante (/curar), píntalos (/color) o cámbiales el nombre (/nombre) dentro de zona segura." },
             { title: "Casino y Bounties PvP", body: "Juega Slots (/slot), Dados (/dados) o Riesgo (/riesgo) en Z-Market, o caza jugadores buscados con /bounty y /rastrear." }
           ]
@@ -575,7 +575,7 @@
             { cmd: "/apagar  /encender", desc: "Apaga o enciende todas las forjas y estaciones de tu base." },
             { cmd: "/balas", desc: "Encola fabricación automática de balas avanzadas en tus mesas cercanas." },
             { cmd: "/spy", desc: "Activa el catalejo digital para ver stats y puntos de dinos salvajes." },
-            { cmd: "/raidalerta", desc: "Vincula alertas de raideo para enterarte si atacan tu base." }
+            { cmd: "/alerta", desc: "Vincula alertas de raideo para enterarte si atacan tu base." }
           ]
         },
         commands: {
@@ -594,8 +594,8 @@
             { cmd: "/unirse", copy: "/unirse", cat: "Coliseo", desc: "Unirte al duelo abierto o usar /yes al entrar." },
             { cmd: "/equipo", copy: "/equipo", cat: "Coliseo", desc: "Crear o gestionar tu equipo fijo con nombre." },
             { cmd: "/apostar", copy: "/apostar azul 1000", cat: "Coliseo", desc: "Apostar hasta 10,000 pts en el duelo actual." },
-            { cmd: "/cola  |  /salircola", copy: "/cola", cat: "Coliseo", desc: "Ver la cola de duelos o salir de ella." },
-            { cmd: "/topcoliseo", copy: "/topcoliseo", cat: "Coliseo", desc: "Ver el ranking semanal del Coliseo." },
+            { cmd: "/cola  |  /salirq", copy: "/cola", cat: "Coliseo", desc: "Ver la cola de duelos o salir de ella." },
+            { cmd: "/topcol  |  /toparena", copy: "/topcol", cat: "Coliseo", desc: "Ver el ranking semanal del Coliseo." },
             { cmd: "/misiones", copy: "/misiones", cat: "Economía", desc: "Ver tus misiones PvE diarias (entrega automática con /yes en Z-Market)." },
             { cmd: "/sell", copy: "/sell", cat: "Economía", desc: "Vender recursos por puntos en Z-Market." },
             { cmd: "/pagar", copy: "/pagar", cat: "Economía", desc: "Transferir puntos a otro jugador." },
@@ -677,7 +677,7 @@
           moreSummary: "View extra Z-Market activities (Auctions, Hot Demand, Casino & Dino Services)",
           moreItems: [
             { title: "Elite Dino Auctions", body: "High-level dinos go up for global auction periodically. Bid with /bid and claim in Z-Market with /claim." },
-            { title: "Hot Demand 2x", body: "Periodically the market pays double for a featured resource (/demand and /deliverdemand)." },
+            { title: "Hot Demand 2x", body: "Periodically the market pays double for a featured resource (/dem and /selldem)." },
             { title: "Z-Market Dino Services", body: "Instantly heal (/heal), paint (/color), or rename (/rename) your dinos inside the safe zone." },
             { title: "Casino & PvP Bounties", body: "Play Slots (/slot), Dice (/dice), or Risk (/risk) in Z-Market, or hunt wanted players with /bounty and /track." }
           ]
@@ -724,7 +724,7 @@
             { cmd: "/off  /on", desc: "Turn off or on all forges and crafting stations in your base." },
             { cmd: "/craftarb", desc: "Auto-queue Advanced Rifle Bullets in nearby fabricators/replicators." },
             { cmd: "/spy", desc: "Toggle digital spyglass to inspect wild dino stats and points." },
-            { cmd: "/raidalert", desc: "Link raid alerts so you get notified if your base is attacked." }
+            { cmd: "/alert", desc: "Link raid alerts so you get notified if your base is attacked." }
           ]
         },
         commands: {
@@ -743,8 +743,8 @@
             { cmd: "/join", copy: "/join", cat: "Colosseum", desc: "Join the open duel (or just reply /yes)." },
             { cmd: "/team", copy: "/team", cat: "Colosseum", desc: "Create or manage your saved named team." },
             { cmd: "/bet", copy: "/bet blue 1000", cat: "Colosseum", desc: "Bet up to 10,000 pts on the active duel." },
-            { cmd: "/queue  |  /leavequeue", copy: "/queue", cat: "Colosseum", desc: "View or leave the match queue." },
-            { cmd: "/topcoliseo", copy: "/topcoliseo", cat: "Colosseum", desc: "Check the weekly Colosseum leaderboard." },
+            { cmd: "/queue  |  /leaveq", copy: "/queue", cat: "Colosseum", desc: "View or leave the match queue." },
+            { cmd: "/toparena  |  /topcol", copy: "/toparena", cat: "Colosseum", desc: "Check the weekly Colosseum leaderboard." },
             { cmd: "/missions", copy: "/missions", cat: "Economy", desc: "View daily PvE missions (auto-deliver with /yes in Z-Market)." },
             { cmd: "/sell", copy: "/sell", cat: "Economy", desc: "Sell resources for points at Z-Market." },
             { cmd: "/trade", copy: "/trade", cat: "Economy", desc: "Send points to another player." },
