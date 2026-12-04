@@ -41,9 +41,9 @@ window.PATCH_NOTES = [
               ja: "弾薬＆回復たっぷり！武器ローテーション決闘"
             },
             detail: {
-              es: "Todos pelean en igualdad total con armadura Flak teñida en Azul y Verde reales y presets rotativos balanceados (165%–185% de daño: Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica y Látigo). Todas las armas llegan cargadas — incluido el Arpón ya cargado con Red y la cantimplora llena — y colocadas automáticamente en tus teclas 1–0 para que solo entres a pelear.",
-              en: "Everyone fights on a level playing field with bright Blue vs Green dyed Flak armor and balanced rotating presets (165%–185% damage: Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike & Whip). Every weapon spawns pre-loaded — including the Harpoon pre-loaded with a Net Projectile and a full Canteen — and auto-placed on hotbar keys 1–0 so you just jump in and fight.",
-              ja: "全員同一条件（青・緑の染色金属防具＋165%〜185%火力調整済みの武器ローテ）。すべての武器とネット弾装填済みのハープーン、水筒が自動でホットバー1〜0に配置された状態で開始するため、インベントリ整理なしで即バトル可能！"
+              es: "Todos pelean en igualdad total con armadura Flak teñida en Azul y Verde reales y presets rotativos balanceados (125%–140% de daño: Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica y Látigo). Todas las armas llegan cargadas — incluido el Arpón ya cargado con Red y la cantimplora llena — y colocadas automáticamente en tus teclas 1–0 para que solo entres a pelear.",
+              en: "Everyone fights on a level playing field with bright Blue vs Green dyed Flak armor and balanced rotating presets (125%–140% damage: Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike & Whip). Every weapon spawns pre-loaded — including the Harpoon pre-loaded with a Net Projectile and a full Canteen — and auto-placed on hotbar keys 1–0 so you just jump in and fight.",
+              ja: "全員同一条件（青・緑の染色金属防具＋125%〜140%火力調整済みの武器ローテ）。すべての武器とネット弾装填済みのハープーン、水筒が自動でホットバー1〜0に配置された状態で開始するため、インベントリ整理なしで即バトル可能！"
             },
             cmd: "/duelo"
           },
