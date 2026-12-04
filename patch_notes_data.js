@@ -55,9 +55,9 @@ window.PATCH_NOTES = [
               ja: "ステータス統一の対戦恐竜（青チーム vs 緑チーム）"
             },
             detail: {
-              es: "En 3v3 se generan 1 dino fuerte en espejo (ej. Therizino / Dire Bear) + 2 dinos ágiles por lado, pintados Azul (A) y Verde (B). Los jugadores bajan de las gradas a montar el dino de su color; gana el equipo que elimine a todos los jugadores rivales.",
-              en: "In 3v3, 1 mirrored heavy dino (e.g. Therizino / Dire Bear) + 2 agile dinos spawn per side, colored Blue (A) and Green (B). Players descend from the stands to mount their team color; victory goes to the team that eliminates all opposing players.",
-              ja: "3v3では大型恐竜1体（テリジノ/ダイアベア等）＋機動力枠2体を青・緑に染色してスポーン。観客席から降りて自陣色の恐竜に騎乗し、相手プレイヤー全員を撃破したチームが勝利！"
+              es: "En 3v3 se generan 1 dino pesado rápido en espejo (Therizino, Dire Bear, Allosaurus, Woolly Rhino o Carno) + 2 dinos ágiles (Thylacoleo, Raptor, Sabertooth, Terror Bird, Direwolf, Deinonychus o Ravager) por lado, pintados Azul y Verde. Incluye regla suave de Ring-Out (3s) si suben a las escaleras; gana el equipo que elimine a todos los rivales.",
+              en: "In 3v3, 1 mirrored fast heavy dino (Therizino, Dire Bear, Allosaurus, Woolly Rhino, or Carno) + 2 agile dinos (Thylacoleo, Raptor, Sabertooth, Terror Bird, Direwolf, Deinonychus, or Ravager) spawn per side in Blue vs Green. Includes a smooth 3s Ring-Out rule on the stairs; victory goes to the team that eliminates all opponents.",
+              ja: "3v3では大型枠1体（テリジノ・ダイアベア・アロサウルス・サイ・カルノ）＋機動力枠2体（ティラコレオ・ラプトル・サーベル・テラーバード・ダイアウルフ・デイノニクス・ラベジャー）を青・緑でスポーン。階段上での3秒リングアウト制も導入。"
             },
             cmd: "/duelo dinos3v3"
           },
@@ -209,16 +209,16 @@ window.PATCH_NOTES = [
           {
             tag: { es: "Comandos", en: "Shortcuts", ja: "短縮コマンド" },
             title: {
-              es: "Nuevos Alias Cortos en Español e Inglés",
-              en: "New Short Command Aliases (ES & EN)",
-              ja: "スペイン語・英語の短縮コマンド追加"
+              es: "Nuevos Hubs (/base y /arena) + Alias Cortos y /yes en Demanda Caliente",
+              en: "New Hubs (/base & /arena) + Short Aliases & /yes Hot Demand",
+              ja: "統合コマンド(/base・/arena)＆短縮エイリアス＋/demの/yes納品"
             },
             detail: {
-              es: "Agregados atajos más cómodos para los comandos largos: /topcol y /toparena (ranking), /salirq y /leaveq (salir de cola), /dem, /dardem y /selldem (demanda caliente), /alerta y /alert (alertas de raideo), /nivel y /maxlvl. Los comandos anteriores siguen funcionando igual.",
-              en: "Added shorter shortcuts for longer commands: /toparena & /topcol (rankings), /leaveq & /salirq (leave queue), /dem, /selldem & /dardem (hot demand), /alert & /alerta (raid alerts), /maxlvl & /nivel. All previous commands still work.",
-              ja: "長いコマンドの短縮版を追加：/toparena・/leaveq・/dem・/selldem・/alert・/maxlvl。従来のコマンドも引き続き利用できます。"
+              es: "Ahora /base agrupa todas las herramientas de tribu (/base fill, torretas, off, on, balas, dinos, spy), /arena acepta subcomandos directos (/arena duelo, equipo, apostar, top, cola), /points abre directamente tu ficha /yo, y /dem en Z-Market te ofrece entregar al instante con /yes. Además, atajos cortos: /topcol, /toparena, /salirq, /leaveq, /alerta, /alert, /nivel y /maxlvl.",
+              en: "Now /base groups all base tools (/base fill, turrets, off, on, arb, dinos, spy), /arena supports direct subcommands (/arena duel, team, bet, top, queue), /points opens your unified /me card, and /dem inside Z-Market offers instant /yes delivery. Plus short aliases: /toparena, /topcol, /leaveq, /salirq, /alert, /alerta, /maxlvl & /nivel.",
+              ja: "/base で拠点ツールを一元化、/arena にサブコマンド追加、/points は /me 統合画面へ統一、Z-Marketでの /dem は /yes で即納品に対応。短縮版（/toparena・/leaveq・/alert・/maxlvl）も追加しました。"
             },
-            cmd: "/toparena"
+            cmd: "/base"
           }
         ]
       }
