@@ -4,10 +4,178 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.2",
+    version: "v2.2",
+    date: "2026-12-05",
+    latest: true,
+    badge: {
+      es: "ESTRENO ESTE SABADO",
+      en: "LAUNCHING THIS SATURDAY",
+      ja: "今週土曜リリース"
+    },
+    title: {
+      es: "Coliseo de Duelos y Torneos + Nueva Experiencia Zero-Command UX (/yes y /no) y Racha Acumulable 7+",
+      en: "Colosseum Duels & Tournaments + New Zero-Command UX (/yes & /no) & Cumulative Day 7+ Streak",
+      ja: "コロシアム決闘＆トーナメント＋新Zero-Command UX(/yes・/no)＆継続デイリーボーナス実装"
+    },
+    summary: {
+      es: "Este sábado estrenamos dos grandes mejoras juntas: (1) el Coliseo oficial 100% vanilla con 7 modalidades (1v1/3v3 Armas, Dinos Azul vs Verde, FFA Armas, Bola Royale y Solo Garrote), equipos con nombre, apuestas ZShop (tope 10k) y Top Semanal; y (2) el rework completo Zero-Command UX para que nadie memorice comandos: entregas PvE automáticas en Z-Market con /yes o /no, ficha única /yo, Racha Diaria automática que NO se reinicia al Día 7 y solo 4 comandos maestros (/yo, /kit, /shop, /arena).",
+      en: "This Saturday we launch two major upgrades together: (1) the 100% vanilla official Colosseum with 7 modes (1v1/3v3 Weapons, Blue vs Green Dinos, FFA Weapons, Bola Royale & Club KO), named teams, ZShop betting (10k cap) & Weekly Top; and (2) the full Zero-Command UX rework: auto-detected Z-Market PvE deliveries with /yes or /no, unified /me profile, auto-claimed Daily Streak that NEVER resets at Day 7, and just 4 master commands (/me, /kit, /shop, /arena).",
+      ja: "今週土曜日、2大大型アップデートを同時公開！(1) 100%バニラ公式コロシアム全7モード・チーム作成・賭け・週間Top、(2) コマンド暗記不要の「Zero-Command UX」：Z-Marketでの /yes・/no 自動納品、統合プロフィール /me、7日目以降も最大報酬が維持される自動デイリーボーナス、基本4コマンド（/me・/kit・/shop・/arena）へ刷新！"
+    },
+    sections: [
+      {
+        category: "events",
+        tone: "gold",
+        title: {
+          es: "7 Modalidades de Combate (Ranking ELO y Amistoso)",
+          en: "7 Combat Modes (Ranked ELO & Friendly)",
+          ja: "全7種類の対戦モード（ランク戦＆フレンドリー戦）"
+        },
+        items: [
+          {
+            tag: { es: "1v1 / 3v3", en: "1v1 / 3v3", ja: "1v1 / 3v3" },
+            title: {
+              es: "Armas Primitivas Rotativas con Munición y Curas Abundantes",
+              en: "Rotating Primitive Weapons with Abundant Ammo & Med Brews",
+              ja: "弾薬＆回復たっぷり！武器ローテーション決闘"
+            },
+            detail: {
+              es: "Todos pelean en igualdad total con armadura teñida Azul vs Verde y presets rotativos de alto impacto (Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica y Látigo — sin ballesta ni arco primitivo). Incluye 1 Red (Net Projectile) por equipo para jugadas tácticas.",
+              en: "Everyone fights on a level playing field with Blue vs Green dyed armor and rotating high-action weapon presets (Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike & Whip — no crossbow or primitive bow). Includes 1 Net Projectile per team.",
+              ja: "全員同一条件（青vs緑の染色防具＋ショットガン・スナイパー・ロングネック・コンパウンドボウ・剣・ムチ等の武器ローテ、クロスボウ/原始弓除外）。各チームにネット弾1発を配布。"
+            },
+            cmd: "/duelo 1v1"
+          },
+          {
+            tag: { es: "Dinos", en: "Dinos", ja: "恐竜戦" },
+            title: {
+              es: "Dinos de Combate Normalizados (Equipo Azul vs Equipo Verde)",
+              en: "Normalized Combat Dinos (Blue Team vs Green Team)",
+              ja: "ステータス統一の対戦恐竜（青チーム vs 緑チーム）"
+            },
+            detail: {
+              es: "En 3v3 se generan 1 dino fuerte en espejo (ej. Therizino / Dire Bear) + 2 dinos ágiles por lado, pintados Azul (A) y Verde (B). Los jugadores bajan de las gradas a montar el dino de su color; gana el equipo que elimine a todos los jugadores rivales.",
+              en: "In 3v3, 1 mirrored heavy dino (e.g. Therizino / Dire Bear) + 2 agile dinos spawn per side, colored Blue (A) and Green (B). Players descend from the stands to mount their team color; victory goes to the team that eliminates all opposing players.",
+              ja: "3v3では大型恐竜1体（テリジノ/ダイアベア等）＋機動力枠2体を青・緑に染色してスポーン。観客席から降りて自陣色の恐竜に騎乗し、相手プレイヤー全員を撃破したチームが勝利！"
+            },
+            cmd: "/duelo dinos3v3"
+          },
+          {
+            tag: { es: "FFA Sin Límite", en: "Unlimited FFA", ja: "無制限FFA" },
+            title: {
+              es: "Todos vs Todos: Armas, Bola Royale y Solo Garrote (KO)",
+              en: "Free-For-All: Primitive Weapons, Bola Royale & Club Knockout",
+              ja: "全員バトルロイヤル：武器戦・ボーラ戦・こん棒気絶戦"
+            },
+            detail: {
+              es: "Sin límite de participantes (60, 100+ jugadores): en Bola Royale el primero que te atrapa con boleadora te elimina al instante; en Solo Garrote recibes un garrote irrompible y quien se duerme queda fuera. Ambos incluyen boost controlado de velocidad que se quita automáticamente al salir.",
+              en: "No player cap (60–100+ players): in Bola Royale getting bola'd eliminates you instantly; in Club Knockout everyone gets a high-durability club and falling unconscious eliminates you. Both feature a safe temporary speed boost restored on exit.",
+              ja: "人数無制限！ボーラ戦は絡められた瞬間に脱落、こん棒戦は超耐久こん棒で気絶させられたら脱落。両モードとも試合終了時に元に戻る安全な移動速度ブースト付き。"
+            },
+            cmd: "/duelo bolas"
+          }
+        ]
+      },
+      {
+        category: "pvp",
+        tone: "emerald",
+        title: {
+          es: "Seguridad Total, Equipos con Nombre, Apuestas y Cola Justa",
+          en: "Zero Loot Loss, Custom Teams, Betting & Fair Queue",
+          ja: "アイテム完全保護・カスタムチーム・賭け・公平キュー"
+        },
+        items: [
+          {
+            tag: { es: "Sin Pérdidas", en: "Safe Combat", ja: "完全保護" },
+            title: {
+              es: "Respaldo Atómico en SQLite, Muerte Interceptada y Duelos entre la Misma Tribu",
+              en: "Atomic SQLite Backup, Intercepted Deaths & Same-Tribe Duels",
+              ja: "SQLite自動バックアップ＆同トライブ同士の対戦に対応"
+            },
+            detail: {
+              es: "Tu inventario, armadura y hotbar se respaldan en SQLite antes de entrar y se devuelven íntegros al salir (incluso tras crash o desconexión). La muerte se intercepta antes de caer bolsa y te regresa a las gradas con anuncio grande de eliminación. Puedes pelear contra compañeros de tribu sin salir de tu tribu real.",
+              en: "Your inventory, armor, and hotbar are backed up to SQLite before entering and restored in full on exit (even after a disconnect or crash). Lethal hits are intercepted before dropping a bag and teleport you to the stands with a big elimination banner. Fight tribemates without leaving your real tribe.",
+              ja: "入場前に所持品・防具をSQLiteへ安全保存し終了時に完全復元（切断・クラッシュ時も自動復旧）。致死ダメージはバッグを落とさず自動帰還。トライブを抜けずに仲間同士で対戦可能です。"
+            },
+            cmd: "/coliseo"
+          },
+          {
+            tag: { es: "Equipos & Apuestas", en: "Teams & Bets", ja: "チーム＆賭け" },
+            title: {
+              es: "Equipos Personalizados (/equipo), Apuestas ZShop (Máx 10k) y Anti-Amaño",
+              en: "Named Custom Teams (/team), ZShop Betting (10k Cap) & Anti-Fixing",
+              ja: "オリジナルチーム(/team)・ZShop賭け(上限1万)・八百長検知"
+            },
+            detail: {
+              es: "Crea tu equipo con nombre (/equipo crear), invita amigos o ábrelo al público (/equipo abrir) para entrar juntos a 3v3 y competir en el Ranking Semanal. Los espectadores pueden apostar hasta 10,000 pts ZShop durante la ventana de espera (3m en FFA; baja automáticamente a 60s cuando 1v1/3v3 se llena). Si el sistema detecta que un equipo se deja ganar, anula el duelo y devuelve las apuestas.",
+              en: "Create a named team (/team create), invite friends or open it to anyone (/team open) to queue together in 3v3 and climb the Weekly Ranking. Spectators can bet up to 10,000 ZShop points during the wait window (3m for FFA; auto-shortens to 60s when 1v1/3v3 fills). Match-fixing is automatically detected, annulling the match and refunding all bets.",
+              ja: "名前付きチームを作成し3v3で週間上位を目指せます。観戦者は待機中に最大10,000 ZShopポイントを賭け可能（満員時は賭け時間60秒へ短縮）。八百長行為は自動検知し無効化・全額返金します。"
+            },
+            cmd: "/apostar"
+          }
+        ]
+      },
+      {
+        category: "qol",
+        tone: "sky",
+        title: {
+          es: "Rework Zero-Command UX: Más Fácil que Nunca (/yes, /no y 4 Comandos Maestros)",
+          en: "Zero-Command UX Rework: Easier Than Ever (/yes, /no & 4 Master Commands)",
+          ja: "Zero-Command UX刷新：/yes・/no＆基本4コマンドで超シンプルに"
+        },
+        items: [
+          {
+            tag: { es: "/yes y /no", en: "/yes & /no", ja: "/yes・/no" },
+            title: {
+              es: "Sistema Universal /yes y /no + Detección Automática en Z-Market",
+              en: "Universal /yes & /no Prompts + Auto-Detection in Z-Market",
+              ja: "共通 /yes・/no 確認＆Z-Market自動検知納品"
+            },
+            detail: {
+              es: "Ya no tienes que memorizar decenas de comandos: al llevar un dino de misión PvE a Z-Market aparece un aviso automático y solo respondes /yes o /no. El mismo patrón universal funciona para reclamar kits gratis, aceptar invitaciones de equipo/duelos en el Coliseo y elegir tu idioma una sola vez en tu primer ingreso.",
+              en: "No more memorizing dozens of commands: bringing a PvE mission dino into Z-Market triggers an automatic popup—just reply /yes or /no. The exact same universal flow works for claiming free kits, accepting Colosseum team/match invites, and picking your language once on first join.",
+              ja: "大量のコマンド暗記は不要！PvEミッション恐竜をZ-Marketへ連れて行くと自動確認が表示され、/yes か /no だけで完了。無料キット受取、コロシアム招待、初回言語選択もすべて /yes・/no に統一。"
+            },
+            cmd: "/yes"
+          },
+          {
+            tag: { es: "4 Comandos", en: "4 Commands", ja: "基本4コマンド" },
+            title: {
+              es: "Solo 4 Comandos Maestros (/yo, /kit, /shop, /arena) + Todos los Antiguos como Alias",
+              en: "Only 4 Master Commands (/me, /kit, /shop, /arena) + All Legacy Aliases Kept",
+              ja: "基本4コマンド（/me・/kit・/shop・/arena）へ集約＆旧コマンドも継続対応"
+            },
+            detail: {
+              es: "Nuevo comando unificado /yo (/me) que muestra tus puntos, rango/VIP, kits listos y misiones PvE en una sola ficha limpia. Los comandos de veteranos (/points, /fill, /turrets, /entregar, /duelo, etc.) siguen funcionando igual como alias ocultos para no romper ningún hábito.",
+              en: "New unified /me (/yo) card displays your points, rank/VIP, ready kits & active PvE missions in one clean view. All veteran commands (/points, /fill, /turrets, /deliver, /duel, etc.) remain active as hidden aliases so nothing breaks.",
+              ja: "ポイント・ランク・キット・デイリーミッションを1画面で確認できる /me (/yo) を新設。既存の熟練者向けコマンドも隠しエイリアスとして100%維持されます。"
+            },
+            cmd: "/yo"
+          },
+          {
+            tag: { es: "Racha 7+", en: "Streak 7+", ja: "継続ボーナス" },
+            title: {
+              es: "Racha Diaria Automática y Acumulable (NO se reinicia al llegar al Día 7)",
+              en: "Auto-Claimed Cumulative Daily Streak (NEVER Resets at Day 7)",
+              ja: "自動付与＆7日目以降もリセットされない継続デイリーボーナス"
+            },
+            detail: {
+              es: "Tu recompensa diaria ahora se acredita sola a los pocos segundos de conectarte (sin escribir /daily). Además, al llegar al Día 7 tu racha ya NO vuelve al Día 1: sigue subiendo (Día 8, 9, 10...) manteniendo el premio MÁXIMO todos los días mientras no faltes.",
+              en: "Your daily reward now auto-credits seconds after logging in (no /daily command required). Plus, hitting Day 7 NO LONGER resets you back to Day 1: your streak keeps climbing (Day 8, 9, 10...) at the MAX daily payout every day you stay active.",
+              ja: "ログイン数秒後にデイリー報酬が自動付与されます。さらに7日目到達後も1日目に戻らず、8日目・9日目…と最大報酬ランクを維持したまま継続します！"
+            },
+            cmd: "/yo"
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.1.1",
     version: "v2.1.1",
     date: "2026-12-03",
-    latest: true,
+    latest: false,
     badge: {
       es: "BALANCE RAPIDO",
       en: "HOTFIX BALANCE",

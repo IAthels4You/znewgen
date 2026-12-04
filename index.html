@@ -2426,6 +2426,132 @@ function render() {
           </div>
         </section>`;
     }
+
+    // Colosseum Complete Guide Card (ES / EN / JA — Launching Saturday)
+    const COLOSSEUM_GUIDE = {
+      es: {
+        head: "Coliseo de Duelos y Torneos (Estreno este Sábado)",
+        pill: "100% VANILLA · 7 MODOS · RANKING SEMANAL",
+        lead: "Combates frenéticos sin perder tus ítems ni salir de tu tribu. Entra a las gradas con /coliseo (requiere 60s sin Combate PvP), crea tu equipo con nombre, apuesta puntos ZShop y compite cada semana por premios para el Top 1, Top 2 y Top 3.",
+        cards: [
+          {
+            title: "7 Modalidades Disponibles",
+            items: [
+              "1v1 y 3v3 Armas Primitivas: kits rotativos de alto impacto (Escopeta, Franco, Longneck, Rifle de Asalto, Arco Compuesto, Espada/Pica, Whip) con munición y Med Brews abundantes + 1 Red (Net Projectile) por equipo. Sin ballesta ni arco primitivo.",
+              "1v1 y 3v3 Dinos de Combate: dinos temporales normalizados pintados Azul (Equipo A) vs Verde (Equipo B). En 3v3: 1 dino fuerte en espejo + 2 ágiles. Bajas de las gradas a montar tu color y gana quien elimine a todos los jugadores rivales.",
+              "Todos vs Todos (Sin límite de jugadores): FFA Armas Primitivas, Bola Royale (el primero que te atrapa con boleadora te saca) y Solo Garrote (garrote irrompible: si te duermes quedas fuera). Incluyen boost de velocidad reversible."
+            ]
+          },
+          {
+            title: "Combate Seguro, Apuestas y Cola Justa",
+            items: [
+              "Inventario 100% seguro: al entrar se respalda todo en SQLite (inventario, armadura y hotbar) y se devuelve íntegro al salir (incluso si te desconectas). La muerte se intercepta sin soltar bolsas y te regresa a las gradas con anuncio grande.",
+              "Duelos entre la misma tribu: puedes enfrentarte a tus amigos sin salir de tu tribu real; las compras en ZShop/Kits se bloquean durante el duelo para juego limpio.",
+              "Apuestas y Cola: espera de 3 min en FFA (en 1v1/3v3 baja automáticamente a 60s al llenarse). Apuesta hasta 10,000 pts ZShop (/apostar azul|verde <pts>) con detector anti-amaño. Si la arena está ocupada entras a la cola automática (/cola)."
+            ]
+          },
+          {
+            title: "Equipos con Nombre y Comandos Clave",
+            items: [
+              "/coliseo — Teletransporte a las gradas (requiere 60s sin combate PvP).",
+              "/duelo <1v1|3v3|dinos1v1|dinos3v3|ffa|bolas|garrote> [amistoso] — Abre un duelo o entra a la cola.",
+              "/unirse [azul|verde] — Únete al duelo abierto (o entra con todo tu equipo 3v3).",
+              "/equipo crear <Nombre> | invitar <Jugador> | aceptar | abrir | unirse <Nombre> | salir | info.",
+              "/apostar <azul|verde|jugador> <pts> · /cola · /salircola · /topcoliseo [1v1|3v3|dinos|bolas|garrote|equipos]."
+            ]
+          }
+        ]
+      },
+      en: {
+        head: "Colosseum Duels & Tournaments (Launching This Saturday)",
+        pill: "100% VANILLA · 7 MODES · WEEKLY RANKING",
+        lead: "Fast-paced arena battles with zero loot loss and without leaving your tribe. Teleport to the stands with /colosseum (requires 60s out of PvP Combat Tag), build a named team, bet ZShop points, and compete weekly for Top 1, 2 & 3 prizes.",
+        cards: [
+          {
+            title: "7 Combat Modes",
+            items: [
+              "1v1 & 3v3 Primitive Weapons: rotating high-action weapon presets (Pump Shotgun, Fab Sniper, Longneck, Assault Rifle, Compound Bow, Sword/Pike, Whip) with abundant ammo & Med Brews + 1 Net Projectile per team. No crossbow or primitive bow.",
+              "1v1 & 3v3 Combat Dinos: normalized temporary dinos colored Blue (Team A) vs Green (Team B). In 3v3: 1 mirrored heavy dino + 2 agile dinos. Descend from the stands to mount your team color; eliminate all opposing players to win.",
+              "Unlimited Free-For-All: FFA Primitive Weapons, Bola Royale (first bola hit eliminates you), and Club Knockout (unbreakable club: fall asleep and you're out). Includes safe temporary speed boost."
+            ]
+          },
+          {
+            title: "Zero Loot Loss, Betting & Fair Queue",
+            items: [
+              "100% Safe Inventory: full SQLite backup of your inventory, armor & hotbar restored automatically on exit (even after a disconnect). Deaths are intercepted with no loot bags and a big elimination banner.",
+              "Same-Tribe Duels: battle tribemates without leaving your real tribe; ZShop /buy and /kit are locked during active duels for fair play.",
+              "Betting & Queue: 3-min wait for FFA (auto-shortens to 60s when 1v1/3v3 fills). Bet up to 10,000 ZShop pts (/bet blue|green <pts>) with automatic anti-match-fixing protection. If busy, your request enters the fair queue (/queue)."
+            ]
+          },
+          {
+            title: "Named Teams & Key Commands",
+            items: [
+              "/colosseum — Teleport to the Colosseum stands (60s PvP Combat Tag applies).",
+              "/duel <1v1|3v3|dinos1v1|dinos3v3|ffa|bolas|club> [friendly] — Open a match or join the queue.",
+              "/join [blue|green] — Join the open match (3v3 custom teams enter together).",
+              "/team create <Name> | invite <Player> | accept | open | join <Name> | leave | info.",
+              "/bet <blue|green|player> <pts> · /queue · /leavequeue · /topcoliseo [1v1|3v3|dinos|bolas|club|teams]."
+            ]
+          }
+        ]
+      },
+      ja: {
+        head: "コロシアム決闘＆トーナメント（今週土曜リリース）",
+        pill: "100%バニラ・全7モード・週間ランキング",
+        lead: "アイテムロスト無し・トライブ脱退不要の本格アリーナ！/colosseum で観客席へ移動（PvP戦闘タグ60秒ルール適用）、オリジナルチーム作成、ZShopポイント賭け、週間Top1〜3報酬を目指そう。",
+        cards: [
+          {
+            title: "全7種類の対戦モード",
+            items: [
+              "1v1 / 3v3 武器ローテ戦：ショットガン・スナイパー・ロングネック・コンパウンドボウ・剣・ムチ等の高火力構成＋豊富な弾薬＆回復薬＋各チームネット弾1発（クロスボウ/原始弓除外）。",
+              "1v1 / 3v3 恐竜戦：ステータス統一の青チーム vs 緑チーム専用恐竜。3v3は大型1＋機動力2。観客席から降りて自陣色へ騎乗し、相手プレイヤー全員撃破で勝利！",
+              "人数無制限FFA：全員武器戦・ボーラ戦（絡められたら即脱落）・こん棒KO戦（気絶したら脱落）。試合中のみ安全な移動速度ブースト付き。"
+            ]
+          },
+          {
+            title: "完全保護・賭けシステム・公平キュー",
+            items: [
+              "インベントリ完全保護：入場前にSQLiteへ自動保存し、終了時（切断・クラッシュ時含む）に全復元。致死ダメージはバッグを落とさず即観客席へ帰還。",
+              "同トライブ対戦OK＆試合中のZShop購入/キット使用を自動ブロック。",
+              "賭け＆キュー：FFAは3分待機（1v1/3v3は満員で60秒へ短縮）。最大10,000 ptsまで賭け可能（八百長は自動無効＆全額返金）。満室時は自動待機キュー(/queue)へ登録。"
+            ]
+          },
+          {
+            title: "カスタムチーム＆主なコマンド",
+            items: [
+              "/colosseum — コロシアム観客席へTP（戦闘タグ60秒制限）。",
+              "/duel <1v1|3v3|dinos1v1|dinos3v3|ffa|bolas|club> [friendly] — 試合開始またはキュー登録。",
+              "/join [blue|green] — 試合へ参加（3v3チームはメンバー同時参加）。",
+              "/team create <名前> | invite <相手> | accept | open | join <名前> | leave | info。",
+              "/bet <blue|green|player> <pts> ・ /queue ・ /leavequeue ・ /topcoliseo。"
+            ]
+          }
+        ]
+      }
+    };
+    const colG = COLOSSEUM_GUIDE[lang] || COLOSSEUM_GUIDE.es;
+    const colMatch = matchesSearch(`${colG.head} ${colG.pill} ${colG.lead} ${colG.cards.map(c => c.title + " " + c.items.join(" ")).join(" ")}`);
+    if (colMatch) {
+      visibleSections++;
+      html += `
+        <section class="section-card" style="border-color:rgba(230,185,106,0.42);">
+          <div class="section-head">
+            <h2>${esc(colG.head)}</h2>
+            <span class="pill pill-gold">${esc(colG.pill)}</span>
+          </div>
+          <div class="section-body">
+            <p class="editorial-lead" style="margin-bottom:18px;">${esc(colG.lead)}</p>
+            <div class="grid-3">
+              ${colG.cards.map(c => `
+                <div class="feature-box">
+                  <h3>${esc(c.title)}</h3>
+                  <ul>${c.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>`;
+    }
   }
 
   // 4. Biomes / DLC Dinos
