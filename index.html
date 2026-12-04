@@ -644,6 +644,45 @@
               "Apuestas de hasta 10,000 puntos (/apostar azul|verde) y premios de Top 1–3 cada semana."
             ]
           },
+          colGuideSummary: "Abrir Guía Detallada del Coliseo (Paso a Paso: 1v1, Equipos 3v3, Dinos, Apuestas y Comandos)",
+          colGuide: [
+            {
+              title: "1. Cómo retar 1v1 a un amigo específico",
+              steps: [
+                { cmd: "/arena", desc: "Ambos van a las gradas (requiere 60s fuera de combate PvP)." },
+                { cmd: "/duelo 1v1", desc: "Uno abre la partida (o /duelo dinos1v1). Agrega 'amistoso' al final si no quieres ranking." },
+                { cmd: "/unirse verde", desc: "Tu rival se une al lado contrario (o responde /yes). Al llenarse, el conteo baja a 60s y arranca." }
+              ]
+            },
+            {
+              title: "2. Cómo crear tu Equipo y pelear 3v3 contra otro equipo",
+              steps: [
+                { cmd: "/equipo crear MiEquipo", desc: "El líder crea el equipo permanente (máx. 3 jugadores)." },
+                { cmd: "/equipo invitar Jugador", desc: "Invita a tus compañeros: ellos solo responden /yes para unirse (o usa /equipo abrir para que cualquiera entre con /equipo unirse Nombre)." },
+                { cmd: "/duelo 3v3", desc: "El líder abre el duelo (o /duelo dinos3v3) y entra todo su equipo junto al lado Azul. El líder rival usa /unirse verde y entra su equipo completo." }
+              ]
+            },
+            {
+              title: "3. Los 7 Modos disponibles (copia y pega)",
+              steps: [
+                { cmd: "/duelo 1v1", desc: "1v1 Armas Primitivas Rotativas (Escopeta, Franco, Longneck, Rifle, Arco Compuesto, Espada/Látigo + 1 Red)." },
+                { cmd: "/duelo 3v3", desc: "3v3 Armas Primitivas Rotativas (Equipo Azul vs Equipo Verde + 1 Red por equipo)." },
+                { cmd: "/duelo dinos1v1", desc: "1v1 con Dinos Normalizados en espejo (12 dinos rápidos: Therizino, Bear, Allo, Rhino, Carno, Thyla, Raptor, Saber, TerrorBird, Lobo, Deinonychus, Ravager)." },
+                { cmd: "/duelo dinos3v3", desc: "3v3 con 1 dino pesado rápido + 2 ágiles por lado (bajas de las gradas a montar tu color)." },
+                { cmd: "/duelo ffa", desc: "Todos contra todos con armas primitivas (sin límite de jugadores)." },
+                { cmd: "/duelo bolas", desc: "Bola Royale FFA: velocidad extra, si te bolean quedas eliminado al instante." },
+                { cmd: "/duelo garrote", desc: "Solo Garrote FFA: velocidad extra, si te duermen quedas eliminado." }
+              ]
+            },
+            {
+              title: "4. Apuestas, Cola de Espera, Ring-Out y Ranking",
+              steps: [
+                { cmd: "/apostar azul 1000", desc: "Apuesta entre 100 y 10,000 pts al Equipo Azul, Verde o a un jugador en FFA (pago máx. 2.5x)." },
+                { cmd: "/cola", desc: "Si ya hay un duelo en curso, tu /duelo entra en la cola justa. Sal con /salirq." },
+                { cmd: "/topcol", desc: "Consulta el Top Semanal de jugadores y equipos (premios al Top 1–3 cada semana). Regla Ring-Out: si subes a las escaleras >3s quedas eliminado." }
+              ]
+            }
+          ],
           valhalla: {
             pill: "Evento Épico · 1 Hora (4 Fases)",
             title: "Valhalla y Eventos Horarios",
@@ -806,6 +845,45 @@
               "Bet up to 10,000 points (/bet blue|green) and compete for Weekly Top 1–3 rewards."
             ]
           },
+          colGuideSummary: "Open Detailed Colosseum Guide (Step-by-Step: 1v1, 3v3 Teams, Dinos, Betting & All Commands)",
+          colGuide: [
+            {
+              title: "1. How to challenge a specific friend to a 1v1",
+              steps: [
+                { cmd: "/arena", desc: "Both players teleport to the stands (requires 60s out of PvP combat)." },
+                { cmd: "/duel 1v1", desc: "One opens the match (or /duel dinos1v1). Add 'friendly' at the end for unranked." },
+                { cmd: "/join green", desc: "Your opponent joins the opposite side (or replies /yes). Once full, countdown drops to 60s and starts." }
+              ]
+            },
+            {
+              title: "2. How to build a Team & fight 3v3 against another team",
+              steps: [
+                { cmd: "/team create MyTeam", desc: "Leader creates a persistent named team (max 3 players)." },
+                { cmd: "/team invite Player", desc: "Invite teammates: they simply reply /yes to join (or use /team open so anyone can join with /team join Name)." },
+                { cmd: "/duel 3v3", desc: "Leader opens the match (or /duel dinos3v3) and their whole team enters Blue. Rival leader types /join green to bring their full team." }
+              ]
+            },
+            {
+              title: "3. All 7 Available Modes (click to copy)",
+              steps: [
+                { cmd: "/duel 1v1", desc: "1v1 Rotating Primitive Weapons (Pump Shotgun, Sniper, Longneck, Rifle, Compound Bow, Sword/Whip + 1 Net)." },
+                { cmd: "/duel 3v3", desc: "3v3 Rotating Primitive Weapons (Blue vs Green + 1 Net per team)." },
+                { cmd: "/duel dinos1v1", desc: "1v1 Mirrored Normalized Dinos (12 fast dinos: Therizino, Bear, Allo, Rhino, Carno, Thyla, Raptor, Saber, TerrorBird, Wolf, Deinonychus, Ravager)." },
+                { cmd: "/duel dinos3v3", desc: "3v3 with 1 fast heavy + 2 agile dinos per side (descend from stands to mount your color)." },
+                { cmd: "/duel ffa", desc: "Free-For-All Primitive Weapons (unlimited players)." },
+                { cmd: "/duel bolas", desc: "Bola Royale FFA: speed boost, getting bola'd eliminates you instantly." },
+                { cmd: "/duel club", desc: "Club Knockout FFA: speed boost, getting knocked unconscious eliminates you." }
+              ]
+            },
+            {
+              title: "4. Betting, Match Queue, Ring-Out & Rankings",
+              steps: [
+                { cmd: "/bet blue 1000", desc: "Bet 100 to 10,000 pts on Blue, Green, or a player in FFA (max 2.5x payout)." },
+                { cmd: "/queue", desc: "If a duel is live, your /duel enters the fair queue. Leave anytime with /leaveq." },
+                { cmd: "/toparena", desc: "Check the Weekly Leaderboard (Top 1–3 win prizes every week). Ring-Out rule: staying on stairs >3s disqualifies you." }
+              ]
+            }
+          ],
           valhalla: {
             pill: "Epic Event · 1 Hour (4 Phases)",
             title: "Valhalla & Hourly World Events",
@@ -968,6 +1046,33 @@
               "最大10,000ポイント賭け（/bet blue|green）＆週間Top 1〜3報酬。"
             ]
           },
+          colGuideSummary: "コロシアム詳細ガイドを開く（1v1・3v3チーム戦・恐竜戦・賭け・全コマンド）",
+          colGuide: [
+            {
+              title: "1. 特定のフレンドと1v1する方法",
+              steps: [
+                { cmd: "/arena", desc: "2人とも観客席へ移動（PvP戦闘終了後60秒で移動可）。" },
+                { cmd: "/duel 1v1", desc: "片方が募集を開始（恐竜戦は /duel dinos1v1、ランク無しは末尾に friendly）。" },
+                { cmd: "/join green", desc: "相手が参加（または /yes）。満員になると60秒後に試合開始。" }
+              ]
+            },
+            {
+              title: "2. チーム作成＆3v3チーム戦",
+              steps: [
+                { cmd: "/team create MyTeam", desc: "リーダーがチームを作成（最大3名）。" },
+                { cmd: "/team invite Player", desc: "仲間を招待（相手は /yes だけで加入。公開は /team open）。" },
+                { cmd: "/duel 3v3", desc: "リーダーが /duel 3v3（または dinos3v3）で全員青チーム参戦。相手リーダーが /join green で緑チーム参戦。" }
+              ]
+            },
+            {
+              title: "3. 賭け・待機列・ランキング",
+              steps: [
+                { cmd: "/bet blue 1000", desc: "100〜10,000 ptsを青・緑またはFFA選手に賭け可能（最大2.5倍）。" },
+                { cmd: "/queue", desc: "試合中は自動で待機列に入ります（離脱は /leaveq）。" },
+                { cmd: "/toparena", desc: "週間ランキング確認（Top 1〜3報酬）。階段上に3秒以上いるとリングアウト。" }
+              ]
+            }
+          ],
           valhalla: {
             pill: "大型イベント · 1時間（4フェーズ）",
             title: "ヴァルハラ＆定時イベント",
@@ -1263,6 +1368,26 @@
               </ul>
             </article>
           </div>
+          <details class="drawer">
+            <summary>${esc(d.events.colGuideSummary)}</summary>
+            <div class="drawer-body">
+              <div class="grid-2" style="margin-top:12px;">
+                ${d.events.colGuide.map(g => `
+                  <div class="card" style="padding:16px;">
+                    <h3 style="font-size:0.98rem;color:var(--gold-bright);margin-bottom:10px;">${esc(g.title)}</h3>
+                    <div style="display:grid;gap:8px;">
+                      ${g.steps.map(st => `
+                        <div class="cmd-row">
+                          <div><button type="button" class="cmd-chip" onclick="copyCmd('${esc(st.cmd)}', this)">${esc(st.cmd)}</button></div>
+                          <div class="cmd-desc">${esc(st.desc)}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </details>
         </section>
 
         <section class="section" id="reglas">
