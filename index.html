@@ -1044,6 +1044,7 @@
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
         </div>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" onclick="toggleMobileNav()">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1120,16 +1121,16 @@
             { cat: "core", catLbl: "Esenciales", cmd: "/d", copy: "/d", alias: "/misdinos · /mydinos", desc: "Muestra la lista y coordenadas GPS exactas de todos los dinos de tu tribu en el mapa." },
             { cat: "core", catLbl: "Esenciales", cmd: "/es", copy: "/es", alias: "/en · /espanol · /english", desc: "Cambia el idioma de todos los mensajes, menús y alertas del servidor entre Español e Inglés." },
 
-            { cat: "shop", catLbl: "Tienda", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Abre la tienda paginada y ordenada A–Z: 1 Dinos DLC, 2 PvP/Combate, 3 Utilidad/QoL, 4 Tameo/Crianza." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Abre la tienda paginada y ordenada A-Z: 1 Dinos DLC, 2 PvP/Combate, 3 Utilidad/QoL, 4 Tameo/Crianza." },
             { cat: "shop", catLbl: "Tienda", cmd: "/b 1", copy: "/b 1", alias: "/buy <num|ID|nombre> [cant]", desc: "Compra directa por número de lista, ID o nombre corto (sin cantidad asume x1)." },
             { cat: "shop", catLbl: "Tienda", cmd: "/v", copy: "/v", alias: "/sell · /vender", desc: "Vende de un solo golpe todos los ítems vendibles de tu inventario y devuelve el total ganado en 1 línea." },
-            { cat: "shop", catLbl: "Tienda", cmd: "/vl 1", copy: "/vl 1", alias: "/ventas · /shopsell", desc: "Consulta la lista alfabética A–Z de todo lo que compra la tienda y cuántos puntos paga cada ítem." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/vl 1", copy: "/vl 1", alias: "/ventas · /shopsell", desc: "Consulta la lista alfabética A-Z de todo lo que compra la tienda y cuántos puntos paga cada ítem." },
             { cat: "shop", catLbl: "Tienda", cmd: "/buscar cryo", copy: "/buscar cryo", alias: "/shopfind <texto>", desc: "Busca un artículo específico en la tienda por palabra clave." },
             { cat: "shop", catLbl: "Tienda", cmd: "/pagar Jugador 500", copy: "/pagar ", alias: "/pay · /trade", desc: "Transfiere puntos de tu saldo directamente a otro jugador conectado." },
 
             { cat: "market", catLbl: "Z-Market", cmd: "/mk", copy: "/mk", alias: "/mercado · /market", desc: "Teletransporte directo al santuario seguro Z-Market (sin pérdida de equipo, Teleporter sin fuel)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/c", copy: "/c", alias: "/curar · /heal", desc: "Cura al 100 % a tu personaje y al dino que estás montando dentro de Z-Market." },
-            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <región 0-5> <ID 1-100>", desc: "Pinta la región elegida del dino que montas dentro de Z-Market (150 pts; gratis para Top 3 Puntos)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <región 0-5> <ID 1-100>", desc: "Pinta la región elegida del dino que montas dentro de Z-Market (150 pts, gratis para Top 3 Puntos)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/nombre MiDino", copy: "/nombre ", alias: "/rename <NuevoNombre>", desc: "Cambia el nombre de tu personaje dentro de Z-Market (3 a 18 caracteres)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/subasta", copy: "/subasta", alias: "/auction", desc: "Consulta el estado de la Subasta Especial activa (evento exclusivo abierto por Admin)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/pujar 15000", copy: "/pujar ", alias: "/bid Cantidad", desc: "Puja con tus puntos en la Subasta Especial activa (los puntos ganadores van al Banco Z-Market)." },
@@ -1185,10 +1186,10 @@
             "Prohibidos todos los Trajes Tek, monturas voladoras, Shadowmane, dinos de soakeo (Stego, Trike), Giga, Carcha, Mek y Titanosaurio dentro del domo de Valhalla.",
             "Kit PvP Ascendant automático al entrar/volver y cada 2 minutos: 2 sets Flak Ascendant fijos (260 armadura / 420 durabilidad), Arco Compuesto, Francotirador, Escopeta Pump, Rifle Tek (+5 Elemento), Arpón con 6 Redes, munición y 10 pociones/sopas PvP. Si sobrevives y escapas te quedas con todo.",
             "Establo Rápido de Valhalla (7 Slots): monta tus dinos permitidos en base y guárdalos con /vg 1 a /vg 7. Al entrar a la Zona Segura de Valhalla escribe /vt (o /vt 1..7) para traer tu siguiente dino vivo al instante sin Cryopods ni Cryo Sickness, y usa /vb para devolverlos a tu base al terminar.",
-            "Sistema anti-campeo activo: debes mantener actividad de combate reciente (90 s) para cobrar puntos de zona; morir en batalla no te descuenta puntos."
+            "Sistema anti-campeo activo: debes mantener actividad de combate reciente (90 s) para cobrar puntos de zona, morir en batalla no te descuenta puntos."
           ],
-          rosterTitle: "Lista Completa de Dinos Permitidos en Valhalla (42 Especies Terrestres — 39 Rebalanceadas)",
-          rosterDesc: "Todas estas especies están habilitadas en Valhalla y calibradas en todo el mapa (Daño PvP, Vida, Velocidad y Estamina, solo domesticados). Dinos DLC salvajes en Ragnarok: Ferox (Nieve), Velonasaur (Dunas), Dinopithecus (Secuoyas), Andrewsarchus y Ravager (Montañas), Bloodstalker y Karkinos (Pantano), Roll Rat (Cañón Central); Deinonychus Nvl 450 reproducible, Basilisk, Blood Packs y Miel de Abeja disponibles en la tienda (/s).",
+          rosterTitle: "Lista Completa de Dinos Permitidos en Valhalla (42 Especies Terrestres - 39 Rebalanceadas)",
+          rosterDesc: "Todas estas especies están habilitadas en Valhalla y calibradas en todo el mapa (Daño PvP, Vida, Velocidad y Estamina, solo domesticados). Dinos DLC salvajes en Ragnarok: Ferox (Nieve), Velonasaur (Dunas), Dinopithecus (Secuoyas), Andrewsarchus y Ravager (Montañas), Bloodstalker y Karkinos (Pantano), Roll Rat (Cañón Central), Deinonychus Nvl 450 reproducible, Basilisk, Blood Packs y Miel de Abeja disponibles en la tienda (/s).",
           rosterGroups: [
             { kicker: "MOVILIDAD Y DESMONTE (13)", tone: "tek", list: "Kaprosuchus · Thylacoleo · Megaloceros · Terror Bird · Raptor · Sabertooth · Procoptodon · Gallimimus · Deinonychus · Ravager · Bloodstalker · Iguanodon · Microraptor" },
             { kicker: "ARTILLERÍA, VENENO Y TORPOR (9)", tone: "blood", list: "Chalicotherium · Arthropluera · Basilisk · Thorny Dragon · Beelzebufo · Velonasaur · Dinopithecus · Equus · Megalania" },
@@ -1196,7 +1197,7 @@
             { kicker: "APOYO Y PESADOS CLÁSICOS (3)", tone: "emerald", list: "Rex · Daeodon · Megatherium" }
           ],
           warscoreTitle: "Sistema de WarScore (Puntaje de Guerra)",
-          warscoreDesc: "El WarScore mide tu desempeño real desde el inicio del evento hasta el cierre de las fases de banderas/altares. Define al Campeón #1 (Cryopod de Dino Exclusivo Nvl 450 sin castrar —entre Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus o Rock Drake— más 120,000 pts) y el Podio Top 3 (75,000 pts al #2 y 50,000 pts al #3).",
+          warscoreDesc: "El WarScore mide tu desempeño real desde el inicio del evento hasta el cierre de las fases de banderas/altares. Define al Campeón #1 (Cryopod de Dino Exclusivo Nvl 450 sin castrar - entre Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus o Rock Drake - más 120,000 pts) y el Podio Top 3 (75,000 pts al #2 y 50,000 pts al #3).",
           wsItems: [
             { pts: "+50 WS", lbl: "Último golpe al Guardián" },
             { pts: "+40 WS", lbl: "Baja PvP en la arena" },
@@ -1224,7 +1225,7 @@
               time: "6 a 16 min",
               tag: "Captura, Cura y Puntos",
               title: "Conquista de los 3 Altares / Banderas",
-              body: "Se activan 3 Altares Azules (Norte, Suroeste y Sureste) con domos visibles de captura mientras aparecen Bestias Míticas Nvl 360. Al capturar un altar para tu tribu obtienes +20 WarScore; mientras lo mantienes controlado dentro de su zona, el altar cura progresivamente vida a tu personaje y montura (5 % cada 20 s) y entrega +4,000 pts extra cada 30 s más +15 WarScore constantes.",
+              body: "Se activan 3 Altares Azules (Norte, Suroeste y Sureste) con domos visibles de captura mientras aparecen Bestias Míticas Nvl 360. Al capturar un altar para tu tribu obtienes +20 WarScore, mientras lo mantienes controlado dentro de su zona, el altar cura progresivamente vida a tu personaje y montura (5 % cada 20 s) y entrega +4,000 pts extra cada 30 s más +15 WarScore constantes.",
               note: "Defiende tu altar o disputa los enemigos: pelear dentro de un altar cuenta como actividad de combate continua.",
               noteTone: "tek"
             },
@@ -1253,7 +1254,7 @@
               time: "16 minutos",
               tag: "Puntos Disparados",
               title: "Regreso a la Arena bajo la Luna de Sangre",
-              body: "Los sobrevivientes regresan a Valhalla para el clímax del evento. Las recompensas de puntos se disparan masivamente: 15,000 pts base por baja PvP (más bono de racha hasta +20,000 pts y robo de riqueza hasta +25,000 pts), 5,000 pts/min por control de zona, oleadas constantes de Drops Rojos (+5,000 pts y 5–10 Elemento c/u) y premios finales de Señor de la Sangre (+60,000 pts) y Kill Race (+40,000 pts).",
+              body: "Los sobrevivientes regresan a Valhalla para el clímax del evento. Las recompensas de puntos se disparan masivamente: 15,000 pts base por baja PvP (más bono de racha hasta +20,000 pts y bono extra del 8 % según el saldo del rival abatido hasta +25,000 pts, sin restar ni robar puntos al jugador que muere), 5,000 pts/min por control de zona, oleadas constantes de Drops Rojos (+5,000 pts y 5 a 10 Elemento c/u) y premios finales de Señor de la Sangre (+60,000 pts) y Kill Race (+40,000 pts).",
               note: "El evento cierra coronando al Campeón de WarScore (Dino Nvl 450 + 120,000 pts), el Podio Top 3, premios de participación (+25,000 pts) y 2 Cajas Legendarias + 1 Caja Épica para TODOS los participantes activos por igual.",
               noteTone: "blood"
             }
@@ -1310,7 +1311,7 @@
           ctaDesc: "Sin materiales básicos ni dinos comunes de Ragnarok: únicamente dinos DLC, equipo PvP y dependencias obligatorias de tameo y crianza, organizados en 4 páginas alfabéticas (/s 1 a /s 4).",
           ctaBtn: "Abrir Catálogo Completo",
           paletteTitle: "Paleta Oficial de 100 Colores de Dino (/color)",
-          paletteHint: "Selecciona la región del dino (0 a 5) y haz clic en cualquier color para copiar el comando exacto sincronizado con los archivos del servidor (150 pts en Z-Market; gratis para el Top 3 de puntos).",
+          paletteHint: "Selecciona la región del dino (0 a 5) y haz clic en cualquier color para copiar el comando exacto sincronizado con los archivos del servidor (150 pts en Z-Market, gratis para el Top 3 de puntos).",
           regionLbl: "Región:",
           searchPh: "Buscar color por nombre o número (ej: 68, DeepPink, 79, Glacial)...",
           fams: [
@@ -1346,9 +1347,9 @@
               tone: "blood",
               title: "Reliquia Maldita, 3 Bóvedas, Cajas (/cj) y Zonas Calientes (/z)",
               items: [
-                "Cajas Misteriosas (/cj abrir): 4 rarezas (Común, Rara, Épica, Legendaria) obtenibles solo jugando en Bóvedas, Misiones diarias, Zonas Calientes, Bajas PvP, Reliquia y Valhalla; dan puntos, Elemento equilibrado (15–30 hasta 150–200 en Legendaria), planos top, estructuras Tek, Mek/Skiff y dinos reproducibles.",
-                "Reliquia Maldita (El Portador): sobrevive 10 min sin TP mientras tu GPS se anuncia cada 30 s; si alguien te mata, roba la reliquia y el temporizador se reinicia desde cero. Premio: 30,000 pts, 2 Legendarias, 2 Épicas y 150 Elemento.",
-                "3 Bóvedas (+10,000 pts + 2 Cajas + 40–75 Elemento y 2 planos top) + 10 Dinos de Élite PvP reproducibles (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo y Rex) + Zonas Calientes cada 45 min (/z) + Baja Directa PvP (+1,500 pts + 35 % Caja desde la 1.ª baja, cooldown 10 min por víctima)."
+                "Cajas Misteriosas (/cj abrir): 4 rarezas (Común, Rara, Épica, Legendaria) obtenibles solo jugando en Bóvedas, Misiones diarias, Zonas Calientes, Bajas PvP, Reliquia y Valhalla, dan puntos, Elemento equilibrado (15-30 hasta 150-200 en Legendaria), planos top, estructuras Tek, Mek/Skiff y dinos reproducibles.",
+                "Reliquia Maldita (El Portador): sobrevive 10 min sin TP mientras tu GPS se anuncia cada 30 s, si alguien te mata, roba la reliquia y el temporizador se reinicia desde cero. Premio: 30,000 pts, 2 Legendarias, 2 Épicas y 150 Elemento.",
+                "3 Bóvedas (+10,000 pts + 2 Cajas + 40-75 Elemento y 2 planos top) + 10 Dinos de Élite PvP reproducibles (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo y Rex) + Zonas Calientes cada 45 min (/z) + Baja Directa PvP (+1,500 pts + 35 % Caja desde la 1.ª baja, cooldown 10 min por víctima)."
               ]
             }
           ]
@@ -1421,16 +1422,16 @@
             { cat: "core", catLbl: "Essentials", cmd: "/d", copy: "/d", alias: "/mydinos · /misdinos", desc: "Lists your tribe's dinos with exact GPS coordinates across the map." },
             { cat: "core", catLbl: "Essentials", cmd: "/en", copy: "/en", alias: "/es · /english · /espanol", desc: "Switches all server chat messages, menus, and alerts between English and Spanish." },
 
-            { cat: "shop", catLbl: "Shop", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Opens the A–Z paginated shop: 1 DLC Dinos, 2 PvP/Combat, 3 Utility/QoL, 4 Taming/Raising." },
+            { cat: "shop", catLbl: "Shop", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Opens the A-Z paginated shop: 1 DLC Dinos, 2 PvP/Combat, 3 Utility/QoL, 4 Taming/Raising." },
             { cat: "shop", catLbl: "Shop", cmd: "/b 1", copy: "/b 1", alias: "/buy <num|ID|name> [qty]", desc: "Direct buy by list number, ID, or short name (defaults to quantity 1 if omitted)." },
             { cat: "shop", catLbl: "Shop", cmd: "/v", copy: "/v", alias: "/sell · /vender", desc: "One-step auto-sell: sells all sellable items in your inventory at once and returns a 1-line summary." },
-            { cat: "shop", catLbl: "Shop", cmd: "/vl 1", copy: "/vl 1", alias: "/shopsell · /ventas", desc: "Displays the A–Z list of items the shop buys and their point payouts." },
+            { cat: "shop", catLbl: "Shop", cmd: "/vl 1", copy: "/vl 1", alias: "/shopsell · /ventas", desc: "Displays the A-Z list of items the shop buys and their point payouts." },
             { cat: "shop", catLbl: "Shop", cmd: "/shopfind cryo", copy: "/shopfind cryo", alias: "/buscar <keyword>", desc: "Searches for a specific shop item by keyword." },
             { cat: "shop", catLbl: "Shop", cmd: "/pay Player 500", copy: "/pay ", alias: "/pagar · /trade", desc: "Transfers points directly from your balance to another online player." },
 
             { cat: "market", catLbl: "Z-Market", cmd: "/mk", copy: "/mk", alias: "/market · /mercado", desc: "Teleports you directly to the safe Z-Market sanctuary (zero PvP, fuel-free Tek Teleporter)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/c", copy: "/c", alias: "/heal · /curar", desc: "Restores 100% health to your character and mounted dino inside Z-Market." },
-            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <region 0-5> <ID 1-100>", desc: "Paints the selected region of your mounted dino inside Z-Market (150 pts; free for Top 3 Points)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <region 0-5> <ID 1-100>", desc: "Paints the selected region of your mounted dino inside Z-Market (150 pts, free for Top 3 Points)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/rename NewName", copy: "/rename ", alias: "/nombre <NewName>", desc: "Renames your character inside Z-Market (3 to 18 characters)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/auction", copy: "/auction", alias: "/subasta", desc: "Checks the status of the active Special Auction (exclusive event opened by Admin)." },
             { cat: "market", catLbl: "Z-Market", cmd: "/bid 15000", copy: "/bid ", alias: "/pujar Amount", desc: "Places a point bid in the active Special Auction (winning points go to the Z-Market Bank)." },
@@ -1486,10 +1487,10 @@
             "All Tek Suits, flying mounts, Shadowmane, soakers (Stego, Trike), Giga, Carcha, Mek, and Titanosaur are disabled inside the Valhalla dome.",
             "Automatic fixed-stat Ascendant PvP Kit on entry/re-entry and every 2 minutes: 2x Flak Ascendant sets (260 armor / 420 durability), Compound Bow, Fab Sniper, Pump Shotgun, Tek Rifle (+5 Element), Harpoon + 6 Nets, full ammo, and 10 PvP brews/soups. Survive and escape to keep everything.",
             "Valhalla Fast Battle Stable (7 Slots): ride your allowed ground dinos at base and bind them with /vg 1 to /vg 7. Inside the Valhalla Prep SafeZone type /vt (or /vt 1..7) to instantly summon your next live dino with zero Cryopods or Cryo Sickness, and type /vb to send them back to base afterward.",
-            "Active anti-camping: stay in combat activity (90 s window) to earn zone payouts; dying in Valhalla never deducts points."
+            "Active anti-camping: stay in combat activity (90 s window) to earn zone payouts, dying in Valhalla never deducts points."
           ],
-          rosterTitle: "Complete Valhalla Allowed Dinos List (42 Ground Species — 39 Rebalanced)",
-          rosterDesc: "Every species below is enabled inside Valhalla and tuned server-wide (PvP-only Damage, Health, Speed & Stamina for tamed dinos). Wild DLC spawns on Ragnarok: Ferox (Snow), Velonasaur (Dunes), Dinopithecus (Redwoods), Andrewsarchus & Ravager (Mountains), Bloodstalker & Karkinos (Swamp), Roll Rat (Central Canyon); breedable Lvl 450 Deinonychus, Basilisk, Blood Packs & Giant Bee Honey are stocked in the shop (/s).",
+          rosterTitle: "Complete Valhalla Allowed Dinos List (42 Ground Species - 39 Rebalanced)",
+          rosterDesc: "Every species below is enabled inside Valhalla and tuned server-wide (PvP-only Damage, Health, Speed & Stamina for tamed dinos). Wild DLC spawns on Ragnarok: Ferox (Snow), Velonasaur (Dunes), Dinopithecus (Redwoods), Andrewsarchus & Ravager (Mountains), Bloodstalker & Karkinos (Swamp), Roll Rat (Central Canyon), breedable Lvl 450 Deinonychus, Basilisk, Blood Packs & Giant Bee Honey are stocked in the shop (/s).",
           rosterGroups: [
             { kicker: "MOBILITY & DISMOUNT (13)", tone: "tek", list: "Kaprosuchus · Thylacoleo · Megaloceros · Terror Bird · Raptor · Sabertooth · Procoptodon · Gallimimus · Deinonychus · Ravager · Bloodstalker · Iguanodon · Microraptor" },
             { kicker: "ARTILLERY, VENOM & TORPOR (9)", tone: "blood", list: "Chalicotherium · Arthropluera · Basilisk · Thorny Dragon · Beelzebufo · Velonasaur · Dinopithecus · Equus · Megalania" },
@@ -1497,7 +1498,7 @@
             { kicker: "CLASSIC SUPPORT & HEAVY (3)", tone: "emerald", list: "Rex · Daeodon · Megatherium" }
           ],
           warscoreTitle: "WarScore System",
-          warscoreDesc: "WarScore tracks your true combat impact from the opening minute through the altar/flag phases. It crowns the #1 Champion (Breedable Lvl 450 Exclusive Dino Cryopod — Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus, or Rock Drake — plus 120,000 pts) and the Top 3 Podium (75,000 pts for #2 and 50,000 pts for #3).",
+          warscoreDesc: "WarScore tracks your true combat impact from the opening minute through the altar/flag phases. It crowns the #1 Champion (Breedable Lvl 450 Exclusive Dino Cryopod - Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus, or Rock Drake - plus 120,000 pts) and the Top 3 Podium (75,000 pts for #2 and 50,000 pts for #3).",
           wsItems: [
             { pts: "+50 WS", lbl: "Guardian last hit" },
             { pts: "+40 WS", lbl: "PvP kill in arena" },
@@ -1525,7 +1526,7 @@
               time: "6 to 16 min",
               tag: "Capture, Heal & Points",
               title: "Capture the 3 Blue Conquest Altars",
-              body: "Three Blue Altars (North, Southwest, and Southeast) activate with visible capture domes while Lvl 360 Mythic Beasts spawn. Capturing an altar grants +20 WarScore; holding your altar progressively heals your player and mount (5% every 20 s) and awards +4,000 bonus points every 30 s plus steady +15 WarScore.",
+              body: "Three Blue Altars (North, Southwest, and Southeast) activate with visible capture domes while Lvl 360 Mythic Beasts spawn. Capturing an altar grants +20 WarScore, holding your altar progressively heals your player and mount (5% every 20 s) and awards +4,000 bonus points every 30 s plus steady +15 WarScore.",
               note: "Hold your altar or contest rivals: fighting inside an altar zone counts as continuous combat activity.",
               noteTone: "tek"
             },
@@ -1554,7 +1555,7 @@
               time: "16 minutes",
               tag: "Massive Point Surge",
               title: "Return to Valhalla Under the Blood Moon",
-              body: "Survivors return to the arena for the finale where point payouts skyrocket: 15,000 base points per PvP kill (plus streak bonus up to +20,000 pts and wealth steal up to +25,000 pts), 5,000 pts/min zone control, constant Red Drop waves (+5,000 pts and 5–10 Element each), plus Blood Lord (+60,000 pts) and Kill Race (+40,000 pts) finales.",
+              body: "Survivors return to the arena for the finale where point payouts skyrocket: 15,000 base points per PvP kill (plus streak bonus up to +20,000 pts and an 8% bonus based on the slain rival's balance up to +25,000 extra pts, without deducting or stealing any points from the dying player), 5,000 pts/min zone control, constant Red Drop waves (+5,000 pts and 5 to 10 Element each), plus Blood Lord (+60,000 pts) and Kill Race (+40,000 pts) finales.",
               note: "The event concludes by awarding the WarScore Champion (Lvl 450 Dino + 120,000 pts), Top 3 Podium, participation rewards (+25,000 pts), and 2 Legendary + 1 Epic Mystery Crates for ALL active participants equally.",
               noteTone: "blood"
             }
@@ -1608,10 +1609,10 @@
           stageTitle: "Z-MARKET · TRADE SANCTUARY",
           stageMeta: "SAFE ZONE · FUEL-FREE TELEPORTER · 44 EXCLUSIVE SHOP ITEMS",
           ctaTitle: "Exclusive 44-Item Shop Catalog",
-          ctaDesc: "Zero farmable clutter or native Ragnarok dinos: strictly cross-DLC dinos, PvP gear, and required taming/raising supplies sorted A–Z across 4 clean pages (/s 1 to /s 4).",
+          ctaDesc: "Zero farmable clutter or native Ragnarok dinos: strictly cross-DLC dinos, PvP gear, and required taming/raising supplies sorted A-Z across 4 clean pages (/s 1 to /s 4).",
           ctaBtn: "Open Full Catalog",
           paletteTitle: "Official 100-Color Dino Palette (/color)",
-          paletteHint: "Pick a dino region (0 to 5) and click any swatch to copy the exact server-synced command (150 pts inside Z-Market; free for Top 3 Points).",
+          paletteHint: "Pick a dino region (0 to 5) and click any swatch to copy the exact server-synced command (150 pts inside Z-Market, free for Top 3 Points).",
           regionLbl: "Region:",
           searchPh: "Search color by name or ID (e.g. 68, DeepPink, 79, Glacial)...",
           fams: [
@@ -1647,9 +1648,9 @@
               tone: "blood",
               title: "Cursed Relic, 3 Vaults, Mystery Crates (/cj) & Hot Zones (/z)",
               items: [
-                "Mystery Crates (/cj open): 4 rarities (Common, Rare, Epic, Legendary) earned purely by playing (Vaults, Daily Missions, Hot Zones, PvP Kills, Relic & Valhalla), awarding points, balanced Element (15–30 up to 150–200 in Legendary), top BPs, Tek structures, Mek/Skiff, and breedable dinos.",
-                "Cursed Relic (The Carrier): survive 10 full minutes with teleports blocked while your GPS broadcasts every 30s; if killed, the killer steals it and the timer resets from zero. Grand prize: 30,000 pts, 2 Legendary + 2 Epic Crates, and 150 Element.",
-                "3 Supply Vaults (+10,000 pts + 2 Crates + 40–75 Element & 2 top BPs) + 10 breedable PvP Elite Dinos (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo & Rex) + Rotating Hot Zones every 45m (/z) + Direct PvP Kills (+1,500 pts + 35% Crate chance from kill #1, 10-min victim cooldown)."
+                "Mystery Crates (/cj open): 4 rarities (Common, Rare, Epic, Legendary) earned purely by playing (Vaults, Daily Missions, Hot Zones, PvP Kills, Relic & Valhalla), awarding points, balanced Element (15-30 up to 150-200 in Legendary), top BPs, Tek structures, Mek/Skiff, and breedable dinos.",
+                "Cursed Relic (The Carrier): survive 10 full minutes with teleports blocked while your GPS broadcasts every 30s, if killed, the killer steals it and the timer resets from zero. Grand prize: 30,000 pts, 2 Legendary + 2 Epic Crates, and 150 Element.",
+                "3 Supply Vaults (+10,000 pts + 2 Crates + 40-75 Element & 2 top BPs) + 10 breedable PvP Elite Dinos (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo & Rex) + Rotating Hot Zones every 45m (/z) + Direct PvP Kills (+1,500 pts + 35% Crate chance from kill #1, 10-min victim cooldown)."
               ]
             }
           ]
@@ -1669,11 +1670,323 @@
             { href: "https://discord.gg/gc89dKsDYE", label: "Official Discord", ext: true }
           ]
         }
+      },
+      ja: {
+        nav: [
+          { href: "#rates", label: "倍率・基本" },
+          { href: "#comandos", label: "コマンド" },
+          { href: "#valhalla", label: "ヴァルハラ" },
+          { href: "#coliseo", label: "コロシアム" },
+          { href: "#mercado", label: "Z-Market" },
+          { href: "#parches", label: "パッチ" },
+          { href: "tienda.html?lang=ja", label: "ショップカタログ", accent: true }
+        ],
+        hero: {
+          pill: "RAGNAROK PVP x15 · 3人トライブ · 同盟禁止",
+          title: "Z NEW GEN · 公式サーバーガイド",
+          desc: "高テンポなクラシックPvP、1日のポイント上限完全撤廃、39種の恐竜リバランス、毎週開催の地上戦メガイベント「ヴァルハラ」、そして装備ロストゼロのランク1v1コロシアム。",
+          btnPlay: "今すぐ接続",
+          btnShop: "ショップを見る",
+          btnDiscord: "公式Discord",
+          captionLeft: "RAGNAROK PVP x15",
+          captionRight: "Pre-Aquatica v361.7 · 100% バニラ (MOD不要)",
+          metrics: [
+            { val: "x15", lbl: "採取・テイム" },
+            { val: "3Man", lbl: "最大トライブ / 同盟なし" },
+            { val: "上限なし", lbl: "ポイント獲得無制限" },
+            { val: "72h", lbl: "初心者保護 (/npp)" }
+          ]
+        },
+        rates: {
+          eyebrow: "コア設定・ルール",
+          title: "倍率、レイド時間および基本ルール",
+          lead: "公平なPvPと快適な拠点運営を両立するよう調整されたラグナロクx15環境です。",
+          cards: [
+            {
+              tone: "tek",
+              kicker: "成長・ブリーディング",
+              title: "高速育成と快適な拠点ライフ",
+              items: [
+                "採取 x15, テイム x15 (食料消費 x60), 経験値 x6, 忍耐力 +8/Lv。",
+                "孵化 x80, 成長 x65, ケア間隔 21分, 突然変異率 x3, 作物成長 x35。",
+                "ガソリン発電機は半径21m内の非Tek作業台にワイヤレス給電。",
+                "クライオシックネス150秒, 野生最大Lv 300 (Tek・ワイバーン 380)。"
+              ]
+            },
+            {
+              tone: "blood",
+              kicker: "PvP・レイド保護",
+              title: "24時間オープンPvPと公正なレイド時間",
+              items: [
+                "3人トライブ制, 同盟禁止, 1トライブ最大2拠点まで。",
+                "レイド解放: 月〜金 15:00-23:00 (UTC-6), 土日 24時間 (/raidtime)。",
+                "非レイド時間帯はアンチソーク保護あり (3回警告で30分間タレット即死)。",
+                "初心者保護72時間 (/npp) と管理者操作の公開監査ログ (/adminlog)。"
+              ]
+            },
+            {
+              tone: "relic",
+              kicker: "経済・リワード",
+              title: "ポイント上限撤廃とミステリークレート",
+              items: [
+                "1日のポイント獲得上限を完全撤廃。稼いだ分だけ無制限に貯蓄可能。",
+                "ログイン連続ボーナスは自動付与 (7日目以降も最大報酬を毎日維持)。",
+                "PvPキルごとに即 +1,500 pt と 35% でミステリークレート (/cj) を獲得。",
+                "特別オークションは管理者主催イベント限定 (/pujar), 落札ptは銀行へ入金。"
+              ]
+            }
+          ]
+        },
+        cmdSec: {
+          eyebrow: "超短縮コマンド一覧",
+          title: "コマンドコーデックス",
+          lead: "ワンクリックでコピーできる主要コマンド一覧です。ゲーム内では /m だけで全メニューを確認できます。",
+          searchPh: "コマンドまたは機能で検索 (例: /s, /v, /ranked, /vg, /cj)...",
+          copy: "コピー",
+          copied: "コピー済",
+          empty: "一致するコマンドが見つかりませんでした。",
+          cats: [
+            { id: "all", label: "すべて" },
+            { id: "shop", label: "ショップ・経済" },
+            { id: "market", label: "Z-Market" },
+            { id: "missions", label: "イベント・ヴァルハラ" },
+            { id: "arena", label: "コロシアム" },
+            { id: "base", label: "拠点・恐竜" },
+            { id: "info", label: "ルール・設定" }
+          ],
+          items: [
+            { cat: "info", catLbl: "基本", cmd: "/m", copy: "/m", alias: "/menu · /help", desc: "全カテゴリーへのショートカット一覧を表示するマスターメニュー。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/s 1", copy: "/s 1", alias: "/s 1..4", desc: "ページ分けショップを開く (1: 恐竜, 2: PvP, 3: 便利品, 4: サドル)。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/b 1", copy: "/b ", alias: "/buy 番号または名前", desc: "Z-Market内でアイテムや恐竜を購入する。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/v", copy: "/v", alias: "/vl 販売一覧", desc: "インベントリ内の売却対象リソースをワンステップで一括売却。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/k", copy: "/k", alias: "/kits", desc: "20分ごとに利用可能な無料スターター・PvPキットを受け取る。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/p", copy: "/p", alias: "/points", desc: "現在の所持ポイント残高を確認する。" },
+            { cat: "shop", catLbl: "ショップ", cmd: "/pay プレイヤー 500", copy: "/pay ", alias: "/pagar", desc: "オンライン中の他プレイヤーにポイントを直接送金する。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/mk", copy: "/mk", alias: "/market", desc: "完全PvP禁止の安全地帯 Z-Market へ直接テレポート。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/c", copy: "/c", alias: "/heal", desc: "Z-Market内で自分と騎乗中の恐竜の体力を100%回復。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color 部位(0-5) ID(1-100)", desc: "騎乗中恐竜の指定部位をペイント (150 pt, Top3は無料)。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/rename 新しい名前", copy: "/rename ", alias: "/nombre", desc: "Z-Market内でキャラクター名を変更する (3〜18文字)。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/auction", copy: "/auction", alias: "/subasta", desc: "管理者主催の特別オークション状況を確認する。" },
+            { cat: "market", catLbl: "Z-Market", cmd: "/bid 15000", copy: "/bid ", alias: "/pujar 金額", desc: "開催中の特別オークションにポイントで入札する (落札額はZ-Market銀行へ)。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/mis", copy: "/mis", alias: "/missions", desc: "デイリーPvE・PvPミッションの一覧と進捗を確認する。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/e", copy: "/e", alias: "/deliver", desc: "達成したミッションを納品してポイントとクレートを受け取る。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/r", copy: "/r", alias: "/track", desc: "Z-Market内で拠点外の敵を追跡するPvPレーダーを起動。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/ev", copy: "/ev", alias: "/event", desc: "開催中のワールドイベント (3大金庫, エリート恐竜, 呪いの遺物) のGPSを確認。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/cj", copy: "/cj", alias: "/cj open", desc: "所持中のミステリークレートを確認・開封してエレメントやBPを獲得。" },
+            { cat: "missions", catLbl: "イベント", cmd: "/z", copy: "/z", alias: "/hotzone", desc: "45分ごとに切り替わるホットゾーンのGPSと残り時間を確認。" },
+            { cat: "missions", catLbl: "ヴァルハラ", cmd: "/valhalla", copy: "/valhalla", alias: "/valhalla claim", desc: "ヴァルハラの進行状況・WarScore確認および報酬受け取り。" },
+            { cat: "missions", catLbl: "ヴァルハラ", cmd: "/vg 1", copy: "/vg 1", alias: "/vg 1..7", desc: "騎乗中の地上恐竜をヴァルハラ高速厩舎 (7枠) に登録。" },
+            { cat: "missions", catLbl: "ヴァルハラ", cmd: "/vt", copy: "/vt", alias: "/vt 1..7", desc: "ヴァルハラ準備安全地帯内で登録済みの恐竜を即座に召喚 (酔いゼロ)。" },
+            { cat: "missions", catLbl: "ヴァルハラ", cmd: "/vb", copy: "/vb", alias: "拠点返却", desc: "ヴァルハラへ召喚した生存恐竜をすべて元の拠点座標へ戻す。" },
+            { cat: "arena", catLbl: "コロシアム", cmd: "/a", copy: "/a", alias: "/arena · /join", desc: "コロシアムへテレポートし、募集中の試合参加または対戦作成メニューを開く。" },
+            { cat: "arena", catLbl: "コロシアム", cmd: "/ranked", copy: "/ranked", alias: "/a ranked · /leaveranked", desc: "段階的ELOマッチングのランク1v1キューに参加する。" },
+            { cat: "arena", catLbl: "コロシアム", cmd: "/team create 名前", copy: "/team create ", alias: "/equipo", desc: "2v2・3v3および公式トーナメント用のチームを作成・管理する。" },
+            { cat: "base", catLbl: "拠点・恐竜", cmd: "/f", copy: "/f", alias: "/fill", desc: "周囲の全タレットへ弾薬・シャードを均等補充する。" },
+            { cat: "base", catLbl: "拠点・恐竜", cmd: "/d", copy: "/d", alias: "/mydinos", desc: "トライブ所属の生存恐竜の正確なGPS座標を検索する。" },
+            { cat: "base", catLbl: "拠点・恐竜", cmd: "/ml", copy: "/ml", alias: "/maxlevel", desc: "Z-Market内で騎乗中恐竜の経験値を最大まで引き上げる (25,000 pt)。" },
+            { cat: "info", catLbl: "ルール・設定", cmd: "/npp", copy: "/npp", alias: "/pvp", desc: "初心者保護 (72時間) の残り時間確認または早期解除。" },
+            { cat: "info", catLbl: "ルール・設定", cmd: "/raidtime", copy: "/raidtime", alias: "/adminlog", desc: "現在のレイド可否および管理者ログを確認する。" }
+          ]
+        },
+        valhalla: {
+          eyebrow: "メガイベント · 100% 地上戦",
+          title: "ヴァルハラ公式ウィキ",
+          lead: "水曜・土曜・日曜 19:00 (UTC-6) 開催。42種の地上恐竜、2分ごとのアセンダントPvP装備自動支給、7枠高速厩舎 (/vg, /vt, /vb) により準備の手間ゼロで純粋なPvPを楽しめます。",
+          stageTitle: "VALHALLA ARENA · 水 / 土 / 日 19:00 UTC-6",
+          stageMeta: "水曜: 砂漠 · 土曜: 沼地 · 日曜: 氷原 · 飛行恐竜・Tekスーツ禁止",
+          rulesTitle: "参戦ルール・自動支給・高速厩舎",
+          rules: [
+            "100% 地上戦: 飛行恐竜、Tekスーツ、大型ソーク系タンク (ステゴ・トリケラ等) は禁止。",
+            "自動PvP装備: 入場時と2分ごとに固定性能のアセンダント金属防具2セット、武器一式、弾薬、回復薬を自動配布。",
+            "高速厩舎 (7枠): 拠点で恐竜に騎乗し /vg 1..7 で登録、準備エリアで /vt により即召喚 (クライオ酔いゼロ)、終了後 /vb で拠点へ返却。",
+            "ヴァルハラ戦闘ドーム内では初心者保護 (NPP) を持つプレイヤーも公平にPvP対象 (通常マップのNPPは終了後も維持)。",
+            "全参加者一律で 伝説ミステリークレート2個 + エピック1個 を配布。"
+          ],
+          warscoreTitle: "WARSCORE 加点システム",
+          warscoreDesc: "最終王者 (Lv450恐竜 + 120,000 pt) と表彰台は、イベント全体の戦闘貢献度 (WarScore) 合計で決定します。",
+          wsItems: [
+            { pts: "+40", lbl: "PvPキル" },
+            { pts: "+50", lbl: "ボス撃破トドメ" },
+            { pts: "+30", lbl: "ボス最大与ダメ" },
+            { pts: "+20", lbl: "祭壇の制圧" },
+            { pts: "+15", lbl: "祭壇の防衛" },
+            { pts: "+10", lbl: "ボス1万ダメ毎" }
+          ],
+          rosterTitle: "ヴァルハラ参戦可能恐竜 (地上42種)",
+          rosterDesc: "大型タンク恐竜と飛行種を除外し、機動戦と火力を重視した42種を許可しています。",
+          rosterGroups: [
+            { tone: "tek", kicker: "機動・跳躍・騎乗解除 (13)", list: "Kaprosuchus, Thylacoleo, Megaloceros, Terror Bird, Raptor, Sabertooth, Procoptodon, Gallimimus, Deinonychus, Ravager, Bloodstalker, Iguanodon, Microraptor" },
+            { tone: "relic", kicker: "遠距離・毒・昏睡・防具破壊 (10)", list: "Chalicotherium, Velonasaur, Arthropluera, Basilisk, Thorny Dragon, Pulmonoscorpius, Araneo, Megalania, Troodon, Mantis" },
+            { tone: "blood", kicker: "群れ・出血・奇襲・デバフ (8)", list: "Direwolf, Ravager Pack, Daeodon, Hyaenodon, Carnotaurus, Baryonyx, Sarcosuchus, Dire Bear" },
+            { tone: "emerald", kicker: "前衛・主力ファイター (11)", list: "Rex, Spino, Allosaurus, Yutyrannus, Therizinosaur, Megalosaurus, Megatherium, Woolly Rhino, Ferox, Roll Rat, Karkinos" }
+          ],
+          phases: [
+            {
+              tone: "tek",
+              step: "準備フェーズ · 安全地帯",
+              time: "10分間",
+              tag: "高速厩舎・装備支給",
+              title: "準備エリア展開と自動キット配布",
+              body: "開始10分前に安全地帯が開設されます。/vg 1..7 で事前登録した恐竜を /vt で即召喚でき、アリーナ入場時および2分ごとに固定性能のアセンダント防具・武器・回復薬が自動配布されます。",
+              note: "イベント中、ヴァルハラ戦闘ドーム内では初心者保護 (NPP) を持つプレイヤーも公平にPvP対象となります (終了後の通常マップ保護は維持)。",
+              noteTone: "tek"
+            },
+            {
+              tone: "relic",
+              step: "フェーズ1 · ガーディアン討伐",
+              time: "ボス撃破まで",
+              tag: "+50,000 pt 討伐報酬",
+              title: "アリーナ守護ボスの撃破",
+              body: "メガピテクス、ブルードマザー、タイタン等の守護ボスを討伐して中央金庫を解放します。ダメージ貢献とラストヒットで大量のWarScoreとポイントを獲得できます。",
+              note: "ボス討伐の瞬間にフェーズ2へ移行し、本格的なPvP戦が開幕します。",
+              noteTone: "relic"
+            },
+            {
+              tone: "blood",
+              step: "フェーズ2・3 · 祭壇制圧と金庫解放",
+              time: "約25分間",
+              tag: "毎分最大5,000 pt",
+              title: "3つの祭壇制圧と中央エレメント金庫",
+              body: "3つの青い祭壇を制圧すると30秒ごとに4,000 ptと回復効果を獲得。中央金庫が開くと250エレメントと高級BPを巡る総力戦が始まります。",
+              note: "戦闘参加が90秒以上ない場合はエリア維持ポイントが停止するため、常に熱い交戦が続きます。",
+              noteTone: "blood"
+            },
+            {
+              tone: "blood",
+              step: "最終フェーズ · ブラッドムーン",
+              time: "16分間",
+              tag: "報酬最大倍率",
+              title: "最終決戦と全参加者報酬",
+              body: "ブラッドムーン下ではPvPキル基本15,000 pt (連勝ボーナス最大+20,000 pt、倒した相手の所持ポイントに応じた8%追加ボーナス最大+25,000 pt、死亡側のポイント減少や奪取は一切なし)、毎分5,000 pt、赤ドロップ (+5,000 ptと5〜10エレメント) が連続投下されます。",
+              note: "終了時にWarScore王者 (Lv450恐竜 + 120,000 pt)、上位表彰台、参加賞 (+25,000 pt)、さらに全参加者一律で伝説クレート2個 + エピッククレート1個を配布します。",
+              noteTone: "blood"
+            }
+          ]
+        },
+        colosseum: {
+          eyebrow: "100% バニラ競技アリーナ",
+          title: "コロシアム公式ウィキ",
+          lead: "装備ロストゼロ、完全無風・中立気温、全プレイヤー同一ステータス (HP 750) で純粋な実力を競う決闘場です。",
+          stageTitle: "Z-COLOSSEUM · ランク1v1 & 公式トーナメント",
+          stageMeta: "自動インベントリ保護 · HP 750 均一化 · ポイント賭け対応",
+          cards: [
+            {
+              tone: "tek",
+              kicker: "ランク1v1 (/ranked)",
+              title: "段階的ELOマッチングで少人数でも即対戦",
+              items: [
+                "/ranked で1v1ランクキューへ参加。実ELO (K=32) で自動マッチング。",
+                "待機15秒ごとに許容ELO差が拡大 (60秒以降は全帯域) し、常に高速成立。",
+                "待機中はサーバー全体へ募集アナウンスを送信し、対戦を促進。",
+                "週間トップランキング (/topcol) と試合履歴を自動記録。"
+              ]
+            },
+            {
+              tone: "relic",
+              kicker: "2v2・3v3 & 公式トーナメント",
+              title: "チーム戦と管理パネル連携ブラケット",
+              items: [
+                "/team create 名前 で最大3人のチームを結成して2v2・3v3対戦が可能。",
+                "固定性能の武器・防具キットを自動支給し、終了後に元装備を完全復元。",
+                "観戦者は最大10,000 ptまで勝敗予想 (/bet) が可能。",
+                "公式トーナメントは管理パネルのトーナメント表から1戦ずつ進行。"
+              ]
+            },
+            {
+              tone: "emerald",
+              kicker: "公平環境・ロストゼロ",
+              title: "全員同一条件で純粋なプレイヤースキル勝負",
+              items: [
+                "入場前にインベントリと装備をSQLiteへ安全保存し、終了時に完全復元。",
+                "アリーナ内は常に中立気温、全プレイヤーHP 750・移動速度・近接を均一化。",
+                "恐竜戦は青 vs 緑の固定ステータス個体を使用し、一撃死防止キャップ適用。",
+                "試合終了後は自動で観客席へ安全帰還。"
+              ]
+            }
+          ],
+          quickCmdTitle: "最速エントリーコマンド",
+          quickCmdBody: "/a でコロシアムへ移動し、/ranked でランク1v1に即エントリー。チーム登録は /team create 名前、賭けは /bet blue 1000 で参加できます。"
+        },
+        market: {
+          eyebrow: "完全安全地帯 · 動的経済",
+          title: "Z-Market と公式カラーパレット",
+          lead: "/mk でいつでもアクセス可能なPvP禁止エリア。燃料不要のTek作業台、無料回復 (/c)、100色ペイント (/color)、ショップ (/s 1..4)、一括売却 (/v) がすべて揃います。",
+          stageTitle: "Z-MARKET SANCTUARY · 燃料不要・PvP完全禁止",
+          stageMeta: "動的価格 · 2倍ホットデマンド · 100色ペイント対応",
+          ctaTitle: "ショップカタログ全アイテムを見る",
+          ctaDesc: "43種のショップアイテム、4種の無料キット、26種の売却リソースと現在価格を専用カタログページで確認できます。",
+          ctaBtn: "カタログを開く",
+          paletteTitle: "恐竜ペイント 100色パレット (/color)",
+          paletteHint: "部位 (0〜5) を選んで色カードをクリックすると、そのまま使える /color コマンドがコピーされます。",
+          regionLbl: "部位:",
+          searchPh: "カラーID または色名で検索 (例: 68, Pink, Black)...",
+          fams: [
+            { id: "all", label: "全色" },
+            { id: "red", label: "赤・ピンク" },
+            { id: "orange", label: "橙・黄" },
+            { id: "green", label: "緑" },
+            { id: "blue", label: "青・シアン" },
+            { id: "purple", label: "紫" },
+            { id: "neutral", label: "白・黒・茶" }
+          ]
+        },
+        world: {
+          eyebrow: "ラグナロク生態系・ワールドイベント",
+          title: "追加DLC恐竜と45分周期イベント",
+          lead: "39種のクラシック・DLC恐竜を総合リバランスし、ラグナロク各地へ人気DLC生物を追加スポーンさせています。",
+          stageTitle: "RAGNAROK CUSTOM ECOSYSTEM",
+          stageMeta: "45分毎イベント · ホットゾーン · ムタゲン洞窟",
+          cards: [
+            {
+              tone: "emerald",
+              kicker: "45分周期ワールドイベント (/ev)",
+              title: "3大イベントとホットゾーン (/z)",
+              items: [
+                "3大サプライ金庫: 各 +10,000 pt, クレート2個, エレメント40〜75, 高級BP。",
+                "10種のエリート野生恐竜: 高レベル個体 (Lv300〜345) をテイムまたは討伐。",
+                "呪いの遺物 (10分間保持): テレポート禁止のサバイバルで 30,000 pt + 150エレメント + クレート4個。",
+                "ローテーション・ホットゾーン (/z): 滞在ファームで追加ポイントとクレート獲得。"
+              ]
+            },
+            {
+              tone: "tek",
+              kicker: "DLC生物スポーン・ムタゲン",
+              title: "ラグナロクで出会える追加生物",
+              items: [
+                "雪原: Snow Owl, Managarmr, Ferox, Ice Wyvern。",
+                "砂漠・峡谷: Velonasaur, Gasbags, Blood Wyvern, Roll Rat。",
+                "沼地・レッドウッド: Shadowmane, Bloodstalker, Karkinos, Dinopithecus, Gacha。",
+                "キノコ洞窟: 野生討伐ごとに +10 Mutagen, 45分ごとにムタゲンバルブ再出現 (/mutagen)。"
+              ]
+            }
+          ]
+        },
+        patches: {
+          eyebrow: "最新アップデート",
+          title: "パッチノート",
+          lead: "最新のバランス調整・新機能・修正内容を確認できます。言語ごとの直リンクもワンクリックでコピー可能です。",
+          viewAll: "全履歴を見る",
+          copyEs: "リンクコピー ES",
+          copyEn: "リンクコピー EN",
+          copyJa: "リンクコピー JA",
+          copied: "コピー済"
+        },
+        footer: {
+          left: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
+          links: [
+            { href: "connect.html?lang=ja", label: "接続方法" },
+            { href: "tienda.html?lang=ja", label: "カタログ" },
+            { href: "parches.html?lang=ja", label: "パッチ履歴" },
+            { href: "https://discord.gg/gc89dKsDYE", label: "公式Discord", ext: true }
+          ]
+        }
       }
     };
 
+    const VALID_LANGS = ["es", "en", "ja"];
     const urlLang = new URLSearchParams(window.location.search).get("lang");
-    let lang = (urlLang === "en" || urlLang === "es") ? urlLang : (localStorage.getItem("zng_lang") === "en" ? "en" : "es");
+    const savedLang = localStorage.getItem("zng_lang");
+    let lang = VALID_LANGS.includes(urlLang) ? urlLang : (VALID_LANGS.includes(savedLang) ? savedLang : "es");
     let cmdCat = "all";
     let cmdQuery = "";
     let colorRegion = 0;
@@ -1685,13 +1998,45 @@
     }
 
     function setLang(next) {
-      lang = (next === "en") ? "en" : "es";
+      lang = VALID_LANGS.includes(next) ? next : "es";
       localStorage.setItem("zng_lang", lang);
       document.documentElement.lang = lang;
       const u = new URL(window.location.href);
       u.searchParams.set("lang", lang);
       window.history.replaceState({}, "", u);
       renderAll();
+    }
+
+    async function copyPatchShareUrl(targetLang, patchId, btn) {
+      const baseDir = window.location.href.split("?")[0].split("#")[0].replace(/[^/]*$/, "");
+      const url = `${baseDir}parches.html?lang=${targetLang}${patchId ? "#" + encodeURIComponent(patchId) : ""}`;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      if (btn) {
+        const prev = btn.innerHTML;
+        const lbl = CONTENT[lang]?.patches?.copied || "Copiado";
+        btn.classList.add("copied");
+        btn.innerHTML = ICONS.check + "<span>" + esc(lbl) + " (" + targetLang.toUpperCase() + ")</span>";
+        setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = prev; }, 1600);
+      }
     }
 
     function toggleMobileNav() {
@@ -1817,6 +2162,10 @@
         `;
       }).join("");
 
+      const pid = latest.id || latest.version || "v2.3";
+      const pCopyEs = CONTENT[lang]?.patches?.copyEs || (lang === "en" ? "Copy Link ES" : "Copiar Enlace ES");
+      const pCopyEn = CONTENT[lang]?.patches?.copyEn || (lang === "en" ? "Copy Link EN" : "Copiar Enlace EN");
+      const pCopyJa = CONTENT[lang]?.patches?.copyJa || (lang === "en" ? "Copy Link JA" : "Copiar Enlace JA");
       return `
         <div class="patch-card">
           <div class="patch-head">
@@ -1825,7 +2174,12 @@
               <h3 style="font-size:1.3rem;margin-bottom:8px;">${esc(title)}</h3>
               <p style="color:var(--text-soft);font-size:0.92rem;max-width:860px;">${esc(summary)}</p>
             </div>
-            <a class="btn btn-ghost" href="parches.html?lang=${lang}">${esc(CONTENT[lang].patches.viewAll)}${ICONS.ext}</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('es','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEs)}</span></button>
+              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('en','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEn)}</span></button>
+              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('ja','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyJa)}</span></button>
+              <a class="btn btn-ghost" href="parches.html?lang=${lang}">${esc(CONTENT[lang].patches.viewAll)}${ICONS.ext}</a>
+            </div>
           </div>
           ${sectionsHtml}
         </div>

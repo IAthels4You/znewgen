@@ -139,7 +139,38 @@
     .eyebrow-bar { width: 18px; height: 1.5px; background: currentColor; display: inline-block; }
     h1, h2, h3 { font-family: var(--display); letter-spacing: 0.04em; }
     h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin-bottom: 8px; }
-    .lead { color: var(--muted); font-size: 0.96rem; max-width: 720px; margin-bottom: 24px; }
+    .lead { color: var(--muted); font-size: 0.96rem; max-width: 720px; margin-bottom: 18px; }
+
+    .share-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .share-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .copy-link-btn {
+      border: 1px solid var(--tek-border);
+      background: var(--tek-bg);
+      color: var(--tek);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .copy-link-btn:hover { background: rgba(56, 217, 245, 0.18); transform: translateY(-1px); }
 
     .toolbar {
       display: flex;
@@ -180,8 +211,17 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 26px;
+      scroll-margin-top: 84px;
     }
     .patch-card.latest { border-color: var(--tek-border); }
+    .patch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .patch-badge {
       display: inline-block;
       font-family: var(--mono);
@@ -194,8 +234,8 @@
       border: 1px solid var(--tek-border);
       padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
     }
+    .patch-copy-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .patch-card h2 { font-size: 1.32rem; margin-bottom: 8px; }
     .patch-summary { color: var(--text-soft); font-size: 0.92rem; margin-bottom: 18px; }
 
@@ -246,6 +286,26 @@
       border-radius: 6px;
     }
 
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      background: var(--surface);
+      border: 1px solid var(--tek-border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 760px) {
       .container { padding: 24px 16px 64px; }
       .items { grid-template-columns: 1fr; }
@@ -265,12 +325,14 @@
         <div class="lang-switch">
           <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container" id="root"></main>
+  <div id="toast" class="toast"></div>
 
   <script src="patch_notes_data.js"></script>
   <script>
@@ -281,6 +343,11 @@
         eyebrow: "ARCHIVO OFICIAL DE ACTUALIZACIONES",
         title: "Notas del Parche",
         lead: "Historial completo de balance PvP, eventos, comandos, economía y correcciones del servidor Z New Gen.",
+        shareLabel: "Copiar enlace directo:",
+        copyEs: "Enlace ES",
+        copyEn: "Enlace EN",
+        copyJa: "Enlace JA",
+        copied: "Enlace copiado",
         searchPh: "Buscar en todos los parches (ej: Valhalla, Coliseo, Shadowmane, /color)...",
         empty: "No hay cambios que coincidan con el filtro actual.",
         cats: [
@@ -296,6 +363,11 @@
         eyebrow: "OFFICIAL UPDATE ARCHIVE",
         title: "Patch Notes",
         lead: "Complete history of PvP balance, events, commands, economy updates, and server fixes on Z New Gen.",
+        shareLabel: "Copy direct link:",
+        copyEs: "Link ES",
+        copyEn: "Link EN",
+        copyJa: "Link JA",
+        copied: "Link copied",
         searchPh: "Search all patches (e.g. Valhalla, Colosseum, Shadowmane, /color)...",
         empty: "No patch entries match your current filter.",
         cats: [
@@ -304,20 +376,83 @@
           { id: "events", label: "Valhalla & Colosseum" },
           { id: "qol", label: "Commands & QoL" }
         ]
+      },
+      ja: {
+        back: "ガイドに戻る",
+        shop: "カタログ",
+        eyebrow: "公式アップデート履歴",
+        title: "パッチノート",
+        lead: "Z New Gen サーバーの PvP バランス、イベント、コマンド、経済アップデートおよび修正の全履歴です。",
+        shareLabel: "直リンクをコピー:",
+        copyEs: "ESリンク",
+        copyEn: "ENリンク",
+        copyJa: "JAリンク",
+        copied: "リンクをコピーしました",
+        searchPh: "すべてのパッチを検索 (例: ヴァルハラ, コロシアム, Shadowmane, /color)...",
+        empty: "現在のフィルターに一致する項目はありません。",
+        cats: [
+          { id: "all", label: "すべて" },
+          { id: "pvp", label: "PvP・バランス" },
+          { id: "events", label: "ヴァルハラ・コロシアム" },
+          { id: "qol", label: "コマンド・快適性" }
+        ]
       }
     };
 
+    const VALID_LANGS = ["es", "en", "ja"];
     const qLang = new URLSearchParams(window.location.search).get("lang");
-    let lang = (qLang === "en" || qLang === "es") ? qLang : (localStorage.getItem("zng_lang") === "en" ? "en" : "es");
+    const savedLang = localStorage.getItem("zng_lang");
+    let lang = VALID_LANGS.includes(qLang) ? qLang : (VALID_LANGS.includes(savedLang) ? savedLang : "es");
     let cat = "all";
     let query = "";
+    let toastTimer = null;
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function buildPatchShareUrl(targetLang, patchId) {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?lang=${targetLang}${patchId ? "#" + encodeURIComponent(patchId) : ""}`;
+    }
+
+    async function copyPatchLink(targetLang, patchId) {
+      const url = buildPatchShareUrl(targetLang, patchId || "");
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      const ui = UI[lang] || UI.es;
+      showToast(ok ? `${ui.copied} (${targetLang.toUpperCase()}): ${url}` : url);
+    }
+
     function setLang(next) {
-      lang = (next === "en") ? "en" : "es";
+      lang = VALID_LANGS.includes(next) ? next : "es";
       localStorage.setItem("zng_lang", lang);
       document.documentElement.lang = lang;
       const u = new URL(window.location.href);
@@ -332,7 +467,7 @@
     }
 
     function render() {
-      const ui = UI[lang];
+      const ui = UI[lang] || UI.es;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("homeLink").href = `index.html?lang=${lang}`;
       document.getElementById("backCodex").href = `index.html?lang=${lang}`;
@@ -341,6 +476,7 @@
       document.getElementById("shopLink").textContent = ui.shop;
 
       const notes = Array.isArray(window.PATCH_NOTES) ? window.PATCH_NOTES : [];
+      const latestId = notes[0]?.id || "v2.3";
       const q = query.trim().toLowerCase();
 
       const cardsHtml = notes.map(p => {
@@ -375,9 +511,17 @@
 
         if (!secs) return "";
         const badge = p.badge?.[lang] || p.badge?.es || p.version;
+        const pid = p.id || p.version || "";
         return `
-          <article class="patch-card ${p.latest ? "latest" : ""}">
-            <span class="patch-badge">${esc(p.version)} · ${esc(badge)} · ${esc(p.date)}</span>
+          <article class="patch-card ${p.latest ? "latest" : ""}" id="${esc(pid)}">
+            <div class="patch-head">
+              <span class="patch-badge">${esc(p.version)} · ${esc(badge)} · ${esc(p.date)}</span>
+              <div class="patch-copy-group">
+                <button type="button" class="copy-link-btn" onclick="copyPatchLink('es','${esc(pid)}')">${esc(ui.copyEs)}</button>
+                <button type="button" class="copy-link-btn" onclick="copyPatchLink('en','${esc(pid)}')">${esc(ui.copyEn)}</button>
+                <button type="button" class="copy-link-btn" onclick="copyPatchLink('ja','${esc(pid)}')">${esc(ui.copyJa)}</button>
+              </div>
+            </div>
             <h2>${esc(p.title?.[lang] || p.title?.es || "")}</h2>
             <p class="patch-summary">${esc(p.summary?.[lang] || p.summary?.es || "")}</p>
             ${secs}
@@ -389,6 +533,12 @@
         <div class="eyebrow"><span class="eyebrow-bar"></span>${esc(ui.eyebrow)}</div>
         <h1>${esc(ui.title)}</h1>
         <p class="lead">${esc(ui.lead)}</p>
+        <div class="share-bar">
+          <span class="share-label">${esc(ui.shareLabel)}</span>
+          <button type="button" class="copy-link-btn" onclick="copyPatchLink('es','${esc(latestId)}')">${esc(ui.copyEs)} (${esc(latestId)})</button>
+          <button type="button" class="copy-link-btn" onclick="copyPatchLink('en','${esc(latestId)}')">${esc(ui.copyEn)} (${esc(latestId)})</button>
+          <button type="button" class="copy-link-btn" onclick="copyPatchLink('ja','${esc(latestId)}')">${esc(ui.copyJa)} (${esc(latestId)})</button>
+        </div>
         <div class="toolbar">
           <div class="tabs">
             ${ui.cats.map(c => `<button type="button" class="tab-btn ${cat === c.id ? "active" : ""}" onclick="setCat('${c.id}')">${esc(c.label)}</button>`).join("")}
@@ -403,6 +553,10 @@
 
     document.documentElement.lang = lang;
     render();
+    if (window.location.hash) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    }
   </script>
 </body>
 </html>
