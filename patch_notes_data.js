@@ -4,10 +4,107 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.4",
+    version: "v2.4",
+    date: "2026-12-06",
+    latest: true,
+    badge: {
+      es: "CRIANZA Y QOL",
+      en: "BREEDING & QOL",
+      ja: "ブリーディング＆快適化"
+    },
+    title: {
+      es: "Nanny Vanilla (Auto-Impronta), Fix de Impronta en Dinos Rapidos y Dinos de Utilidad de Base",
+      en: "Vanilla Nanny (Auto-Imprint), Fast-Dino Imprint Fix & Base Utility Dinos",
+      ja: "バニラナニー（自動刷り込み）・高速成長恐竜の刷り込み修正＆拠点用恐竜追加"
+    },
+    summary: {
+      es: "Escuchamos a la comunidad y mejoramos por completo la experiencia de crianza sin mods y 100 % compatible con Steam y Epic: llega la Nanny Vanilla por Maewing y Comedero Tek encendido, ajustamos el intervalo de impronta a 7 min 12 seg para que Carbonemys y dinos rapidos alcancen 100 % sin apuros, y sumamos 3 dinos de utilidad de base a la tienda manteniendo al Maewing reproducible exclusivo del Evento Dino Elite.",
+      en: "We listened to player feedback and upgraded breeding across the board with zero mods and full Steam + Epic support: introducing Vanilla Nanny auto-imprint via Maewing or powered Tek Trough, shorter 7m 12s cuddle intervals so Carbonemys and fast breeders reach 100% easily, and 3 base utility dinos in the shop while keeping breedable Maewings exclusive to the Elite Dino World Event.",
+      ja: "コミュニティの声を反映し、MOD不要かつSteam・Epic完全対応でブリーディングを大幅改善！メイウィングまたは稼働中のTek餌箱によるバニラ自動刷り込み（ナニー機能）を実装し、刷り込み間隔を7分12秒へ短縮してカルボネミス等の高速成長恐竜も確実に100%到達可能にしました。さらに拠点用恐竜3種をショップに追加し、繁殖可能なメイウィングはエリート恐竜イベント限定で入手できます。"
+    },
+    sections: [
+      {
+        category: "qol",
+        tone: "emerald",
+        title: {
+          es: "Crianza Sin Esclavitud: Nanny Vanilla y Fix de Carbonemys",
+          en: "Stress-Free Breeding: Vanilla Nanny & Carbonemys Imprint Fix",
+          ja: "ストレスフリー育成：バニラ自動刷り込み＆カルボネミス修正"
+        },
+        items: [
+          {
+            tag: { es: "Nanny Vanilla", en: "Vanilla Nanny", ja: "自動刷り込み" },
+            title: {
+              es: "Auto-Impronta Progresiva por Maewing o Comedero Tek Encendido",
+              en: "Progressive Auto-Imprint via Tribe Maewing or Powered Tek Trough",
+              ja: "トライブのメイウィング・Tek餌箱による自動刷り込み"
+            },
+            detail: {
+              es: "Cualquier cria de tu tribu que se encuentre en un radio de 3000 unidades de un Maewing adulto o de un Comedero Tek encendido recibe auto-impronta progresiva cada 30 segundos al ritmo de su crecimiento, alcanzando el 100 % automaticamente antes de hacerse adulta. Funciona en Steam y Epic sin instalar ningun mod.",
+              en: "Any tribe baby within 3000 units of an adult tribe Maewing or a powered Tek Trough automatically gains imprint every 30 seconds in lockstep with its maturation, reaching 100% automatically before adulthood. Works seamlessly on both Steam and Epic with zero mods.",
+              ja: "トライブの成体メイウィングまたは稼働中のTek餌箱から半径3000以内にいる赤ちゃん恐竜は、30秒ごとに成長度合いに合わせて自動で刷り込み値が上昇し、成体になる前に自動で100%へ到達します。MOD不要でSteam・Epic両対応です。"
+            }
+          },
+          {
+            tag: { es: "Fix Impronta", en: "Imprint Fix", ja: "刷り込み修正" },
+            title: {
+              es: "Intervalo de Caricia Calibrado a 7 min 12 seg (1 Caricia = 100 %)",
+              en: "Cuddle Interval Tuned to 7m 12s (1 Cuddle = 100% Imprint)",
+              ja: "ケア間隔を7分12秒に最適化（1回で100%達成）"
+            },
+            detail: {
+              es: "Redujimos BabyCuddleIntervalMultiplier de 0.045 a 0.015 (7 min 12 seg). Con BabyImprintAmountMultiplier en 100 %, tanto el Carbonemys (madura en 21 min 22 seg) como los dinos pequenos de crecimiento rapido ahora disponen de amplio margen para lograr 100 % de impronta con una sola caricia manual.",
+              en: "Lowered BabyCuddleIntervalMultiplier from 0.045 to 0.015 (7m 12s). Combined with 100% single-cuddle imprint, Carbonemys (21m 22s maturation) and all fast-growing dinos now have plenty of time to reach 100% imprint on the very first cuddle.",
+              ja: "BabyCuddleIntervalMultiplierを0.045から0.015（7分12秒）へ短縮しました。1回のケアで100%になる設定と合わせ、成長が速いカルボネミス（約21分22秒）や小型恐竜でも余裕をもって100%刷り込みが可能になりました。"
+            }
+          }
+        ]
+      },
+      {
+        category: "shop",
+        tone: "gold",
+        title: {
+          es: "Tienda Equilibrada: Utilidad de Base y Maewing Breedable en Evento",
+          en: "Balanced Shop: Base Utility Dinos & Event-Exclusive Breedable Maewing",
+          ja: "ショップ調整：拠点用恐竜の追加＆繁殖メイウィングはイベント限定"
+        },
+        items: [
+          {
+            tag: { es: "Tienda Base", en: "Base Utility", ja: "拠点用恐竜" },
+            title: {
+              es: "3 Dinos de Utilidad de Base Agregados (Nvl 150)",
+              en: "3 Base Utility Dinos Added to the Shop (Lvl 150)",
+              ja: "拠点用サポート恐竜3種をショップに追加（Lv150）"
+            },
+            detail: {
+              es: "Sumamos a la categoria Dinos el Oviraptor (D1), Achatina (D2) y Escarabajo Pelotero (D3) a nivel 150 por 8,000 pts cada uno. Mantuvimos la lista acotada y sin consumibles de raideo como Pastel Vegetal Dulce para proteger el balance PvP y mantener vivo el tameo salvaje en el mapa.",
+              en: "Added Oviraptor (D1), Achatina (D2), and Dung Beetle (D3) at Level 150 for 8,000 pts each under the Dinos category. The catalog stays intentionally focused without raid-healing items like Sweet Veggie Cakes to protect PvP balance and keep wild taming rewarding.",
+              ja: "恐竜カテゴリにオヴィラプトル（D1）・アフリカマイマイ（D2）・フンコロガシ（D3）をLv150・各8,000ptで追加しました。レイド回復用アイテム（スイートベジタブルケーキ等）は除外し、PvPバランスと野生テイムの価値を維持しています。"
+            }
+          },
+          {
+            tag: { es: "Dino Elite", en: "Elite Dino", ja: "エリート恐竜" },
+            title: {
+              es: "Maewing en Tienda (Castrado) vs. Maewing Reproducible en Evento Dino Elite",
+              en: "Shop Maewing (Neutered) vs. Breedable Maewing in Elite Dino Event",
+              ja: "ショップ産メイウィング（去勢済）とエリートイベント産（繁殖可）"
+            },
+            detail: {
+              es: "El Maewing de la tienda (E2, Nvl 300 + Montura, 25,000 pts) se mantiene castrado como nodriza inmediata para tu base. Si buscas Maewings reproducibles (breedables) para criar tu propia linea, puedes salir a tamear al Elite Maewing Nvl 330 cuando aparece en el Evento Mundial de Dinos Elite.",
+              en: "The shop Maewing (E2, Lvl 300 + Saddle, 25,000 pts) remains neutered as an instant base nursing mount. Players who want breedable Maewings to raise their own bloodlines can hunt and tame the Level 330 Elite Maewing during the Elite Dino World Event.",
+              ja: "ショップのメイウィング（E2・Lv300サドル付・25,000pt）は即戦力の育児用として去勢済みのまま維持されます。繁殖用のメイウィングが欲しい場合は、ワールドイベント「エリート恐竜」で出現するLv330エリートメイウィングをテイムして入手できます。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.3",
     version: "v2.3",
     date: "2026-12-05",
-    latest: true,
+    latest: false,
     badge: {
       es: "BALANCE PVP GLOBAL",
       en: "GLOBAL PVP BALANCE",
