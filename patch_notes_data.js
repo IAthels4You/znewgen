@@ -74,6 +74,20 @@ window.PATCH_NOTES = [
               ja: "コロシアムのランク戦をソロ1v1専用（/ranked）に刷新。実ELO（K=32）マッチングは15秒ごとに許容差を段階拡大するため少人数でも即対戦が成立し、待機中は全体募集通知を送信します。2v2・3v3はカジュアル戦および公式トーナメント専用となります。"
             },
             cmd: "/ranked"
+          },
+          {
+            tag: { es: "Kit Inicio + Impronta", en: "Starter Kit + Imprint", ja: "初期キット・刷り込み" },
+            title: {
+              es: "Grifo Nvl 300 en Kit de Inicio, Impronta 100 % en 1 Caricia y Tienda Limpia",
+              en: "Lvl 300 Griffin in Starter Kit, 100% Imprint in 1 Cuddle & Cleaner Shop",
+              ja: "スターターキットにグリフィンLv300導入、1回ケアで刷り込み100%"
+            },
+            detail: {
+              es: "El Kit de Inicio (/k 1) ahora entrega un Grifo Nivel 300 en lugar de Pteranodon para arrancar con movilidad inmediata en Ragnarok. Además, la crianza ahora otorga 100 % de impronta con 1 sola caricia (BabyImprintAmountMultiplier=100) y se retiró la Nevera Cryo de la tienda para fomentar su crafteo normal en base.",
+              en: "The Starter Kit (/k 1) now grants a Level 300 Griffin instead of a Pteranodon for fast mobility right from the start. Breeding now grants 100% imprint on the very first cuddle (BabyImprintAmountMultiplier=100), and the Cryofridge was removed from the shop to keep normal base crafting relevant.",
+              ja: "スターターキット (/k 1) のプテラノドンをグリフィン Lv300 に刷新し、開始直後から快適な移動が可能になりました。さらにブリーディングは1回のケアで刷り込み100%達成 (BabyImprintAmountMultiplier=100) となり、低温冷蔵庫をショップから除外しました。"
+            },
+            cmd: "/k 1"
           }
         ]
       },

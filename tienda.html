@@ -381,22 +381,24 @@
       gap: 12px;
     }
     .item-icon {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 12px;
-      background: var(--surface-hi);
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 42%, rgba(235, 244, 255, 0.24) 0%, rgba(44, 56, 78, 0.72) 62%, rgba(20, 26, 38, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
       padding: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .item-icon img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: brightness(1.16) contrast(1.06) drop-shadow(0 0 6px rgba(255, 255, 255, 0.22));
     }
     .item-icon svg {
       width: 26px;
@@ -745,6 +747,15 @@
       return String(obj?.[lang] || obj?.es || obj?.en || obj?.id || "").replace(/\|/g, "-");
     }
 
+    function resolveItemIcon(it) {
+      if (it.icon) return it.icon;
+      const bp = String(it.contents?.[0]?.bp || "").toLowerCase();
+      if (bp.includes("griffin")) return "img/shop/griffin_character_bp.svg";
+      if (bp.includes("deinonychus")) return "img/shop/deinonychus_character_bp.svg";
+      if (bp.includes("bloodpack")) return "img/shop/primalitemconsumable_bloodpack.svg";
+      return "";
+    }
+
     function renderGrid() {
       const grid = document.getElementById("catalogGrid");
       if (!grid) return;
@@ -780,8 +791,9 @@
 
       grid.innerHTML = list.map(it => {
         const name = pickName(it);
-        const iconHtml = it.icon
-          ? `<img src="${esc(it.icon)}" alt="${esc(name)}" loading="lazy" />`
+        const resolvedIcon = resolveItemIcon(it);
+        const iconHtml = resolvedIcon
+          ? `<img src="${esc(resolvedIcon)}" alt="${esc(name)}" loading="lazy" />`
           : (it.type === "dino" ? ICONS.fallbackDino : ICONS.fallbackItem);
 
         const badges = [`<span class="badge id">${esc(it.id)}</span>`];
