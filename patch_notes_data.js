@@ -9,19 +9,19 @@ window.PATCH_NOTES = [
     date: "2026-12-06",
     latest: true,
     badge: {
-      es: "CRIANZA Y QOL",
-      en: "BREEDING & QOL",
-      ja: "ブリーディング＆快適化"
+      es: "CRIANZA, TIENDA Y PVE",
+      en: "BREEDING, SHOP & PVE",
+      ja: "育成・ショップ・PvE刷新"
     },
     title: {
-      es: "Nanny Vanilla (Auto-Impronta), Fix de Impronta en Dinos Rapidos y Dinos de Utilidad de Base",
-      en: "Vanilla Nanny (Auto-Imprint), Fast-Dino Imprint Fix & Base Utility Dinos",
-      ja: "バニラナニー（自動刷り込み）・高速成長恐竜の刷り込み修正＆拠点用恐竜追加"
+      es: "Nanny Vanilla, Tienda en 8 Paginas con 40 Dinos Valhalla (420), Alphas 5k-10k pts y Spawns Balanceados",
+      en: "Vanilla Nanny, 8-Page Shop with 40 Valhalla Dinos (420), 5k-10k Alpha Rewards & Balanced Spawns",
+      ja: "バニラナニー・全8頁ショップ（ヴァルハラ恐竜40種Lv420）・アルファ報酬5k〜10k＆スポーン最適化"
     },
     summary: {
-      es: "Escuchamos a la comunidad y mejoramos por completo la experiencia de crianza sin mods y 100 % compatible con Steam y Epic: llega la Nanny Vanilla por Maewing y Comedero Tek encendido, ajustamos el intervalo de impronta a 7 min 12 seg para que Carbonemys y dinos rapidos alcancen 100 % sin apuros, y sumamos 3 dinos de utilidad de base a la tienda manteniendo al Maewing reproducible exclusivo del Evento Dino Elite.",
-      en: "We listened to player feedback and upgraded breeding across the board with zero mods and full Steam + Epic support: introducing Vanilla Nanny auto-imprint via Maewing or powered Tek Trough, shorter 7m 12s cuddle intervals so Carbonemys and fast breeders reach 100% easily, and 3 base utility dinos in the shop while keeping breedable Maewings exclusive to the Elite Dino World Event.",
-      ja: "コミュニティの声を反映し、MOD不要かつSteam・Epic完全対応でブリーディングを大幅改善！メイウィングまたは稼働中のTek餌箱によるバニラ自動刷り込み（ナニー機能）を実装し、刷り込み間隔を7分12秒へ短縮してカルボネミス等の高速成長恐竜も確実に100%到達可能にしました。さらに拠点用恐竜3種をショップに追加し、繁殖可能なメイウィングはエリート恐竜イベント限定で入手できます。"
+      es: "Gran actualizacion de calidad de vida, economia y rendimiento: Nanny Vanilla por Maewing y Comedero Tek encendido, impronta calibrada a 7 min 12 seg para Carbonemys y dinos rapidos, tienda reorganizada en 8 paginas con cambio instantaneo y los 40 dinos de Valhalla a Nvl 420 reproducibles con montura, Alphas pagando de 5,000 a 10,000 pts, Corazon de Giga a 4,500 pts, farmeo de Gusanos de la Muerte en el desierto, Carchas/Gigas capados a 4-6 y mejoras criticas de estabilidad y FPS.",
+      en: "Major quality-of-life, economy and performance update: Vanilla Nanny via Maewing or powered Tek Trough, 7m 12s cuddle interval for Carbonemys and fast breeders, 8-page shop with instant screen replacement and all 40 Valhalla ground dinos at Lvl 420 breedable with saddles, 5k-10k pts for every Alpha kill, Giga Heart at 4,500 pts, desert Deathworm farming, Giga/Carcha capped to 4-6, and critical server stability and FPS fixes.",
+      ja: "快適性・経済・安定性の大型アップデート！メイウィング＆稼働中Tek餌箱によるバニラ自動刷り込み、ケア間隔7分12秒化、画面即時切替の全8ページショップ刷新とヴァルハラ地上恐竜40種（Lv420繁殖可・サドル付）追加、全アルファ撃破5,000〜10,000pt、ギガの心臓4,500pt、砂漠デスワーム稼ぎ強化、ギガ＆カルカロ上限調整、そしてサーバーFPSと安定性の重大修正を実施しました。"
     },
     sections: [
       {
@@ -65,35 +65,96 @@ window.PATCH_NOTES = [
         category: "shop",
         tone: "gold",
         title: {
-          es: "Tienda Equilibrada: Utilidad de Base y Maewing Breedable en Evento",
-          en: "Balanced Shop: Base Utility Dinos & Event-Exclusive Breedable Maewing",
-          ja: "ショップ調整：拠点用恐竜の追加＆繁殖メイウィングはイベント限定"
+          es: "Tienda Renovada en 8 Paginas y 40 Dinos Valhalla (Nvl 420)",
+          en: "Redesigned 8-Page Shop & 40 Valhalla Ground Dinos (Lvl 420)",
+          ja: "全8ページ新ショップ＆ヴァルハラ恐竜40種（Lv420）"
         },
         items: [
           {
-            tag: { es: "Tienda Base", en: "Base Utility", ja: "拠点用恐竜" },
+            tag: { es: "8 Paginas", en: "8 Pages", ja: "全8ページ" },
             title: {
-              es: "3 Dinos de Utilidad de Base Agregados (Nvl 150)",
-              en: "3 Base Utility Dinos Added to the Shop (Lvl 150)",
-              ja: "拠点用サポート恐竜3種をショップに追加（Lv150）"
+              es: "Clasificacion Limpia (/s 1 a /s 8) con Cambio Instantaneo en Pantalla",
+              en: "Clean Category Split (/s 1 to /s 8) with Instant Screen Replacement",
+              ja: "カテゴリ完全分離（/s 1〜8）＆画面即時切替"
             },
             detail: {
-              es: "Sumamos a la categoria Dinos el Oviraptor (D1), Achatina (D2) y Escarabajo Pelotero (D3) a nivel 150 por 8,000 pts cada uno. Mantuvimos la lista acotada y sin consumibles de raideo como Pastel Vegetal Dulce para proteger el balance PvP y mantener vivo el tameo salvaje en el mapa.",
-              en: "Added Oviraptor (D1), Achatina (D2), and Dung Beetle (D3) at Level 150 for 8,000 pts each under the Dinos category. The catalog stays intentionally focused without raid-healing items like Sweet Veggie Cakes to protect PvP balance and keep wild taming rewarding.",
-              ja: "恐竜カテゴリにオヴィラプトル（D1）・アフリカマイマイ（D2）・フンコロガシ（D3）をLv150・各8,000ptで追加しました。レイド回復用アイテム（スイートベジタブルケーキ等）は除外し、PvPバランスと野生テイムの価値を維持しています。"
+              es: "Separamos por completo cada categoria para evitar mezclas incoherentes: /s 1 Dinos de Base, /s 2 Valhalla Agiles (420), /s 3 Valhalla Pesados (420), /s 4 Elite 450 & Titanes GOD, /s 5 Combate PvP y Brebajes, /s 6 Tek, Cryopods y Materiales DLC, /s 7 Tameo y Crianza, y /s 8 Monturas DLC. Ademas, al pasar de una pagina a otra la anterior desaparece al instante.",
+              en: "Every category is now cleanly separated with zero odd mixes: /s 1 Base Dinos, /s 2 Valhalla Agile (420), /s 3 Valhalla Heavy (420), /s 4 Elite 450 & GOD Titans, /s 5 PvP Combat & Brews, /s 6 Tek, Cryopods & DLC Materials, /s 7 Taming & Raising, and /s 8 DLC Saddles. Switching pages now replaces the previous screen immediately.",
+              ja: "カテゴリを完全に整理しました：/s 1 拠点恐竜、/s 2 ヴァルハラ機動（Lv420）、/s 3 ヴァルハラ重量（Lv420）、/s 4 エリート450＆タイタン、/s 5 PvP戦闘・料理、/s 6 Tek・ポッド・素材、/s 7 テイム・育成、/s 8 DLCサドル。ページ切替時に前の表示が即座に置き換わります。"
             }
           },
           {
-            tag: { es: "Dino Elite", en: "Elite Dino", ja: "エリート恐竜" },
+            tag: { es: "Valhalla 420", en: "Valhalla 420", ja: "ヴァルハラ420" },
             title: {
-              es: "Maewing en Tienda (Castrado) vs. Maewing Reproducible en Evento Dino Elite",
-              en: "Shop Maewing (Neutered) vs. Breedable Maewing in Elite Dino Event",
-              ja: "ショップ産メイウィング（去勢済）とエリートイベント産（繁殖可）"
+              es: "Todos los Dinos Terrestres de Valhalla a Nivel 420 Reproducibles con Montura",
+              en: "All 40 Valhalla Ground Dinos at Level 420 Breedable with Saddles",
+              ja: "ヴァルハラ地上恐竜40種すべてLv420・繁殖可・サドル付で追加"
             },
             detail: {
-              es: "El Maewing de la tienda (E2, Nvl 300 + Montura, 25,000 pts) se mantiene castrado como nodriza inmediata para tu base. Si buscas Maewings reproducibles (breedables) para criar tu propia linea, puedes salir a tamear al Elite Maewing Nvl 330 cuando aparece en el Evento Mundial de Dinos Elite.",
-              en: "The shop Maewing (E2, Lvl 300 + Saddle, 25,000 pts) remains neutered as an instant base nursing mount. Players who want breedable Maewings to raise their own bloodlines can hunt and tame the Level 330 Elite Maewing during the Elite Dino World Event.",
-              ja: "ショップのメイウィング（E2・Lv300サドル付・25,000pt）は即戦力の育児用として去勢済みのまま維持されます。繁殖用のメイウィングが欲しい場合は、ワールドイベント「エリート恐竜」で出現するLv330エリートメイウィングをテイムして入手できます。"
+              es: "Agregamos las 40 especies terrestres de Valhalla a Nivel 420, todas reproducibles y con su montura incluida al comprar (entre 10,000 y 20,000 pts), junto a los 3 dinos de utilidad de base (Oviraptor, Achatina y Escarabajo Pelotero a Nvl 150). El Maewing de la tienda (E2) se mantiene castrado como nodriza, mientras que el Maewing reproducible se consigue en el Evento Dino Elite.",
+              en: "Added all 40 Valhalla ground species at Level 420, all breedable with their saddle included (10,000 to 20,000 pts), alongside 3 base utility dinos (Oviraptor, Achatina, Dung Beetle at Lvl 150). The shop Maewing (E2) stays neutered for nursing while breedable Maewings come from the Elite Dino World Event.",
+              ja: "ヴァルハラ対応の地上恐竜40種をすべてLv420・繁殖可能・サドル付き（10,000〜20,000pt）で追加し、拠点用3種（オヴィラプトル・マイマイ・フンコロガシLv150）も導入しました。ショップ産メイウィング（E2）は去勢済みのまま維持され、繁殖用はエリート恐竜イベントで入手できます。"
+            }
+          }
+        ]
+      },
+      {
+        category: "pve",
+        tone: "sky",
+        title: {
+          es: "Spawns Balanceados, Alphas 5k-10k pts y Grindeo en el Desierto",
+          en: "Balanced Spawns, 5k-10k Alpha Bounties & Desert Farming",
+          ja: "スポーン最適化・アルファ報酬5k〜10k＆砂漠ポイント稼ぎ"
+        },
+        items: [
+          {
+            tag: { es: "Alphas + PvE", en: "Alphas + PvE", ja: "アルファ報酬" },
+            title: {
+              es: "Todos los Alphas Pagan 5,000 a 10,000 pts + Corazon de Giga (4,500 pts) y Desierto",
+              en: "Every Alpha Pays 5,000 to 10,000 pts + Giga Heart (4,500 pts) & Deathworms",
+              ja: "全アルファ撃破5,000〜10,000pt＋ギガ心臓4,500pt＆デスワーム強化"
+            },
+            detail: {
+              es: "Ahora absolutamente todos los Alphas (Raptor, Carno, Megalodon, Leedsichthys, Rex, Mosasaurus, Karkinos, Basilisco, Tusoteuthis, Wyvern de Fuego, Wyvern Cristal Sangre y Deathworm) pagan entre 5,000 y 10,000 pts al matarlos. En /v eliminamos los Huevos Dorados y agregamos el Corazon de Giganoto individual (4,500 pts), Cuerno de Gusano de la Muerte individual (1,500 pts, hasta ~60k pts/hora en las dunas) y 10x Leche de Wyvern (5,000 pts).",
+              en: "Every Alpha species (Raptor, Carno, Megalodon, Leedsichthys, Rex, Mosasaur, Karkinos, Basilisk, Tusoteuthis, Fire Wyvern, Blood Crystal Wyvern, and Deathworm) now awards 5,000 to 10,000 pts on kill. In /v, Golden Eggs were removed and replaced with individual Giga Hearts (4,500 pts), individual Deathworm Horns (1,500 pts for ~60k pts/hr desert farming), and 10x Wyvern Milk (5,000 pts).",
+              ja: "全アルファ種（ラプトル・カルノ・メガロドン・リードシクティス・レックス・モサ・カルキノス・バジリスク・トゥソ・各種ワイバーン・デスワーム）の討伐報酬を5,000〜10,000ptへ引き上げました。/v買取では金の卵を廃止し、ギガの心臓1個4,500pt、デスワームの角1個1,500pt（砂漠で時給約6万pt）、ワイバーンミルク10個5,000ptに変更しました。"
+            }
+          },
+          {
+            tag: { es: "Spawns", en: "Spawns", ja: "スポーン調整" },
+            title: {
+              es: "Carchas y Gigas Capados (4-6), Mas Fjordhawks y Mas Gusanos de la Muerte",
+              en: "Giga & Carcha Capped (4-6), More Fjordhawks & Faster Deathworm Respawns",
+              ja: "ギガ＆カルカロ上限4〜6体・フィヨルドホーク増加・デスワーム高頻度出現"
+            },
+            detail: {
+              es: "Limitamos la poblacion salvaje de Carcharodontosaurus y Giganotosaurus a un maximo equilibrado de 4 a 6 en el mapa, ampliamos los spawns de Fjordhawk a Highlands, Montanas y Centro, y potenciamos la aparicion y reaparicion de Gusanos de la Muerte en las dunas del desierto.",
+              en: "Capped wild Carcharodontosaurus and Giganotosaurus population to a balanced 4 to 6, expanded Fjordhawk spawns across Highlands, Mountains, and Center, and boosted Deathworm spawn density and respawn speed in the desert dunes.",
+              ja: "野生のカルカロドントサウルスとギガノトサウルスを4〜6体程度へ適正化し、フィヨルドホークをハイランド・山岳・中央へ拡大、砂漠のデスワーム出現率とリスポーン速度を大幅に強化しました。"
+            }
+          }
+        ]
+      },
+      {
+        category: "fixes",
+        tone: "crimson",
+        title: {
+          es: "Estabilidad Critica, Server FPS y Eventos Sin Lag",
+          en: "Critical Stability, Server FPS & Zero-Lag World Events",
+          ja: "重大バグ修正・サーバーFPS改善＆イベント軽量化"
+        },
+        items: [
+          {
+            tag: { es: "Rendimiento", en: "Performance", ja: "安定・軽量化" },
+            title: {
+              es: "Hotfix de Proyectiles, Fin al Lag de 300ms y Domo de Eventos en Suelo Real",
+              en: "Projectile Crash Hotfix, Lag/Disconnect Fix & Ground-Snapped Event Domes",
+              ja: "弾丸クラッシュ修正・ラグ解消＆イベントドーム接地修正"
+            },
+            detail: {
+              es: "Corregimos el crash de proyectiles en el motor de HitReg, reemplazamos el escaneo constante de dinos por una cache ligera cada 2s (eliminando la sensacion de 300ms y desconexiones por timeout), y optimizamos el inicio de Eventos Mundiales para que el domo rojo aparezca siempre a ras de suelo sin congelar el servidor.",
+              en: "Fixed the projectile impact crash in the HitReg engine, replaced continuous full-map dino scans with a lightweight 2s nearby cache (eliminating high-latency feel and timeout disconnects), and optimized World Event spawns so red domes always sit cleanly on real terrain with zero server stalls.",
+              ja: "HitRegの弾丸ヒット時クラッシュを修正し、常時全マップ恐竜スキャンを2秒間隔の近距離キャッシュへ刷新（遅延感や切断を解消）しました。さらにワールドイベントの開始ラグを除去し、赤いドームが常に正しい地表に接地するよう修正しました。"
             }
           }
         ]
