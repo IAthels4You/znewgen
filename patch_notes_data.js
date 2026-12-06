@@ -4,10 +4,410 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.3",
+    version: "v2.3",
+    date: "2026-12-05",
+    latest: true,
+    badge: {
+      es: "BALANCE PVP GLOBAL",
+      en: "GLOBAL PVP BALANCE",
+      ja: "グローバルPvPバランス調整"
+    },
+    title: {
+      es: "Mega Parche PvP: Balance Global, HitReg, Menos Recoil, Coliseo 2v2 y Valhalla 100 % Terrestre con Mega Premios",
+      en: "Mega PvP Patch: Global Balance, HitReg, Lower Recoil, Colosseum 2v2 & Ground-Only Valhalla with Mega Rewards",
+      ja: "大型PvPパッチ：全体バランス・命中改善・反動軽減・コロシアム2v2＆ヴァルハラ地上戦化＋超増額報酬"
+    },
+    summary: {
+      es: "¡Adiós al cap diario de puntos! Abrimos una nueva etapa sin límites de ganancia junto al mayor parche del servidor: 39 dinos clásicos y de DLC rebalanceados en todo el mapa y en Valhalla (42 especies terrestres permitidas), kit PvP Ascendant automático cada 2 min y Establo Rápido de 7 slots (/vg, /vt, /vb) en Valhalla, Cajas Misteriosas (/cj), Reliquia Maldita, Zonas Calientes (/z), comandos ultra-minimalistas (/m), HitReg mejorado, menos recoil y Coliseo 2v2 con stats igualados.",
+      en: "Daily points cap removed for good! Welcome to our biggest update yet: unlimited point progression, 39 classic & DLC dinos rebalanced server-wide and in Valhalla (42 allowed ground species), automatic fixed-stat Ascendant PvP kits every 2 min & 7-slot Fast Battle Stable (/vg, /vt, /vb) in Valhalla, Mystery Crates (/cj), Cursed Relic, Hot Zones (/z), minimalist commands (/m), server-side HitReg, lower weapon recoil, and equal-stats 2v2 Colosseum.",
+      ja: "1日のポイント上限を完全撤廃！ポイント獲得制限なしの大型アップデート：クラシック＆DLC恐竜39種の総合リバランス（ヴァルハラ42種解禁）、ヴァルハラ2分毎アセンダント自動支給＆7枠高速厩舎（/vg・/vt・/vb）、ミステリークレート（/cj）、呪いの遺物、ホットゾーン（/z）、短縮コマンド刷新（/m）、HitReg改善、反動軽減、コロシアム2v2を一挙実装！"
+    },
+    sections: [
+      {
+        category: "qol",
+        tone: "emerald",
+        title: {
+          es: "Economía Libre: Eliminación Definitiva del Cap de Puntos",
+          en: "Cap-Free Economy: Daily Points Cap Permanently Removed",
+          ja: "経済解放：1日のポイント上限を完全撤廃"
+        },
+        items: [
+          {
+            tag: { es: "Sin Límites", en: "No Cap", ja: "上限撤廃" },
+            title: {
+              es: "Se Elimina el Límite Diario de Puntos en Todo el Servidor",
+              en: "Daily Points Cap Permanently Removed Server-Wide",
+              ja: "サーバー全体の1日ポイント獲得上限を撤廃"
+            },
+            detail: {
+              es: "A partir de este parche ya no existe ningún tope diario de puntos. Puedes farmear, vender recursos con /v, completar misiones diarias, reclamar Bóvedas, cazar en Zonas Calientes, ganar bajas PvP y pelear en Valhalla ganando todos los puntos que consigas sin frenos ni bloqueos.",
+              en: "Starting with this patch, the daily points cap is completely gone. Farm, sell resources with /v, finish daily missions, claim Supply Vaults, hunt in Hot Zones, score PvP kills, and battle in Valhalla with zero daily earning limits.",
+              ja: "本パッチより1日のポイント獲得制限を完全に撤廃しました。ファーム・/v一括売却・デイリーミッション・3大金庫・ホットゾーン・PvPキル・ヴァルハラで稼いだポイントはすべて上限なしでそのまま獲得できます。"
+            },
+            cmd: "/p"
+          },
+          {
+            tag: { es: "Subasta Especial", en: "Special Auction", ja: "特別オークション" },
+            title: {
+              es: "Subastas Exclusivas de Evento (Solo Admin) con Puntos al Banco Z-Market",
+              en: "Admin-Only Special Event Auctions Funding the Z-Market Bank",
+              ja: "管理者主催の特別オークション（落札ポイントはZ-Market銀行へ）"
+            },
+            detail: {
+              es: "Se eliminaron los dinos preconfigurados y la programación automática de subastas. Ahora las subastas son eventos especiales anunciados y dirigidos en vivo por el Administrador: los jugadores pujan desde cualquier lugar con /pujar Cantidad (reembolso automático al instante si te superan), los puntos del ganador se depositan directamente en el Banco Z-Market y el premio se entrega en mano.",
+              en: "Preset auction pools and automated/player-triggered auctions were removed. Auctions are now live special events hosted exclusively by the Admin: players bid from anywhere with /bid Amount (instant automatic refund if outbid), winning points go straight into the Z-Market Bank, and the prize dino is delivered in person.",
+              ja: "事前設定の恐竜プールと自動/投票オークションを廃止し、管理者主催の特別ライブイベントに刷新しました。プレイヤーはどこからでも /bid 金額 で入札でき（上回られた場合は即時返金）、落札ポイントはZ-Market銀行へ直接入金され、景品は管理者から手渡しされます。"
+            },
+            cmd: "/pujar"
+          },
+          {
+            tag: { es: "Ranked 1v1", en: "Ranked 1v1", ja: "ランク1v1" },
+            title: {
+              es: "Coliseo Ranked 1v1 Dinámico con Matchmaking ELO Progresivo",
+              en: "Dynamic 1v1 Ranked Colosseum with Expanding ELO Matchmaking",
+              ja: "段階的ELOマッチング対応のランク1v1コロシアム"
+            },
+            detail: {
+              es: "El modo Ranked del Coliseo pasa a ser 1v1 individual con cola rápida (/ranked) y emparejamiento automático por ELO (K=32) cuyo rango se amplía gradualmente cada 15s para que los duelos salten rápido incluso con pocos jugadores conectados, enviando un aviso global limpio cuando alguien busca rival. Los modos 2v2 y 3v3 quedan enfocados en duelos amistosos y Torneos oficiales.",
+              en: "Colosseum Ranked is now solo 1v1 via a fast queue (/ranked) with real ELO (K=32) matchmaking whose rating window widens every 15s so matches pop quickly even at low population, broadcasting a clean global invite when someone is waiting. 2v2 and 3v3 remain dedicated to casual matches and official Tournaments.",
+              ja: "コロシアムのランク戦をソロ1v1専用（/ranked）に刷新。実ELO（K=32）マッチングは15秒ごとに許容差を段階拡大するため少人数でも即対戦が成立し、待機中は全体募集通知を送信します。2v2・3v3はカジュアル戦および公式トーナメント専用となります。"
+            },
+            cmd: "/ranked"
+          }
+        ]
+      },
+      {
+        category: "pvp",
+        tone: "emerald",
+        title: {
+          es: "Balance Global de Combate PvP (ZRegulator)",
+          en: "Global PvP Combat Balance (ZRegulator)",
+          ja: "グローバルPvP戦闘バランス（ZRegulator）"
+        },
+        items: [
+          {
+            tag: { es: "Armaduras", en: "Armor", ja: "防具耐久" },
+            title: {
+              es: "Desgaste Controlado de Armaduras de Jugadores en PvP",
+              en: "Controlled Player Armor Durability Wear in PvP",
+              ja: "PvP時のプレイヤー防具耐久の適正化"
+            },
+            detail: {
+              es: "Se incrementó el desgaste de durabilidad de las armaduras equipadas por jugadores al recibir impactos PvP de dinos enemigos (2.65x), balas, cohetes y explosivos. Así los sets altos ya no aguantan 15–20 golpes sin romperse, manteniendo intactas las monturas de dinos, las torretas y el PvE.",
+              en: "Increased durability wear on player-equipped armor when taking PvP hits from enemy dinos (2.65x), firearms, rockets, and explosives. High-tier sets no longer tank 15–20 hits without breaking, while dino saddles, turrets, and PvE remain completely untouched.",
+              ja: "敵恐竜（2.65倍）・銃器・ロケット・爆発物によるPvP被弾時のプレイヤー防具耐久消耗を強化。高品質防具が15〜20発耐え続ける状況を解消しつつ、恐竜サドル・タレット・PvEへの影響はゼロに維持しています。"
+            }
+          },
+          {
+            tag: { es: "Armas y Cohetes", en: "Weapons & Rockets", ja: "銃器＆ロケット" },
+            title: {
+              es: "Mayor Daño Efectivo de Armas de Fuego y Lanzacohetes en PvP",
+              en: "Higher Effective Firearm & Rocket Launcher Damage in PvP",
+              ja: "PvPにおける銃器＆ロケットランチャーの実効火力強化"
+            },
+            detail: {
+              es: "Las armas de fuego (+50 % daño PvP y mayor desgaste a armaduras) y el Lanzacohetes (2.50x daño PvP a jugadores + fuerte ruptura de armadura) ahora permiten asegurar bajas en ráfagas bien conectadas o unos pocos cohetes directos, sin matar de un solo tiro a jugadores equipados y sin alterar el daño de raideo contra estructuras ni el de torretas.",
+              en: "Firearms (+50% PvP damage plus faster armor wear) and Rocket Launchers (2.50x PvP damage vs players plus heavy armor shredding) now secure kills with clean bursts or a few direct rockets—without one-shotting armored players and without altering structure raid damage or turret damage.",
+              ja: "銃器（対人ダメージ+50%＆防具削り強化）およびロケットランチャー（対人ダメージ2.50倍＆防具破壊力強化）を調整。防具着用プレイヤーを一撃死させることなく、的確な射撃や数発の直撃ロケットで確実にキルを狙えるようになりました。建築物レイドやタレット火力は従来通りです。"
+            }
+          },
+          {
+            tag: { es: "HitReg / Desync", en: "HitReg / Desync", ja: "命中判定改善" },
+            title: {
+              es: "Compensación de Latencia y Mejora de Hit Registration (Jugadores y Dinos)",
+              en: "Server-Side Lag Compensation & Hit Registration Fix (Players & Dinos)",
+              ja: "サーバー側ラグ補正＆ヒット判定改善（プレイヤー＆恐竜対応）"
+            },
+            detail: {
+              es: "Nuevo motor de compensación de latencia en ZRegulator para disparos hitscan (Longneck, Franco, Escopeta, Rifle) y proyectiles (Arco Compuesto, Ballesta, Dardos/Flechas Tranq, Boleadoras, Cohetes) tanto contra jugadores como contra dinos en movimiento, con validación estricta anti-wallhack (línea de visión real), tope de rebobinado (220 ms) y cono de mira del servidor.",
+              en: "Added a server-side lag-compensation engine in ZRegulator for hitscan firearms (Longneck, Fab Sniper, Shotgun, Rifle) and projectiles (Compound Bow, Crossbow, Tranq Arrows/Darts, Bolas, Rockets) against both moving players and dinos, backed by strict anti-wallhack Line-of-Sight raycasts, a 220ms rewind cap, and server view-cone validation.",
+              ja: "ZRegulatorにサーバー側ラグ補正エンジンを導入。ヒットスキャン銃器（ライフル・スナイパー・ショットガン等）および弾道系（コンパウンドボウ・クロスボウ・麻酔矢・ボーラ・ロケット）の対プレイヤー＆対恐竜の命中判定を改善。厳格な射線チェック（壁抜き防止）・最大220ms補正上限・視点角検証で不正利用も完全に防止します。"
+            }
+          },
+          {
+            tag: { es: "Retroceso", en: "Recoil", ja: "反動軽減" },
+            title: {
+              es: "Reducción de Retroceso (Recoil) y Dispersión en Armas Cómodas",
+              en: "Reduced Weapon Recoil & Firing Spread",
+              ja: "主要銃器の反動（リコイル）＆拡散軽減"
+            },
+            detail: {
+              es: "El Rifle de Asalto, Rifle Francotirador Fabricado, Pistola Fabricada, Escopeta Pump y Pistola Simple ahora tienen menor dispersión en ráfagas y control de retroceso real al equiparlas (sin requerir mod de cliente), haciendo el combate a pie mucho más cómodo y disfrutable.",
+              en: "Assault Rifle, Fabricated Sniper, Fabricated Pistol, Pump Shotgun, and Simple Pistol now feature reduced burst spread and real recoil control while equipped (no client mod required), making on-foot gunplay much smoother and more enjoyable.",
+              ja: "アサルトライフル・セミオートスナイパー・ファブリケートピストル・ポンプアクションショットガン・ピストルの射撃拡散と反動を軽減（クライアントMOD不要）。地上戦の撃ち合いが格段に快適になりました。"
+            }
+          }
+        ]
+      },
+      {
+        category: "events",
+        tone: "gold",
+        title: {
+          es: "Mejoras y Correcciones del Coliseo (ZColosseum)",
+          en: "Colosseum Upgrades & Fixes (ZColosseum)",
+          ja: "コロシアム改善＆不具合修正（ZColosseum）"
+        },
+        items: [
+          {
+            tag: { es: "Nuevo 2v2", en: "New 2v2", ja: "新モード2v2" },
+            title: {
+              es: "Nuevo Modo 2v2 (Armas y Dinos) + Monturas Corregidas y Cámara Primitiva",
+              en: "New 2v2 Mode (Weapons & Dinos) + Fixed Saddles & Primitive Camera",
+              ja: "2v2モード（武器＆恐竜）新設＋サドル修正＆プリミティブカメラ"
+            },
+            detail: {
+              es: "Ya puedes abrir duelos 2v2 (/duelo 2v2 y /duelo dinos2v2 con 1 dino pesado + 1 ágil por equipo). Además corregimos las monturas de Deinonychus y Ravager para que siempre aparezcan equipadas y cambiamos el Dron Tek de las gradas por una Cámara Primitiva de fotografías.",
+              en: "You can now start 2v2 duels (/duel 2v2 and /duel dinos2v2 with 1 heavy + 1 agile dino per team). We also fixed Deinonychus and Ravager saddles so every dino spawns properly saddled, and replaced the Tek Scout Drone in the stands with a Primitive Photo Camera.",
+              ja: "2v2決闘（/duel 2v2 および大型1体＋機動型1体の /duel dinos2v2）に対応！さらにデイノニクス＆ラベジャーのサドル不具合を修正し、観戦席での配布アイテムをテックドローンからプリミティブカメラへ変更しました。"
+            },
+            cmd: "/duelo 2v2"
+          },
+          {
+            tag: { es: "Clima y Kits", en: "Climate & Kits", ja: "気候＆無限キット" },
+            title: {
+              es: "Clima Neutro, Limpieza de Debuffs, Munición Infinita y Armas Irrompibles",
+              en: "Neutral Climate, Debuff Purge, Infinite Ammo & Unbreakable Duel Weapons",
+              ja: "気候無効化・デバフ浄化・無限弾薬＆武器破損防止"
+            },
+            detail: {
+              es: "Dentro del Coliseo el clima ahora es neutro (cero daño ni sed/hambre por calor o frío extremo), se purgan automáticamente huesos rotos y debuffs fuera de pelea, y cada duelo inicia al 100 % de vida, estamina, comida y agua. En duelos de armas, boleadoras, cohetes, munición y consumibles del kit son infinitos y las armas no se rompen durante el combate (con consumo cero cuando la arena está vacía).",
+              en: "Inside the Colosseum climate is now neutral (zero extreme heat/cold damage or accelerated drain), broken bones and residual debuffs are purged automatically, and every duel starts at 100% HP, Stamina, Food, and Water. In weapon duels, bolas, rockets, ammo, and kit consumables stay infinite and weapons stay unbreakable (zero-overhead when the arena is empty).",
+              ja: "コロシアム内は常時気候ニュートラル（猛暑・極寒ダメージや水分消耗なし）になり、骨折やデバフを自動浄化＆全ステータス100%で試合開始。武器戦ではボーラ・ロケット・弾薬・回復が無限＆武器耐久が減らない仕様へ進化しました（無人時は処理ゼロの軽量設計）。"
+            }
+          },
+          {
+            tag: { es: "Balance Dinos", en: "Dino Balance", ja: "恐竜バランス" },
+            title: {
+              es: "Control de Daño PvP de Dinos (Fin al One-Shot del Rinoceronte)",
+              en: "Arena Dino PvP Damage Cap (No More Woolly Rhino One-Shots)",
+              ja: "アリーナ恐竜ダメージ上限（サイのワンパン修正）"
+            },
+            detail: {
+              es: "Los ataques cargados de dinos en la Arena (como el cuernazo del Woolly Rhino) ahora tienen un tope equilibrado por impacto (28 % de vida máx. contra dinos y 35 % contra jugadores): siguen premiando cargar el golpe con mucho daño, pero nunca matan de un solo toque.",
+              en: "Charged dino attacks in the Arena (like the Woolly Rhino horn) are now capped per hit (28% max HP vs dinos, 35% vs players): charging still hits hard and feels rewarding, without ever one-shotting.",
+              ja: "アリーナ内の恐竜のチャージ攻撃（ケブカサイの突進など）に1撃上限（対恐竜28%・対プレイヤー35%）を導入。チャージ攻撃の爽快な大ダメージは残しつつ、一撃死を防ぎます。"
+            }
+          },
+          {
+            tag: { es: "Igualdad Total", en: "Equal Stats", ja: "完全平等ステ" },
+            title: {
+              es: "Normalización Total de Stats de Jugadores en la Arena (750 HP)",
+              en: "Full Player Stat Normalization Inside the Arena (750 HP)",
+              ja: "アリーナ内の全プレイヤーステータス完全統一（HP750）"
+            },
+            detail: {
+              es: "Al entrar a combatir en el Coliseo, todos los jugadores reciben exactamente los mismos atributos (750 Vida, 300 Estamina, 130 % Velocidad, 130 % Melee, 40 Fortaleza, 1,000 Peso y 200 Torpor máx.) para que gane la habilidad y no el nivel del personaje. Los 750 HP están calibrados con el nuevo balance para combates rápidos y emocionantes (2–5 impactos según arma, sin 1-shots). Al salir se restauran tus stats reales al 100 %.",
+              en: "Upon entering a Colosseum match, all players receive identical stats (750 HP, 300 Stamina, 130% Speed, 130% Melee, 40 Fortitude, 1,000 Weight, and 200 max Torpor) so pure skill decides every fight. 750 HP is tuned to the new PvP balance for fast, punchy duels (2–5 clean hits depending on weapon, zero one-shots). Your real stats are 100% restored on exit.",
+              ja: "コロシアム対戦時は全プレイヤーのステータスを完全統一（HP750・スタミナ300・移動速度130%・近接130%・忍耐力40・重量1000・気絶上限200）。キャラ育成差をなくし純粋な腕前勝負を実現しつつ、新PvPバランスに合わせてテンポ良く決着する設計です（終了時に元のステータスへ100%復元）。"
+            }
+          }
+        ]
+      },
+      {
+        category: "events",
+        tone: "purple",
+        title: {
+          es: "Valhalla 100 % Terrestre + Anti-Campeo y Mega Recompensas de Puntos",
+          en: "100% Ground-Combat Valhalla + Anti-Camping & Mega Point Rewards",
+          ja: "ヴァルハラ完全地上戦化＋放置対策＆ポイント報酬超大幅増額"
+        },
+        items: [
+          {
+            tag: { es: "Sin Tek ni Vuelo", en: "Ground Only", ja: "地上戦限定" },
+            title: {
+              es: "Trajes Tek Deshabilitados y Lista Blanca Estricta de Dinos Terrestres",
+              en: "Tek Suits Disabled & Strict Ground-Dino Whitelist",
+              ja: "テック装備禁止＆地上恐竜ホワイトリスト制"
+            },
+            detail: {
+              es: "Dentro del domo de Valhalla quedan prohibidos todos los Trajes Tek (se desequipan de vuelta a tu inventario al entrar y no se pueden equipar dentro) y TODOS los dinos voladores, planeadores o fuera de la lista terrestre permitida (incluso si se intentan sacar de Cryopod dentro).",
+              en: "Inside the Valhalla dome, all Tek Armor pieces are disabled (auto-unequipped safely back to inventory and blocked from equipping) and ALL flyers, gliders, and unlisted dinos are banned (even if deployed from Cryopods inside).",
+              ja: "ヴァルハラドーム内ではテック装備が全面禁止（自動でインベントリへ収納＆装備不可）となり、すべての飛行恐竜・滑空系・許可リスト外の恐竜も進入・クライオ展開不可となります。"
+            }
+          },
+          {
+            tag: { es: "Mega Puntos", en: "Mega Rewards", ja: "超増額報酬" },
+            title: {
+              es: "Recompensas de Puntos Multiplicadas + Combate Activo Obligatorio y Caza GPS",
+              en: "Massively Boosted Point Rewards + Active Combat Requirement & Streak Bounty GPS",
+              ja: "ポイント報酬超増額＋戦闘参加必須ルール＆連勝GPS賞金首"
+            },
+            detail: {
+              es: "Escalamos los premios de Valhalla a lo grande para que ningún jugador se lo quiera perder: 15,000 pts base por Kill PvP (30,000 en Fase 2 y 45,000 en Fase 4) + bono del 8 % de la riqueza del rival abatido (hasta +25,000 pts extra, SIN restar puntos al jugador que muere), +15,000 pts por cortar racha (con caza GPS en racha 3+), 2,500–5,000 pts/min por combate activo (requiere acción en los últimos 90 s), 4,000 pts por Altar c/30 s, 50,000 pts por derrotar al Guardián y 120,000 / 75,000 / 50,000 pts al Podio (#1–#3).",
+              en: "We scaled Valhalla payouts sky-high so nobody can afford to miss it: 15,000 base pts per PvP Kill (30,000 in Phase 2 & 45,000 in Phase 4) + an 8% bonus of the slain rival's point wealth (up to +25,000 extra pts, WITHOUT deducting any points from the dying player), +15,000 pts Shutdown bounty (with GPS alert at 3+ streak), 2,500–5,000 pts/min for active combat (requires action within 90s), 4,000 pts per Altar/30s, 50,000 pts for slaying the Guardian, and 120,000 / 75,000 / 50,000 pts for the Podium (#1–#3).",
+              ja: "ヴァルハラ報酬を最大級にスケールアップ！PvPキル基本15,000pt（フェーズ2は30,000pt、フェーズ4は45,000pt）＋倒した相手の所持ポイント8%相当のボーナス（最大+25,000pt・死亡側のポイント減少なし）、連勝阻止+15,000pt（3連勝以上でGPS公開）、戦闘参加必須の毎分2,500〜5,000pt、祭壇4,000pt/30秒、ボス撃破50,000pt、表彰台120,000 / 75,000 / 50,000pt！"
+            },
+            cmd: "/valhalla"
+          }
+        ]
+      },
+      {
+        category: "economy",
+        tone: "cyan",
+        title: {
+          es: "Balance de Raideos y Economía Renovada (ZShop, ZBaseQoL, ZRegulator)",
+          en: "Raid Balance & Economy Overhaul (ZShop, ZBaseQoL, ZRegulator)",
+          ja: "レイドバランス＆経済システム刷新（ZShop・ZBaseQoL・ZRegulator）"
+        },
+        items: [
+          {
+            tag: { es: "Anti-Spam /fill", en: "Anti-Spam /fill", ja: "/fill制限" },
+            title: {
+              es: "Bloqueo de /fill por 30 Minutos Renovables en Raideo y 3 Minutos en PvP",
+              en: "/fill Blocked for 30 Renewable Minutes Under Raid & 3 Minutes in PvP",
+              ja: "レイド被弾時30分更新制＆PvP時3分間の/fillロック"
+            },
+            detail: {
+              es: "Ahora /fill, /llenar y /torretas quedan bloqueados durante 30 minutos renovables cada vez que una estructura o dino de tu tribu recibe daño enemigo en raideo, y 3 minutos al entrar en combate PvP (además del bloqueo por enemigo cercano). Durante un asedio real, recargar torretas vuelve a ser manual.",
+              en: "/fill and /turrets are now locked for 30 renewable minutes whenever any tribe structure or dino takes enemy raid damage, plus 3 minutes on personal PvP combat (in addition to enemy proximity blocking). During a real siege, turret refilling is manual again.",
+              ja: "レイド中にトライブの建築物や恐竜が敵からダメージを受けると30分間（被弾ごとにリセット）、PvP戦闘時は3分間、/fill・/turretsがロックされます。攻城戦中のタレット補充は手動勝負になります。"
+            }
+          },
+          {
+            tag: { es: "Stacks y Fuel", en: "Stacks & Fuel", ja: "スタック＆燃料" },
+            title: {
+              es: "Control de Spam de Estructuras + Consumo de Combustible Vanilla (1.0x)",
+              en: "Structure Spam Stack Control + Vanilla Fuel Consumption (1.0x)",
+              ja: "建築スパム防止スタック調整＆燃料消費1.0倍（標準化）"
+            },
+            detail: {
+              es: "Reducimos los stacks de estructuras de Metal/Tek (cimientos, paredes, techos, pilares y puertas a 25; torretas, marcos Dino/Behemoth, bóvedas y generadores a 5) y recursos base de construcción a 2,500 para frenar el spam instantáneo en defensa sin afectar la comodidad del farmeo x15. Además, el consumo de combustible vuelve al valor estándar 1.0x.",
+              en: "Lowered Metal/Tek structure stacks (foundations, walls, ceilings, pillars & doors to 25; turrets, Dino/Behemoth gates, vaults & generators to 5) and core building resources to 2,500 to curb instant defense spam while keeping x15 farming smooth. Fuel consumption is also restored to standard 1.0x.",
+              ja: "防衛時の建築スパムを防ぐため、金属/テック建築スタックを25、タレット・ゲート・金庫・発電機を5、主要建築素材を2,500に調整（x15採集の快適さは維持）。燃料消費速度も標準の1.0倍に戻しました。"
+            }
+          },
+          {
+            tag: { es: "Demoledores", en: "Siege Dinos", ja: "攻城恐竜強化" },
+            title: {
+              es: "Buff Equilibrado Contra Estructuras: Mek, Arthropleura y Demoledores",
+              en: "Balanced Structure-Damage Buff: Mek, Arthropleura & Siege Dinos",
+              ja: "対建築物ダメージ強化：MEK・アースロプレウラ等"
+            },
+            detail: {
+              es: "Eliminamos el nerf del 50 % que arrastraba la Arthropleura y añadimos multiplicadores exclusivos contra estructuras enemigas en ZRegulator: Mek 1.85x, Arthropleura 1.65x, Magmasaur 1.50x, Exo-Mek 1.50x y Golem de Roca 1.40x. Limpiar spam de cimientos ahora es ágil sin tocar el tanqueo contra torretas ni el daño PvP.",
+              en: "Removed the legacy 50% nerf on Arthropleura and added dedicated enemy-structure damage multipliers in ZRegulator: Mek 1.85x, Arthropleura 1.65x, Magmasaur 1.50x, Exo-Mek 1.50x, and Rock Elemental 1.40x. Clearing foundation spam is now fast without altering turret soaking or PvP damage.",
+              ja: "アースロプレウラの旧50%弱体化を撤廃し、ZRegulatorに対敵建築物専用倍率を導入（MEK 1.85倍・アースロ1.65倍・マグマサウルス1.50倍・エクソMEK 1.50倍・ロックエレメンタル1.40倍）。タレットタンク性能や対人火力は維持したまま、土台処理が快適になります。"
+            }
+          },
+          {
+            tag: { es: "Economía ZShop", en: "ZShop Economy", ja: "ショップ経済刷新" },
+            title: {
+              es: "Nueva Economía Sin Caps + Polímero Duro Premium + Maewing Nvl 150 en Tienda",
+              en: "Rebalanced Cap-Free Economy + Premium Hard Polymer + Maewing Lvl 150 Added",
+              ja: "上限なし新経済バランス＋ポリマー高価買取＆メイウィングLv150追加"
+            },
+            detail: {
+              es: "Eliminamos los materiales básicos de construcción (M4–M10) de la tienda para acabar con el spam comprado y alineamos todos los precios a la economía real sin caps ni trabas. El Polímero Duro (R8) ahora paga 3,000 pts por cada 200 uds (15,000 pts por 1,000), los Artefactos suben a 3,000–5,000 pts, los puntos pasivos suben a 350–600 c/15 min, todos los Kits (/kit 1–4) ahora se recargan automáticamente cada 20 minutos hasta 2 usos gratis y añadimos al Maewing Nodriza Nvl 150 (D19) por 15,000 pts.",
+              en: "Removed basic building materials (M4–M10) from the shop to stop bought raid-spam and re-aligned all shop & sell prices to a cap-free, chill progression economy. Hard Polymer (R8) now pays 3,000 pts per 200 (15,000 pts per 1,000), Artifacts pay 3,000–5,000 pts, passive points rise to 350–600 per 15m, all Kits (/kit 1–4) now auto-recharge every 20 minutes up to 2 free uses, and Maewing Lvl 150 (D19) is now available for 15,000 pts.",
+              ja: "ショップから基本建築素材（M4〜M10）を削除し、全価格を上限なしの快適な新経済へ最適化。ハードポリマー（R8）の買取を200個＝3,000pt（1,000個で15,000pt）へ大幅強化、アーティファクトも3,000〜5,000ptへ増額。さらに全キット（/kit 1〜4）が20分ごとに最大2回分まで自動チャージされるようになり、要望の多かったメイウィングLv150（D19）を15,000ptで追加しました。"
+            },
+            cmd: "/buy D19"
+          },
+          {
+            tag: { es: "UX Minimalista", en: "Minimal UX", ja: "超シンプル操作" },
+            title: {
+              es: "Rediseño Total de Comandos: Menú /m, Tienda /s 1..4, Venta /v en 1 Clic y Coliseo Unificado /a",
+              en: "Complete Command UX Overhaul: /m Quick Menu, /s 1..4 Shop, 1-Step /v Auto-Sell & Unified /a Colosseum",
+              ja: "コマンドUX全面刷新：/m短縮メニュー・/s 1〜4ショップ・/v一括売却・/aコロシアム統合"
+            },
+            detail: {
+              es: "Rediseñamos todos los comandos para que sean ultra-rápidos e intuitivos (conservando 100 % los comandos viejos y /yes /no): /m abre un menú limpio de 6 líneas con todos los esenciales (/s 1..4 tienda por página fija, /b <num o nombre> compra directa, /v vende TODO tu inventario en 1 línea, /k kits, /p puntos, /ml maxear dino, /c curar, /mk mercado, /mis misiones, /e entregar, /r radar, /d mis dinos GPS, /f llenar torretas) y /a unifica todo el Coliseo en un solo comando inteligente (TP, unirse, abrir duelo, retar y apostar).",
+              en: "Rebuilt all player commands to be ultra-clean and effortless (keeping 100% legacy compatibility and /yes /no prompts): /m opens a clean 6-line quick menu with every essential (/s 1..4 fixed-category shop pages, /b <num or name> instant buy, /v 1-step auto-sell all inventory, /k kits, /p points, /ml max dino, /c heal, /mk market, /mis missions, /e deliver, /r radar, /d my dinos GPS, /f fill turrets), and /a unifies the entire Colosseum into one smart command (TP, auto-join, open duel, challenge & bet).",
+              ja: "全プレイヤーコマンドを直感的な短縮体系へ刷新（旧コマンド＆/yes /noは100%維持）：/m で主要機能6行メニューを表示（/s 1〜4固定カテゴリ店・/b 番号/名前購入・/v インベントリ一括売却・/k キット・/p ポイント・/ml 恐竜LvMAX・/c 回復・/mk 市場・/mis ミッション・/e 納品・/r レーダー・/d 恐竜GPS・/f タレット補充）、さらに /a 1つでコロシアム全操作を統合しました。"
+            },
+            cmd: "/m"
+          },
+          {
+            tag: { es: "Tienda Limpia", en: "Clean Shop", ja: "ショップ厳選" },
+            title: {
+              es: "Tienda 100 % Exclusiva/PvP + Spawns de Giga, Carcha y Golem Tameable + Nerf PvP al Shadowmane",
+              en: "100% Exclusive/PvP Shop + Giga, Carcha & Tameable Golem Spawns + Shadowmane PvP Nerf",
+              ja: "ショップ限定品厳選＋ギガ/カルカロ/ゴーレム湧き改善＋シャドウメインPvP弱体化"
+            },
+            detail: {
+              es: "Simplificamos la tienda a 44 artículos 100 % exclusivos de otros DLCs, equipamiento PvP y dependencias obligatorias de tameo/crianza (Veneno Nameless, Ámbar Gris, Cristal Primigenio, Cestas de Pesca, Madera Fúngica y Gemas/Gas Aberration), retirando todos los dinos e ítems que ya se consiguen en Ragnarok y eliminando al Astrodelphis. A cambio, reorganizamos los spawns del mapa (cada dino DLC en una sola zona bien definida, Ice/Crystal Wyverns sin sobrepoblación, Giga/Carcha/Golem tameable reforzados y Dino Wipe automático cada 4 h), subimos el nivel máximo base del personaje a 130 con TODOS los engramas Tek/DLC desbloqueados, renovamos los premios de Valhalla (sin Desmodus ni Astrodelphis; entran Fenrir y Astrocetus Nvl 450 + Maewing Mítico) y aplicamos un nerf equilibrado al Shadowmane (-35 % de daño solo en PvP).",
+              en: "Trimmed the shop down to 44 clean items: exclusively cross-DLC dinos, PvP gear, and required taming/raising dependencies (Nameless Venom, Ambergris, Primal Crystal, Fish Baskets, Fungal Wood, Aberration Gems/Gas), removing everything farmable/tameable in Ragnarok and dropping Astrodelphis. In return, we reorganized map spawns (one dedicated zone per DLC dino, trimmed Ice/Crystal Wyvern overpopulation, boosted Giga/Carcha/tameable Golem, and 4h auto wild dino wipes), raised the base character level cap to 130 with ALL Tek/DLC engrams unlocked, refreshed Valhalla dino prizes (removed Desmodus & Astrodelphis; added Fenrir & Astrocetus Lvl 450 + Mythic Maewing), and applied a balanced PvP-only Shadowmane nerf (-35% PvP damage).",
+              ja: "ショップを他DLC限定恐竜・PvP装備・必須素材のみの全44品目へ厳選（アストロデルフィス撤去）。マップ湧きを再編し（各DLC恐竜を1エリア集約・アイス/クリスタルワイバーン過密解消・ギガ/カルカロ/ゴーレム改善・4時間ごと自動ワイプ）、キャラクターの基本最大レベルを130へ引き上げて全テック/DLCエングラムを解放！さらにヴァルハラ報酬からデスモダス＆アストロデルフィスを撤去し、フェンリル＆アストロセタスLv450＋神話メイウィングを追加、シャドウメインはPvP限定ダメージ-35%へ調整しました。"
+            }
+          },
+          {
+            tag: { es: "Colores 1:1", en: "1:1 Colors", ja: "染色1:1同期" },
+            title: {
+              es: "Paleta de Colores de Dinos (/color) 100 % Sincronizada entre la Web y el Servidor",
+              en: "Dino Paint Palette (/color) 100% Synced Between Website & Server",
+              ja: "恐竜カラーパレット（/color）をWebとサーバー間で100%完全同期"
+            },
+            detail: {
+              es: "Corregimos los 100 IDs de color (1–100) en la paleta web extrayéndolos directamente de los archivos oficiales del juego (ColorDefinitions), eliminando el desfase que pintaba colores erróneos (como #82 BlackSands en lugar de #68 DeepPink). Además, /color en ZMarket ahora persiste y replica el color al instante y muestra en pantalla el nombre oficial del color aplicado.",
+              en: "Rebuilt all 100 dino color IDs (1–100) on the website directly from the server's official game data (ColorDefinitions), fixing mismatched swatches (such as #82 BlackSands showing as pink instead of #68 DeepPink). /color in ZMarket now also persists and replicates the paint immediately and displays the official color name applied.",
+              ja: "Webの恐竜カラーパレット全100色（ID 1〜100）をサーバー実データ（ColorDefinitions）と1:1完全同期し、ピンク選択時に黒（#82 BlackSands）になる等のズレを解消（本物のDeepPinkは#68）。さらにZMarketの /color で即時同期・永続化と適用カラー名の表示に対応しました。"
+            },
+            cmd: "/color 0 68"
+          },
+          {
+            tag: { es: "Eventos & Cajas", en: "Events & Crates", ja: "イベント＆宝箱刷新" },
+            title: {
+              es: "Reestructuración Total de Eventos: Cajas Misteriosas (/cj), Reliquia Maldita, Zonas Calientes (/z), 3 Bóvedas +10k y Baja Directa PvP",
+              en: "Full Event Overhaul: Mystery Crates (/cj), Cursed Relic, Hot Zones (/z), 10k Vaults & Direct PvP Kills",
+              ja: "イベント全面刷新：ミステリークレート(/cj)・呪いの遺物・ホットゾーン(/z)・3大金庫強化＆直接PvP報酬"
+            },
+            detail: {
+              es: "Eliminamos los eventos obsoletos (Miniboss, King of the Hill y Racha de Kills) para dar paso a un ciclo 100 % activo y adictivo: (1) Nuevo sistema de Cajas Misteriosas (/cj abrir) en 4 rarezas (Común, Rara, Épica y Legendaria) con puntos, Elemento equilibrado (15–30 hasta 150–200 en Legendaria), planos PvP/Tek, estructuras Tek, Mek/Skiff y dinos reproducibles; (2) Nuevo evento PvP Reliquia Maldita (El Portador): sobrevive 10 min sin TP mientras se anuncia tu GPS cada 30 s — si alguien te mata, roba la reliquia y el reloj se reinicia desde cero — premio masivo de 30,000 pts + 2 Legendarias + 2 Épicas + 150 Elemento; (3) 3 Bóvedas mejoradas con +10,000 pts, 2 Cajas Misteriosas (25 % upgrade a Legendaria), 40–75 Elemento y 2 planos PvP top; (4) Dinos de Élite renovados con 10 dinos top PvP 100 % tameables y reproducibles (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thyla y Rex), dejando en la tienda solo Titanes y dinos exclusivos no tameables; (5) Zonas Calientes rotativas cada 45 min (/z) con +400 pts por actividad y Cajas; (6) Baja Directa PvP (+1,500 pts + 35 % Caja desde la 1.ª baja con enfriamiento de 10 min por víctima); (7) Optimización anti-congelamiento al spawnear eventos (pre-carga gradual de assets, spawn escalonado de Bóvedas y escritura asíncrona); y todos los participantes activos de Valhalla ahora reciben 2 Cajas Legendarias + 1 Épica por igual.",
+              en: "Removed obsolete events (Mini-Boss, KOTH, and Kill Streaks) in favor of an addictive PvP-driven loop: (1) New Mystery Crates (/cj open) across 4 rarities (Common, Rare, Epic, Legendary) dropping points, balanced Element (15–30 up to 150–200 in Legendary), PvP/Tek blueprints, Tek structures, Mek/Skiff jackpots, and breedable dinos; (2) New PvP Event Cursed Relic (The Carrier): survive 10 full minutes with teleports blocked while your GPS broadcasts every 30s — if killed, the killer steals it and the timer resets from zero — rewarding 30,000 pts + 2 Legendary + 2 Epic Crates + 150 Element; (3) Upgraded 3 Supply Vaults granting +10,000 pts, 2 Mystery Crates (25% Legendary upgrade), 40–75 Element, and 2 high-tier PvP blueprints; (4) Elite Wild Dinos trimmed to 10 top PvP breedable/tameable dinos (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thyla, Rex), leaving only Titans and non-tameable exclusives in the shop; (5) Rotating Hot Zones every 45m (/z) awarding +400 active pts and Crate drops; (6) Direct PvP Kill rewards (+1,500 pts + 35% Crate chance from kill #1 with a strict 10-min per-victim cooldown); (7) Anti-freeze event spawn optimization (gradual blueprint pre-warm, staggered Vault spawns, and async disk I/O); plus all active Valhalla participants now equally earn 2 Legendary + 1 Epic Mystery Crates.",
+              ja: "不人気イベント（ミニボス・KOTH・連続キル）を廃止し、PvPと周回が熱い新サイクルへ刷新：(1) 4レア度のミステリークレート（/cj open）導入（ポイント・適正エレメント最大150〜200・PvP/Tek設計図・Mek/Skiff・繁殖可能恐竜）；(2) 新PvPイベント『呪いの遺物』：TP不可＆30秒ごとGPS公開で10分間生存（倒されると強奪されタイマー0からリセット）、達成で30,000pt＋レジェンダリー2箱＋エピック2箱＋エレメント150；(3) 3大金庫を+10,000pt＋クレート2箱＋エレメント40〜75へ大幅強化；(4) エリート恐竜をPvP主力10種（繁殖可能）へ厳選し、ショップはタイタンと限定種のみへ整理；(5) 45分ごとに回転するホットゾーン（/z）で活動ボーナス＆箱ドロップ；(6) 初回キルから即+1,500pt＆35%クレートの直接PvP報酬（同一対象10分CD）；(7) イベント湧き時のフリーズ対策（事前キャッシュ・段階スポーン・非同期I/O）；さらにヴァルハラ参加者全員へ均等にレジェンダリー2箱＋エピック1箱を付与！"
+            },
+            cmd: "/cj"
+          },
+          {
+            tag: { es: "Establo Valhalla", en: "Valhalla Stable", ja: "ヴァルハラ厩舎" },
+            title: {
+              es: "Nuevo Establo Rápido de Valhalla (7 Slots): /vg, /vt y /vb sin Cryopods ni Cryo Sickness",
+              en: "New Valhalla Fast Battle Stable (7 Slots): /vg, /vt & /vb with Zero Cryo Sickness",
+              ja: "ヴァルハラ高速バトル厩舎（7枠）新設：/vg・/vt・/vb でクライオ不要の即出撃"
+            },
+            detail: {
+              es: "Eliminamos la fricción de volver a base tras morir en Valhalla: monta tus dinos terrestres permitidos en base y vincúlalos con /vg 1 a /vg 7. Durante Valhalla, desde la Zona Segura PvE de preparación escribe /vt para traer al instante a tus pies tu siguiente dino vivo (o /vt 1..7 y /vt ver), sin usar Cryopods ni esperar Cryo Sickness. Al terminar o en el intermedio, escribe /vb para devolver tus dinos vivos a su lugar exacto en base.",
+              en: "Removed the downtime of running back to base after dying in Valhalla: ride your allowed ground dinos at base and link them with /vg 1 to /vg 7. Inside the Valhalla Prep SafeZone, type /vt to instantly summon your next live dino next to you (or /vt 1..7 and /vt list) with zero Cryopods or Cryo Sickness. Type /vb afterward to safely return your live dinos back to their original base spots.",
+              ja: "ヴァルハラでの死亡後に拠点へ戻る手間を解消！拠点で許可恐竜に騎乗して /vg 1〜7 で最大7枠まで登録しておけば、ヴァルハラ安全地帯から /vt だけで次の生存恐竜を即座に呼び出せます（クライオポッド・クライオ酔い不要）。終了後は /vb で元の拠点位置へ安全に帰還可能です。"
+            },
+            cmd: "/vt"
+          },
+          {
+            tag: { es: "Dinos Clásicos", en: "Classic Dinos", ja: "クラシック恐竜強化" },
+            title: {
+              es: "Rebalanceo Integral de 39 Dinos Clásicos y DLC + Spawns en Ragnarok + Lista Completa de 42 Dinos de Valhalla",
+              en: "Full Rebalance of 39 Classic & DLC Dinos + Ragnarok Spawns + Complete 42-Dino Valhalla Whitelist",
+              ja: "クラシック＆DLC恐竜39種総合強化＋ラグナロク湧き追加＋ヴァルハラ許可42種完全リスト"
+            },
+            detail: {
+              es: "Revivimos 39 especies clásicas y de DLC domesticadas en todo el mapa y en Valhalla (excluyendo soakers como Stego y Trike, voladores, Tek y Shadowmane) con calibración individual de Daño solo en PvP (sin tocar estructuras ni PvE), Vida, Estamina y Velocidad (incluyendo buff extra al Thorny Dragon y tope anti-one-shot del 65 % HP al Woolly Rhino). Dinos DLC salvajes en Ragnarok: Ferox (Nieve), Velonasaur (Dunas), Dinopithecus (Secuoyas), Andrewsarchus y Ravager (Montañas), Bloodstalker y Karkinos (Pantano) y Roll Rat (Cañón Central); en la tienda (/s) ahora tienes Deinonychus Nvl 450 reproducible, Basilisk, 100x Blood Packs y 20x Miel de Abeja. Lista completa de 42 dinos permitidos en Valhalla — Movilidad/Desmonte: Kaprosuchus, Thylacoleo, Megaloceros, Terror Bird, Raptor, Sabertooth, Procoptodon, Gallimimus, Deinonychus, Ravager, Bloodstalker, Iguanodon y Microraptor; Artillería/Veneno/Torpor: Chalicotherium, Arthropluera, Basilisk, Thorny Dragon, Beelzebufo, Velonasaur, Dinopithecus, Equus y Megalania; Comandantes/Luchadores/Emboscada: Yutyrannus, Allosaurus, Megalosaurus, Therizinosaurus, Woolly Rhino, Dire Bear, Carnotaurus, Baryonyx, Spinosaurus, Direwolf, Ferox, Andrewsarchus, Roll Rat, Karkinos, Mantis, Purlovia y Sarcosuchus; Apoyo clásico: Rex, Daeodon y Megatherium.",
+              en: "Revived 39 tamed classic & DLC species server-wide and inside Valhalla (excluding soakers like Stego & Trike, flyers, Tek, and Shadowmane) with individual tuning for PvP-only Damage (structures and PvE untouched), Health, Stamina, and Speed (including an extra boost for Thorny Dragon and a 65% max-HP anti-one-shot cap on Woolly Rhino). Wild DLC spawns on Ragnarok: Ferox (Snow), Velonasaur (Dunes), Dinopithecus (Redwoods), Andrewsarchus & Ravager (Mountains), Bloodstalker & Karkinos (Swamp), and Roll Rat (Central Canyon); the shop (/s) now stocks breedable Lvl 450 Deinonychus, Basilisk, 100x Blood Packs, and 20x Giant Bee Honey. Complete 42-dino Valhalla whitelist — Mobility/Dismount: Kaprosuchus, Thylacoleo, Megaloceros, Terror Bird, Raptor, Sabertooth, Procoptodon, Gallimimus, Deinonychus, Ravager, Bloodstalker, Iguanodon & Microraptor; Artillery/Venom/Torpor: Chalicotherium, Arthropluera, Basilisk, Thorny Dragon, Beelzebufo, Velonasaur, Dinopithecus, Equus & Megalania; Commanders/Brawlers/Ambush: Yutyrannus, Allosaurus, Megalosaurus, Therizinosaurus, Woolly Rhino, Dire Bear, Carnotaurus, Baryonyx, Spinosaurus, Direwolf, Ferox, Andrewsarchus, Roll Rat, Karkinos, Mantis, Purlovia & Sarcosuchus; Classic Support: Rex, Daeodon & Megatherium.",
+              ja: "マップ全体＆ヴァルハラでクラシック＆DLC恐竜39種（テイム済み限定・建築/PvE影響なし・タンク/飛行/テック/シャドウメイン除外）のPvP火力・HP・スタミナ・速度を個別強化（ソーニードラゴン特別強化・サイ1撃65%上限）。ラグナロク野生湧き：フェロクス(雪山)、ヴェロナサウルス(砂丘)、ディノピテクス(レッドウッド)、アンドリューサルクス＆ラベジャー(山岳)、ブラッドストーカー＆カルキノス(沼地)、ロールラット(中央渓谷)。ショップ(/s)に繁殖可能デイノニクスLv450・バジリスク・血液パック100個・ハチミツ20個を追加。ヴァルハラ許可42種を完全公開！"
+            }
+          },
+          {
+            tag: { es: "Kit Valhalla", en: "Valhalla Kit", ja: "ヴァルハラ装備" },
+            title: {
+              es: "Entrega Automática de Equipo Ascendant Fijo y Consumibles PvP en Valhalla (Al Entrar y Cada 2 Min)",
+              en: "Automatic Fixed-Stat Ascendant Gear & PvP Consumables in Valhalla (On Entry & Every 2 Min)",
+              ja: "ヴァルハラ自動装備配布（固定値アセンダント防具・武器＆PvP消費アイテムを入場時＆2分毎）"
+            },
+            detail: {
+              es: "Ahora cada vez que entres o regreses a Valhalla —y automáticamente cada 2 minutos mientras permanezcas en el evento— recibirás sin necesidad de traer nada: 2 sets completos de Flak Ascendant con estadísticas fijas equilibradas (260 de armadura y 420 de durabilidad por pieza, cero RNG roto), Arco Compuesto (245 %), Francotirador Fabricado (235 %), Escopeta Pump (230 %), Rifle Tek (220 % + 5 Elemento), Arpón con 6 Redes, toda su munición, 30 Medical Brews, 15 Energy Brews, 5 Cervezas y sopas PvP clásicas (Battle Tartare, Enduro Stew, Focal Chili, Calien Soup, Fria Curry, Lazarus Chowder y Lesser Antidote). Todos son ítems normales (cero planos) y si sobrevives y escapas te quedas con todo.",
+              en: "Every time you enter or re-enter Valhalla—and automatically every 2 minutes while active in the event—you now receive a full combat loadout with zero prep required: 2 complete Ascendant Flak sets with fixed balanced stats (260 armor and 420 durability per piece, zero broken RNG), Compound Bow (245%), Fabricated Sniper (235%), Pump Shotgun (230%), Tek Rifle (220% + 5 Element), Harpoon Launcher with 6 Net Projectiles, full ammo, 30 Medical Brews, 15 Energy Brews, 5 Beer Jars, and classic PvP soups (Battle Tartare, Enduro Stew, Focal Chili, Calien Soup, Fria Curry, Lazarus Chowder, and Lesser Antidote). Strictly normal items (zero blueprints) and you keep everything if you survive and escape.",
+              ja: "ヴァルハラ入場時・再入場時および2分ごとに、準備不要で完全PvPキットを自動支給：固定値アセンダントフラック2セット（防具260・耐久420でRNG暴走なし）、コンパウンドボウ（245%）、セミオートスナイパー（235%）、ポンプショットガン（230%）、テックライフル（220%＋エレメント5）、ハープーン＆ネット弾6発、各種弾薬、回復/スタミナ薬、ビール＆定番PvPスープ全種。すべて通常アイテム（設計図なし）で、生還すればそのまま持ち帰り可能！"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.2",
     version: "v2.2",
     date: "2026-12-05",
-    latest: true,
+    latest: false,
     badge: {
       es: "ESTRENO ESTE SABADO",
       en: "LAUNCHING THIS SATURDAY",

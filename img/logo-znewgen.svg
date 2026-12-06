@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="obBody" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2636"/>
+      <stop offset="50%" stop-color="#0D1118"/>
+      <stop offset="100%" stop-color="#07090D"/>
+    </linearGradient>
+    <linearGradient id="obRim" x1="64" y1="6" x2="64" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7EE8FA"/>
+      <stop offset="45%" stop-color="#38D9F5"/>
+      <stop offset="100%" stop-color="#D4AF6A"/>
+    </linearGradient>
+    <linearGradient id="tekCore" x1="34" y1="34" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8F5FF"/>
+      <stop offset="45%" stop-color="#38D9F5"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="beamLine" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38D9F5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38D9F5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38D9F5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="tekGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Hexagonal ARK Obelisk Crystal -->
+  <polygon points="64,6 106,36 106,92 64,122 22,92 22,36" fill="url(#obBody)" stroke="url(#obRim)" stroke-width="2.4"/>
+
+  <!-- Inner Faceted Bevel -->
+  <polygon points="64,14 98,39 98,89 64,114 30,89 30,39" fill="none" stroke="#38D9F5" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- Subtle Vertical Obelisk Energy Axis -->
+  <line x1="64" y1="14" x2="64" y2="114" stroke="url(#beamLine)" stroke-width="1.4"/>
+
+  <!-- Side Floating Obelisk Shards -->
+  <polygon points="10,56 18,48 18,80 10,72" fill="#141B27" stroke="#38D9F5" stroke-opacity="0.55" stroke-width="1.2"/>
+  <polygon points="118,56 110,48 110,80 118,72" fill="#141B27" stroke="#38D9F5" stroke-opacity="0.55" stroke-width="1.2"/>
+
+  <!-- Apex & Base Diamond Nodes -->
+  <polygon points="64,18 68,24 64,30 60,24" fill="#38D9F5" opacity="0.85"/>
+  <polygon points="64,98 68,104 64,110 60,104" fill="#D4AF6A" opacity="0.9"/>
+
+  <!-- Sharp Minimalist Z Emblem -->
+  <path d="M40,42 H88 L82,52 H58 L88,86 H40 L46,76 H70 L40,42 Z" fill="url(#tekCore)" filter="url(#tekGlow)"/>
+  <path d="M40,42 H88 L54,76 H88" fill="none" stroke="#E0F9FF" stroke-opacity="0.55" stroke-width="1.1"/>
+</svg>

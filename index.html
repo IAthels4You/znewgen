@@ -4,34 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Z NEW GEN · Ragnarok PvP x15 [3Man]</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-znewgen.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0a0d;
-      --bg-soft: #131118;
-      --card: rgba(21, 19, 27, 0.92);
-      --border: rgba(230, 185, 106, 0.16);
-      --border-hi: rgba(230, 185, 106, 0.42);
-      --text: #f4eee4;
-      --text-soft: #ded6ca;
-      --muted: #a69c8e;
-      --gold: #e6b96a;
-      --gold-bright: #f7d694;
-      --gold-bg: rgba(230, 185, 106, 0.12);
-      --emerald: #4fd1a5;
-      --emerald-bg: rgba(79, 209, 165, 0.12);
-      --sky: #70c6f5;
-      --sky-bg: rgba(112, 198, 245, 0.12);
-      --lavender: #c996fa;
-      --lavender-bg: rgba(201, 150, 250, 0.12);
-      --amber: #e6825e;
-      --amber-bg: rgba(230, 130, 94, 0.12);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
-      --display: "Cinzel", "Noto Sans JP", Georgia, serif;
-      --sans: "Plus Jakarta Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
-      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --bg: #07080B;
+      --bg-elev: #0D1016;
+      --surface: #11151E;
+      --surface-hi: #171C28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F2F4F8;
+      --text-soft: #C6CEDD;
+      --muted: #8490A5;
+
+      --tek: #38D9F5;
+      --tek-deep: #0284C7;
+      --tek-bg: rgba(56, 217, 245, 0.10);
+      --tek-border: rgba(56, 217, 245, 0.30);
+
+      --blood: #F43F5E;
+      --blood-deep: #BE123C;
+      --blood-bg: rgba(244, 63, 94, 0.10);
+      --blood-border: rgba(244, 63, 94, 0.32);
+
+      --relic: #D4AF6A;
+      --relic-bg: rgba(212, 175, 106, 0.10);
+      --relic-border: rgba(212, 175, 106, 0.30);
+
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.10);
+      --emerald-border: rgba(52, 211, 153, 0.30);
+
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --radius: 16px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,121 +51,113 @@
       font-family: var(--sans);
       color: var(--text);
       background:
-        radial-gradient(960px 540px at 10% 8%, rgba(230, 185, 106, 0.08), transparent 65%),
-        radial-gradient(820px 520px at 90% 35%, rgba(112, 198, 245, 0.06), transparent 65%),
+        radial-gradient(920px 520px at 14% 0%, rgba(56, 217, 245, 0.06), transparent 62%),
+        radial-gradient(780px 500px at 88% 22%, rgba(244, 63, 94, 0.05), transparent 60%),
         var(--bg);
-      line-height: 1.65;
+      line-height: 1.68;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* TOPBAR */
+    a { color: inherit; }
+
+    /* TOP NAVIGATION */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(11, 10, 13, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      z-index: 80;
+      background: rgba(7, 8, 11, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
       gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(56, 217, 245, 0.28));
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: var(--display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       flex-wrap: wrap;
     }
-    .logo {
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+    .nav-link.accent {
+      color: var(--tek);
+      background: var(--tek-bg);
+      border-color: var(--tek-border);
+    }
+    .nav-link.accent:hover {
+      background: rgba(56, 217, 245, 0.18);
+    }
+
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: 0.12em;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-bright), #a97327);
-      color: #0b0a0d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 6px 18px rgba(230, 185, 106, 0.34);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-soft);
-      font-family: var(--sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.16s ease;
-    }
-    .ico {
-      width: 15px;
-      height: 15px;
       flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
     }
-    .card-head-ico {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .ico-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--gold-bg);
-      border: 1px solid rgba(230, 185, 106, 0.32);
-      color: var(--gold-bright);
-    }
-    .nav-btn:hover, .nav-btn.active {
-      color: var(--gold-bright);
-      background: var(--gold-bg);
-      border-color: rgba(230, 185, 106, 0.3);
-    }
-    .nav-btn.ext {
-      color: var(--emerald);
-      background: var(--emerald-bg);
-      border-color: rgba(79, 209, 165, 0.3);
-    }
-    .nav-btn.ext:hover { background: rgba(79, 209, 165, 0.2); }
     .lang-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
@@ -162,336 +165,680 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .lang-btn.active {
-      background: var(--gold);
-      color: #0b0a0d;
+      background: var(--tek);
+      color: #05070B;
+    }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    /* LAYOUT */
-    .wrap {
-      max-width: 1140px;
+    /* CONTAINER & SECTIONS */
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 36px 24px 96px;
     }
     .section {
-      margin-top: 44px;
-      scroll-margin-top: 84px;
+      margin-top: 88px;
+      scroll-margin-top: 90px;
     }
-    .section-head {
+    .section-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 28px;
     }
     .eyebrow {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    h1, h2, h3 { font-family: var(--display); letter-spacing: 0.03em; }
-    h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); color: var(--text); }
-    .sub-lead { color: var(--muted); font-size: 0.95rem; max-width: 680px; }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      border: 1px solid var(--border-hi);
-      border-radius: 22px;
-      padding: clamp(26px, 4vw, 44px);
-      background:
-        linear-gradient(125deg, rgba(16, 14, 21, 0.94) 38%, rgba(16, 14, 21, 0.65) 100%),
-        url("img/hero-ragnarok.svg") center/cover no-repeat;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 13px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--tek);
+      margin-bottom: 8px;
+    }
+    .eyebrow.blood { color: var(--blood); }
+    .eyebrow.relic { color: var(--relic); }
+    .eyebrow.emerald { color: var(--emerald); }
+    .eyebrow-bar {
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      display: inline-block;
+    }
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-top: 8px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-copy {
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-emblem-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero-emblem-row img {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 0 16px rgba(56, 217, 245, 0.34));
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: rgba(230, 185, 106, 0.14);
-      border: 1px solid rgba(230, 185, 106, 0.36);
-      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tek);
+      background: var(--tek-bg);
+      border: 1px solid var(--tek-border);
     }
     .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      margin-bottom: 12px;
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+      color: var(--text);
     }
     .hero p {
       color: var(--text-soft);
-      font-size: clamp(0.95rem, 1.5vw, 1.06rem);
-      max-width: 660px;
-      margin-bottom: 22px;
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+      max-width: 520px;
     }
     .cta-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 28px;
     }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-bright), #c48d36);
-      color: #0b0a0d;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(230, 185, 106, 0.28);
-      transition: transform 0.15s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-bright); }
-
-    /* GRIDS & CARDS */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
-    }
-    .card.highlight {
-      border-color: var(--border-hi);
-      background: linear-gradient(160deg, rgba(230, 185, 106, 0.09), rgba(21, 19, 27, 0.95));
-    }
-    .step-num {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--gold-bg);
-      border: 1px solid rgba(230, 185, 106, 0.4);
-      color: var(--gold-bright);
-      font-weight: 800;
-      font-size: 0.86rem;
-      margin-bottom: 10px;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: var(--sans);
     }
-    .card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 8px;
+    .btn-tek {
+      background: var(--tek);
+      color: #05070B;
+      box-shadow: 0 10px 28px rgba(56, 217, 245, 0.22);
+    }
+    .btn-tek:hover {
+      background: #67E5FA;
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--tek-border);
+      background: var(--tek-bg);
+      color: var(--tek);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
       color: var(--text);
     }
-    .card p, .card li {
+    .metric-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 360px;
+      background: #090A0F;
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+    }
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-art-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 24px 18px;
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0.86) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* SHOWCASE ART BANNER (PROTAGONISMO REAL PARA SVGs) */
+    .art-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #090B10;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 6.2;
+      min-height: 220px;
+    }
+    .art-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .art-stage-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 24px 16px;
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0.88) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .art-stage-title {
+      font-family: var(--display);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--text);
+      letter-spacing: 0.06em;
+    }
+    .art-stage-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      letter-spacing: 0.06em;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+    .card-tek { border-color: var(--tek-border); }
+    .card-blood { border-color: var(--blood-border); }
+    .card-relic { border-color: var(--relic-border); }
+
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tek);
+      margin-bottom: 8px;
+    }
+    .card-kicker.blood { color: var(--blood); }
+    .card-kicker.relic { color: var(--relic); }
+    .card-kicker.emerald { color: var(--emerald); }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .card p {
       color: var(--text-soft);
       font-size: 0.9rem;
     }
-    .card ul {
+    .clean-list {
       list-style: none;
       display: grid;
-      gap: 7px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 12px;
     }
-    .card li::before {
-      content: "• ";
-      color: var(--gold);
-      font-weight: 700;
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
     }
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1.5px;
+      background: var(--tek);
+    }
+    .clean-list.blood li::before { background: var(--blood); }
+    .clean-list.relic li::before { background: var(--relic); }
+    .clean-list.emerald li::before { background: var(--emerald); }
 
-    /* PILLS & COPY CHIPS */
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    /* CALLOUT BOX */
+    .callout {
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--blood-border);
+      background: var(--blood-bg);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 18px;
+    }
+    .callout.tek {
+      border-color: var(--tek-border);
+      background: var(--tek-bg);
+    }
+    .callout-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--blood);
+    }
+    .callout.tek .callout-icon { color: var(--tek); }
+    .callout-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: var(--text);
+      margin-bottom: 4px;
     }
-    .pill-gold { background: var(--gold-bg); color: var(--gold-bright); }
-    .pill-emerald { background: var(--emerald-bg); color: var(--emerald); }
-    .pill-sky { background: var(--sky-bg); color: var(--sky); }
-    .pill-lavender { background: var(--lavender-bg); color: var(--lavender); }
-    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .callout p {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
 
-    .cmd-chip {
-      display: inline-flex;
+    /* COMMANDS CODEX */
+    .toolbar {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
       gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--tek-bg);
+      border-color: var(--tek-border);
+      color: var(--tek);
+    }
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      padding: 9px 14px 9px 36px;
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-box input:focus { border-color: var(--tek-border); }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+    }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cmd-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease;
+    }
+    .cmd-row:hover { border-color: var(--tek-border); }
+    .cmd-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cmd-code {
       font-family: var(--mono);
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 9px;
-      background: rgba(230, 185, 106, 0.12);
-      border: 1px solid rgba(230, 185, 106, 0.34);
-      color: var(--gold-bright);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      color: var(--tek);
+      word-break: break-word;
     }
-    .cmd-chip:hover { background: rgba(230, 185, 106, 0.24); }
-    .cmd-chip.copied {
-      background: var(--emerald-bg);
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-
-    .yesno-banner {
-      margin-top: 18px;
-      border-radius: 16px;
-      padding: 20px 22px;
-      border: 1px solid rgba(79, 209, 165, 0.38);
-      background: linear-gradient(135deg, rgba(79, 209, 165, 0.12), rgba(20, 19, 27, 0.94));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .yesno-banner h3 { color: var(--emerald); font-size: 1.08rem; margin-bottom: 4px; }
-    .yesno-banner p { color: var(--text-soft); font-size: 0.92rem; max-width: 720px; }
-
-    /* COLLAPSIBLES (PROGRESSIVE DISCLOSURE) */
-    details.drawer {
-      margin-top: 14px;
-      background: rgba(19, 17, 24, 0.82);
+    .cmd-cat {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+      white-space: nowrap;
     }
-    details.drawer[open] { border-color: var(--border-hi); }
-    details.drawer summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 15px 18px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: var(--gold-bright);
+    .cmd-desc {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .cmd-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-    details.drawer summary::-webkit-details-marker { display: none; }
-    details.drawer summary::after {
-      content: "+";
-      font-family: var(--mono);
-      font-size: 1.15rem;
-      color: var(--gold);
-    }
-    details.drawer[open] summary::after { content: "−"; }
-    .drawer-body {
-      padding: 4px 18px 18px;
+      padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
+    .cmd-alias {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--tek-border);
+      color: var(--tek);
+      background: var(--tek-bg);
+    }
+    .copy-btn.copied {
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+      background: var(--emerald-bg);
+    }
 
-    /* COMMAND SEARCH */
-    .search-box {
-      width: 100%;
-      padding: 10px 14px;
-      margin: 12px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(11, 10, 13, 0.9);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 0.9rem;
-    }
-    .search-box:focus { outline: none; border-color: var(--gold); }
-    .cmd-list {
+    /* VALHALLA TIMELINE */
+    .timeline {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px;
+      gap: 14px;
+      margin-top: 24px;
     }
-    .cmd-row {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 11px;
-      padding: 11px 13px;
+    .phase-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--tek);
+    }
+    .phase-card.blood::before { background: var(--blood); }
+    .phase-card.relic::before { background: var(--relic); }
+    .phase-card.emerald::before { background: var(--emerald); }
+
+    .phase-meta {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      border-right: 1px solid var(--border);
+      padding-right: 16px;
     }
-    .cmd-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .cmd-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .cmd-desc { font-size: 0.85rem; color: var(--text-soft); }
-
-    /* ARK WIKI DINO COLOR PALETTE */
-    .color-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 12px 0 10px;
-    }
-    .color-pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .color-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-soft);
-      font-size: 0.78rem;
+    .phase-step {
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tek);
     }
-    .color-pill:hover { border-color: var(--gold); color: var(--text); }
-    .color-pill.active {
-      background: var(--gold-bg);
-      border-color: var(--gold);
-      color: var(--gold-bright);
+    .phase-card.blood .phase-step { color: var(--blood); }
+    .phase-card.relic .phase-step { color: var(--relic); }
+    .phase-card.emerald .phase-step { color: var(--emerald); }
+    .phase-time {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .phase-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .phase-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .phase-body p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .phase-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      color: #FECDD3;
+    }
+    .phase-note.tek {
+      background: var(--tek-bg);
+      border-color: var(--tek-border);
+      color: #CFFAFE;
+    }
+
+    /* WARSCORE TABLE */
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ws-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ws-pts {
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--relic);
+    }
+    .ws-lbl {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* COLOR PALETTE */
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .region-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .region-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .region-pill.active {
+      background: var(--tek);
+      border-color: var(--tek);
+      color: #05070B;
     }
     .color-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-      max-height: 440px;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 9px;
+      margin-top: 16px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -501,804 +848,897 @@
       gap: 10px;
       padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
       cursor: pointer;
       text-align: left;
-      color: var(--text);
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease;
     }
-    .color-card:hover {
-      border-color: var(--gold);
-      background: rgba(230, 185, 106, 0.08);
-      transform: translateY(-1px);
-    }
-    .color-card.copied {
-      border-color: var(--emerald);
-      background: var(--emerald-bg);
-    }
+    .color-card:hover { border-color: var(--tek-border); }
+    .color-card.copied { border-color: var(--emerald-border); background: var(--emerald-bg); }
     .color-swatch {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
       flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
     }
-    .color-meta { min-width: 0; }
+    .color-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
     .color-id {
       font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      display: block;
+      font-size: 0.69rem;
+      color: var(--tek);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .color-name {
-      font-size: 0.75rem;
+      font-size: 0.79rem;
       color: var(--text-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: block;
     }
 
-    /* ARTWORK BANNERS */
-    .art-banner {
-      position: relative;
+    /* PATCH NOTES EMBEDDED */
+    .patch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-hi);
-      margin-bottom: 18px;
-      min-height: 170px;
+      padding: 26px;
+    }
+    .patch-head {
       display: flex;
-      align-items: flex-end;
-      padding: 22px 24px;
-      background-size: cover;
-      background-position: center;
-      box-shadow: var(--shadow);
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-    .art-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, rgba(11, 10, 13, 0.92) 28%, rgba(11, 10, 13, 0.45) 100%);
+    .patch-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tek);
+      background: var(--tek-bg);
+      border: 1px solid var(--tek-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
     }
-    .art-banner-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
+    .patch-group {
+      margin-top: 22px;
     }
-    .art-banner h3 {
-      font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+    .patch-group-title {
+      font-family: var(--display);
+      font-size: 0.98rem;
+      color: var(--relic);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .patch-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .patch-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .patch-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tek);
+      margin-bottom: 6px;
+    }
+    .patch-item h4 {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--text);
       margin-bottom: 6px;
     }
-    .art-banner p {
+    .patch-item p {
+      font-size: 0.85rem;
       color: var(--text-soft);
-      font-size: 0.9rem;
-    }
-    .phase-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .phase-pill {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(230, 185, 106, 0.22);
-      border-radius: 11px;
-      padding: 10px 12px;
-    }
-    .phase-pill strong {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--gold-bright);
-      margin-bottom: 3px;
-    }
-    .phase-pill span {
-      font-size: 0.82rem;
-      color: var(--text-soft);
-      line-height: 1.45;
-      display: block;
+      line-height: 1.55;
     }
 
     /* FOOTER */
-    footer {
-      margin-top: 56px;
-      padding-top: 22px;
+    .footer {
+      margin-top: 96px;
+      padding-top: 28px;
       border-top: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      color: var(--muted);
       font-size: 0.84rem;
+      color: var(--muted);
     }
-    footer a { color: var(--gold-bright); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-soft);
+    }
+    .footer-links a:hover { color: var(--tek); }
 
-    @media (max-width: 680px) {
-      .topbar-inner { padding: 10px 14px; }
-      .nav-links { width: 100%; justify-content: flex-start; }
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { border-left: none; border-top: 1px solid var(--border); min-height: 260px; }
+      .grid-3, .grid-4, .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phase-card { grid-template-columns: 1fr; gap: 12px; }
+      .phase-meta { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 10px; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; }
+      .art-stage { aspect-ratio: 16 / 8; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 12px 16px; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 16px;
+        right: 16px;
+        background: var(--bg-elev);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow);
+      }
+      .nav.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .container { padding: 22px 16px 72px; }
+      .section { margin-top: 64px; }
+      .grid-2, .grid-3, .grid-4, .cmd-grid, .patch-items, .ws-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#inicio" class="logo">
-        <span class="logo-mark">Z</span>
-        <span>Z NEW GEN</span>
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="img/logo-znewgen.svg" alt="Z New Gen Emblem" />
+        <span class="brand-text">
+          <span class="brand-name">Z NEW GEN</span>
+          <span class="brand-sub">RAGNAROK PVP x15 · 3MAN</span>
+        </span>
       </a>
-      <nav class="nav-links" id="topNav"></nav>
-      <div class="lang-switch">
-        <button type="button" class="lang-btn" id="btnES" onclick="setLang('es')">ES</button>
-        <button type="button" class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btnJA" onclick="setLang('ja')">日本語</button>
+
+      <nav class="nav" id="mainNav"></nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" onclick="toggleMobileNav()">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap" id="app"></main>
+  <main class="container" id="top"></main>
 
   <script src="ark_colors_data.js"></script>
+  <script src="patch_notes_data.js"></script>
   <script>
-    const DATA = {
+    const ICONS = {
+      copy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      search: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+      ext: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      alert: '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      shield: '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+    };
+
+    const CONTENT = {
       es: {
-        pageTitle: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
         nav: [
-          { href: "#inicio", label: "Inicio" },
-          { href: "#tienda", label: "Tienda" },
-          { href: "#coliseo", label: "Coliseo y Eventos" },
-          { href: "#reglas", label: "Reglas" },
           { href: "#comandos", label: "Comandos" },
-          { href: "tienda.html?lang=es", label: "Catálogo", icon: "cart", ext: true },
-          { href: "parches.html?lang=es", label: "Parches", icon: "notes", ext: true }
+          { href: "#valhalla", label: "Valhalla" },
+          { href: "#coliseo", label: "Coliseo" },
+          { href: "#mercado", label: "Z-Market" },
+          { href: "#mundo", label: "Ragnarok" },
+          { href: "#parches", label: "Parches" },
+          { href: "tienda.html?lang=es", label: "Catálogo", accent: true }
         ],
         hero: {
-          badge: "Ragnarok PvP x15 · Tribus 3Man · 100% Vanilla · Sin Admin Abuse",
-          title: "Entra, juega y disfruta sin memorizar comandos",
-          sub: "PvP competitivo justo [3Man] sin alianzas, protección de 72 horas para nuevos, tienda visual de 1 clic, Coliseo con 7 modos y eventos diarios. Casi todo se resuelve respondiendo /yes o /no.",
-          btnPlay: "Conectarme al Servidor",
-          btnShop: "Abrir Tienda Visual (96 ítems)",
-          btnDiscord: "Discord Oficial"
+          pill: "ARK PRE-AQUATICA · 100 % VANILLA SIN MODS",
+          title: "Códice Oficial de Z New Gen",
+          desc: "Servidor PvP x15 para tribus de hasta 3 jugadores en Ragnarok. Combate equilibrado, comandos minimalistas, Valhalla terrestre por fases, Coliseo competitivo con stats igualados y economía limpia sin descargas externas.",
+          btnPlay: "Conectar al Servidor",
+          btnShop: "Ver Catálogo de Tienda",
+          btnDiscord: "Unirse a Discord",
+          captionLeft: "OBELISCO DE RAGNAROK · Z NEW GEN",
+          captionRight: "SIN MODS · STEAM / EPIC PC",
+          metrics: [
+            { val: "x15", lbl: "Farm / Tameo" },
+            { val: "3Man", lbl: "Máx. Tribu" },
+            { val: "Nvl 130", lbl: "Nivel Base + Tek" },
+            { val: "4 h", lbl: "Wipe Dinos Salvajes" }
+          ]
         },
-        quick: {
-          eyebrow: "Tus primeros 5 minutos",
-          title: "Empieza en 3 pasos simples",
-          lead: "No necesitas aprenderte listas enormes. Solo sigue esto al entrar:",
-          steps: [
-            { num: "1", title: "Elige tu idioma", body: "Al conectarte por primera vez te aparecerá un aviso automático. Responde /yes para Inglés o /no para Español." },
-            { num: "2", title: "Saca tu kit gratis", body: "Escribe /kit y responde /yes para recibir tu kit inicial al instante. Además tienes 72h (3 días) de Protección de Novato." },
-            { num: "3", title: "Revisa tu ficha con /yo", body: "Un solo comando te muestra tus puntos, rango, kits listos y misiones activas en pantalla." }
+        cmdSec: {
+          eyebrow: "CÓDICE DE COMANDOS",
+          title: "Todos los Comandos del Servidor (Versión Simplificada)",
+          lead: "Todo lo importante está a 1 o 2 letras. Haz clic en cualquier botón de copia para pegar el comando directamente en el chat del juego. Todos los comandos clásicos y /yes /no siguen funcionando.",
+          searchPh: "Buscar comando o función (ej: /s, torretas, radar, arena, color)...",
+          copy: "Copiar",
+          copied: "Copiado",
+          empty: "No hay comandos que coincidan con tu búsqueda.",
+          cats: [
+            { id: "all", label: "Todos" },
+            { id: "core", label: "Esenciales" },
+            { id: "shop", label: "Tienda" },
+            { id: "market", label: "Z-Market" },
+            { id: "missions", label: "Misiones y Eventos" },
+            { id: "arena", label: "Coliseo" },
+            { id: "base", label: "Base y PvP" },
+            { id: "social", label: "Ranking y Audio" }
           ],
-          yesnoTitle: "La regla de oro: solo responde /yes o /no",
-          yesnoBody: "Cuando traigas un dino de misión a Z-Market, te inviten a un equipo, haya un duelo abierto en el Coliseo o tengas un kit listo, el servidor te preguntará en pantalla. Solo escribe /yes o /no."
-        },
-        masters: {
-          eyebrow: "Lo único que necesitas recordar",
-          title: "Los 4 comandos maestros",
-          lead: "Haz clic en cualquiera para copiarlo y pegarlo en el chat del juego.",
           items: [
-            { cmd: "/yo", pill: "Tu Perfil", tone: "gold", desc: "Ve tus puntos, rango, kits listos y misiones activas en una sola ficha." },
-            { cmd: "/kit", pill: "Kits Gratis", tone: "emerald", desc: "Reclama tu kit inicial y kits VIP disponibles en segundos con /yes." },
-            { cmd: "/shop", pill: "Tienda", tone: "sky", desc: "Compra dinos en cryo, monturas y recursos (o copia el ID en el Catálogo Web)." },
-            { cmd: "/arena", pill: "Coliseo", tone: "lavender", desc: "Teletranspórtate a las gradas del Coliseo y responde /yes para entrar a pelear." }
+            { cat: "core", catLbl: "Esenciales", cmd: "/m", copy: "/m", alias: "/menu · /ayuda · /info", desc: "Abre el menú central de 6 líneas con todos los comandos esenciales del servidor." },
+            { cat: "core", catLbl: "Esenciales", cmd: "/p", copy: "/p", alias: "/puntos · /yo · /me", desc: "Muestra tus puntos actuales, racha diaria, grupo y resumen rápido de tu perfil." },
+            { cat: "core", catLbl: "Esenciales", cmd: "/k", copy: "/k", alias: "/kit · /kits · /k 1..4", desc: "Lista y reclama tus kits gratuitos (se recargan automáticamente cada 20 min hasta 2 usos)." },
+            { cat: "core", catLbl: "Esenciales", cmd: "/ml", copy: "/ml", alias: "/maxlevel · /nivel", desc: "Sube al máximo de experiencia al dino que estás montando al instante." },
+            { cat: "core", catLbl: "Esenciales", cmd: "/d", copy: "/d", alias: "/misdinos · /mydinos", desc: "Muestra la lista y coordenadas GPS exactas de todos los dinos de tu tribu en el mapa." },
+            { cat: "core", catLbl: "Esenciales", cmd: "/es", copy: "/es", alias: "/en · /espanol · /english", desc: "Cambia el idioma de todos los mensajes, menús y alertas del servidor entre Español e Inglés." },
+
+            { cat: "shop", catLbl: "Tienda", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Abre la tienda paginada y ordenada A–Z: 1 Dinos DLC, 2 PvP/Combate, 3 Utilidad/QoL, 4 Tameo/Crianza." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/b 1", copy: "/b 1", alias: "/buy <num|ID|nombre> [cant]", desc: "Compra directa por número de lista, ID o nombre corto (sin cantidad asume x1)." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/v", copy: "/v", alias: "/sell · /vender", desc: "Vende de un solo golpe todos los ítems vendibles de tu inventario y devuelve el total ganado en 1 línea." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/vl 1", copy: "/vl 1", alias: "/ventas · /shopsell", desc: "Consulta la lista alfabética A–Z de todo lo que compra la tienda y cuántos puntos paga cada ítem." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/buscar cryo", copy: "/buscar cryo", alias: "/shopfind <texto>", desc: "Busca un artículo específico en la tienda por palabra clave." },
+            { cat: "shop", catLbl: "Tienda", cmd: "/pagar Jugador 500", copy: "/pagar ", alias: "/pay · /trade", desc: "Transfiere puntos de tu saldo directamente a otro jugador conectado." },
+
+            { cat: "market", catLbl: "Z-Market", cmd: "/mk", copy: "/mk", alias: "/mercado · /market", desc: "Teletransporte directo al santuario seguro Z-Market (sin pérdida de equipo, Teleporter sin fuel)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/c", copy: "/c", alias: "/curar · /heal", desc: "Cura al 100 % a tu personaje y al dino que estás montando dentro de Z-Market." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <región 0-5> <ID 1-100>", desc: "Pinta la región elegida del dino que montas dentro de Z-Market (150 pts; gratis para Top 3 Puntos)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/nombre MiDino", copy: "/nombre ", alias: "/rename <NuevoNombre>", desc: "Cambia el nombre de tu personaje dentro de Z-Market (3 a 18 caracteres)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/subasta", copy: "/subasta", alias: "/auction", desc: "Consulta el estado de la Subasta Especial activa (evento exclusivo abierto por Admin)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/pujar 15000", copy: "/pujar ", alias: "/bid Cantidad", desc: "Puja con tus puntos en la Subasta Especial activa (los puntos ganadores van al Banco Z-Market)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/slot", copy: "/slot", alias: "/subir", desc: "Juega a la máquina de puntos dentro del área recreativa de Z-Market." },
+
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/mis", copy: "/mis", alias: "/misiones · /missions", desc: "Abre tu menú interactivo de misiones PvE/PvP activas y objetivos disponibles." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/e", copy: "/e", alias: "/entregar · /completar", desc: "Entrega los materiales u objetivos de tu misión activa para cobrar tus puntos al instante." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/r", copy: "/r", alias: "/radar · /rastrear · /track", desc: "Activa el radar de objetivos, contratos PvP y recompensas activas en el mapa." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/recompensa", copy: "/recompensa", alias: "/bounty · /recompensas", desc: "Consulta las recompensas (bounties) activas por eliminar objetivos PvP." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/daily", copy: "/daily", alias: "Racha Diaria", desc: "Revisa tu racha diaria de puntos (acumulable y nunca se reinicia al llegar al Día 7)." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/ev", copy: "/ev", alias: "/evento · /event", desc: "Muestra el estado, ubicación GPS y tiempo restante del evento activo (3 Bóvedas, Dino Élite o Reliquia Maldita)." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/cj", copy: "/cj", alias: "/cj abrir · /cj c · /cj r · /cj e · /cj l", desc: "Muestra tus Cajas Misteriosas acumuladas y abre tu caja de mayor rareza o la rareza elegida." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/z", copy: "/z", alias: "/zona · /hotzone", desc: "Consulta la Zona Caliente rotativa activa (GPS y tiempo restante) para farmear con bono de puntos y Cajas." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/valhalla", copy: "/valhalla", alias: "/valhalla claim", desc: "Muestra el estado de Valhalla en vivo, tu WarScore y permite reclamar premios pendientes con /valhalla claim." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/vg 1", copy: "/vg 1", alias: "/vg 1..7 · Establo Valhalla", desc: "Vincula el dino terrestre que estás montando a uno de tus 7 slots del Establo Rápido de Valhalla." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/vt", copy: "/vt", alias: "/vt 1..7 · /vt ver", desc: "Invoca al instante a tus pies tu siguiente dino vivo del Establo dentro de la Zona Segura de Valhalla (cero Cryo Sickness)." },
+            { cat: "missions", catLbl: "Misiones y Eventos", cmd: "/vb", copy: "/vb", alias: "Devolver a Base", desc: "Devuelve todos tus dinos vivos invocados en Valhalla de vuelta a su posición original en tu base." },
+
+            { cat: "arena", catLbl: "Coliseo", cmd: "/a", copy: "/a", alias: "/arena · /coliseo · /unirse", desc: "Comando único inteligente: te lleva al Coliseo, te une automáticamente si hay duelo abierto o despliega el menú para crear uno." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/ranked", copy: "/ranked", alias: "/a ranked · /salirranked", desc: "Entra a la Cola Ranked 1v1 con matchmaking automático por ELO (rango progresivo para partidas rápidas)." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/a 1v1", copy: "/a 1v1", alias: "/duelo <1v1|2v2|3v3|dinos2v2|dinos3v3>", desc: "Abre directamente un duelo en la modalidad indicada sin pasos intermedios." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/retar Jugador", copy: "/retar ", alias: "/challenge <Jugador o Equipo>", desc: "Envía un reto directo de Coliseo a otro jugador o equipo (aceptan escribiendo /yes)." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/equipo", copy: "/equipo", alias: "/team", desc: "Crea o administra tu equipo con nombre para duelos 2v2, 3v3 y ranking semanal." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/apostar azul 500", copy: "/apostar azul 500", alias: "/bet <azul|verde> <pts>", desc: "Apuesta entre 100 y 10,000 puntos al equipo ganador desde las gradas del Coliseo." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/cola", copy: "/cola", alias: "/queue · /salirq", desc: "Consulta la cola actual de duelos del Coliseo o sal de la cola con /salirq." },
+            { cat: "arena", catLbl: "Coliseo", cmd: "/toparena", copy: "/toparena", alias: "/topcoliseo · /topcol", desc: "Muestra el ranking ELO de los mejores duelistas y equipos del Coliseo." },
+
+            { cat: "base", catLbl: "Base y PvP", cmd: "/base", copy: "/base", alias: "Menú de Base", desc: "Abre el asistente rápido de utilidades de base (torretas, munición y estaciones)." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/f", copy: "/f", alias: "/llenar · /fill", desc: "Reparte munición de tu inventario a todas tus torretas cercanas (bloqueado 30 min si tu base recibe daño de raid o 3 min en PvP)." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/torretas", copy: "/torretas", alias: "/turrets", desc: "Configura en masa el rango y objetivos de las torretas de tu base." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/balas", copy: "/balas", alias: "/craftarb", desc: "Fabrica munición de rifle avanzado de forma rápida desde los materiales de tu base." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/on", copy: "/on", alias: "/off · /encender · /apagar", desc: "Enciende o apaga todas las forjas, mesas químicas y generadores cercanos en un comando." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/spy", copy: "/spy", alias: "/catalejo", desc: "Alterna la visualización de estadísticas detalladas al apuntar a un dino." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/horario", copy: "/horario", alias: "/raidtime", desc: "Muestra el horario oficial de raideo y el estado actual de protección de estructuras." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/alerta", copy: "/alerta", alias: "/raidalert", desc: "Configura y prueba tus alertas de raid para saber al instante si atacan tu base." },
+            { cat: "base", catLbl: "Base y PvP", cmd: "/npp", copy: "/npp", alias: "/novato · /pvp", desc: "Consulta el tiempo restante de protección de novato o renuncia a ella voluntariamente con /pvp." },
+
+            { cat: "social", catLbl: "Ranking y Audio", cmd: "/yes", copy: "/yes", alias: "/no · /si · /1../9 · /0", desc: "Responde confirmaciones rápidas de retos, entregas y menús numéricos sin memorizar comandos." },
+            { cat: "social", catLbl: "Ranking y Audio", cmd: "/stats", copy: "/stats", alias: "/mystats", desc: "Consulta tus estadísticas PvP completas: bajas, muertes, racha y proporción K/D." },
+            { cat: "social", catLbl: "Ranking y Audio", cmd: "/topkills", copy: "/topkills", alias: "/toppoints", desc: "Muestra el Top global de bajas PvP o el Top global de puntos del servidor." },
+            { cat: "social", catLbl: "Ranking y Audio", cmd: "/sonido", copy: "/sonido", alias: "/sound · /musica", desc: "Activa o silencia las alertas sonoras y música de eventos del servidor." },
+            { cat: "social", catLbl: "Ranking y Audio", cmd: "/discord", copy: "/discord", alias: "/dc · /web", desc: "Muestra el enlace oficial de Discord y la página web del servidor en el chat." }
           ]
         },
-        economy: {
-          eyebrow: "Tienda y Puntos",
-          title: "Catálogo real al día y 4 formas fáciles de ganar puntos",
-          lead: "Todos los ítems, kits y ventas del catálogo web están 100% sincronizados con el servidor.",
-          bannerTitle: "Z-Market · Oasis Comercial Seguro",
-          bannerSub: "Zona segura libre de PvP para entregar misiones con /yes, vender recursos, pujar en subastas y curar o pintar tus dinos.",
-          ctaTitle: "Catálogo Visual de la Tienda",
-          ctaBody: "Explora los 96 ítems, 4 kits y 26 recursos de venta con filtros por categoría y botón de copiar comando en 1 clic.",
-          ctaBtn: "Ir al Catálogo de Tienda →",
-          waysTitle: "Cómo ganar puntos rápido",
-          ways: [
-            "Racha Diaria 100% automática: te paga sola al conectarte y NO se reinicia al Día 7 (sigues cobrando el máximo cada día que entras).",
-            "Tiempo jugado: ganas puntos automáticos cada 15 minutos online (bonos extra los fines de semana).",
-            "Misiones PvE en Z-Market: lleva el dino pedido al mercado y responde /yes para cobrar al instante (~30k pts/día).",
-            "Eventos, Bounties PvP y Coliseo: premios grandes por participar, cazar objetivos o quedar en el Top Semanal."
+        valhalla: {
+          eyebrow: "EVENTO PRINCIPAL DE CONQUISTA",
+          title: "Wiki Oficial de Valhalla",
+          lead: "El evento PvP terrestre más importante de Z New Gen. Se celebra los Miércoles (Planicie del Desierto), Sábados (Pantano de Valhalla) y Domingos (Planicie Helada) a las 19:00. Combate puro en tierra: sin Trajes Tek ni voladores, y con un sistema progresivo de 5 etapas.",
+          stageTitle: "ARENA DE VALHALLA · CONQUISTA TERRESTRE",
+          stageMeta: "MIÉRCOLES · SÁBADO · DOMINGO · 19:00 · 100 % TERRESTRE",
+          rulesTitle: "Reglas de Combate Terrestre",
+          rules: [
+            "Prohibidos todos los Trajes Tek, monturas voladoras, Shadowmane, dinos de soakeo (Stego, Trike), Giga, Carcha, Mek y Titanosaurio dentro del domo de Valhalla.",
+            "Kit PvP Ascendant automático al entrar/volver y cada 2 minutos: 2 sets Flak Ascendant fijos (260 armadura / 420 durabilidad), Arco Compuesto, Francotirador, Escopeta Pump, Rifle Tek (+5 Elemento), Arpón con 6 Redes, munición y 10 pociones/sopas PvP. Si sobrevives y escapas te quedas con todo.",
+            "Establo Rápido de Valhalla (7 Slots): monta tus dinos permitidos en base y guárdalos con /vg 1 a /vg 7. Al entrar a la Zona Segura de Valhalla escribe /vt (o /vt 1..7) para traer tu siguiente dino vivo al instante sin Cryopods ni Cryo Sickness, y usa /vb para devolverlos a tu base al terminar.",
+            "Sistema anti-campeo activo: debes mantener actividad de combate reciente (90 s) para cobrar puntos de zona; morir en batalla no te descuenta puntos."
           ],
-          moreSummary: "Ver actividades extra de Z-Market (Subastas, Demanda Caliente, Casino y Servicios de Dino)",
-          moreItems: [
-            { title: "Subastas de Dinos Élite", body: "Dinos de alto nivel salen a subasta global periódicamente. Puja con /pujar y reclama en Z-Market con /reclamar." },
-            { title: "Demanda Caliente 2x", body: "Cada cierto tiempo el mercado paga el doble por un recurso específico: escribe /dem en Z-Market y responde /yes." },
-            { title: "Servicios de Dino en Z-Market", body: "Cura tus dinos al instante (/curar), píntalos (/color) o cámbiales el nombre (/nombre) dentro de zona segura." },
-            { title: "Casino y Bounties PvP", body: "Juega Slots (/slot), Dados (/dados) o Riesgo (/riesgo) en Z-Market, o caza jugadores buscados con /bounty y /rastrear." }
+          rosterTitle: "Lista Completa de Dinos Permitidos en Valhalla (42 Especies Terrestres — 39 Rebalanceadas)",
+          rosterDesc: "Todas estas especies están habilitadas en Valhalla y calibradas en todo el mapa (Daño PvP, Vida, Velocidad y Estamina, solo domesticados). Dinos DLC salvajes en Ragnarok: Ferox (Nieve), Velonasaur (Dunas), Dinopithecus (Secuoyas), Andrewsarchus y Ravager (Montañas), Bloodstalker y Karkinos (Pantano), Roll Rat (Cañón Central); Deinonychus Nvl 450 reproducible, Basilisk, Blood Packs y Miel de Abeja disponibles en la tienda (/s).",
+          rosterGroups: [
+            { kicker: "MOVILIDAD Y DESMONTE (13)", tone: "tek", list: "Kaprosuchus · Thylacoleo · Megaloceros · Terror Bird · Raptor · Sabertooth · Procoptodon · Gallimimus · Deinonychus · Ravager · Bloodstalker · Iguanodon · Microraptor" },
+            { kicker: "ARTILLERÍA, VENENO Y TORPOR (9)", tone: "blood", list: "Chalicotherium · Arthropluera · Basilisk · Thorny Dragon · Beelzebufo · Velonasaur · Dinopithecus · Equus · Megalania" },
+            { kicker: "COMANDANTES, LUCHADORES Y EMBOSCADA (17)", tone: "relic", list: "Yutyrannus · Allosaurus · Megalosaurus · Therizinosaurus · Woolly Rhino (cap 65 %) · Dire Bear · Carnotaurus · Baryonyx · Spinosaurus · Direwolf · Ferox · Andrewsarchus · Roll Rat · Karkinos · Mantis · Purlovia · Sarcosuchus" },
+            { kicker: "APOYO Y PESADOS CLÁSICOS (3)", tone: "emerald", list: "Rex · Daeodon · Megatherium" }
+          ],
+          warscoreTitle: "Sistema de WarScore (Puntaje de Guerra)",
+          warscoreDesc: "El WarScore mide tu desempeño real desde el inicio del evento hasta el cierre de las fases de banderas/altares. Define al Campeón #1 (Cryopod de Dino Exclusivo Nvl 450 sin castrar —entre Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus o Rock Drake— más 120,000 pts) y el Podio Top 3 (75,000 pts al #2 y 50,000 pts al #3).",
+          wsItems: [
+            { pts: "+50 WS", lbl: "Último golpe al Guardián" },
+            { pts: "+40 WS", lbl: "Baja PvP en la arena" },
+            { pts: "+30 WS", lbl: "Top #1 daño al Guardián" },
+            { pts: "+20 WS", lbl: "Capturar un Altar Azul" },
+            { pts: "+15 WS", lbl: "Mantener control de Altar" },
+            { pts: "+10 WS", lbl: "Cada 10,000 daño al Jefe" },
+            { pts: "+5 WS", lbl: "Cada minuto activo en arena" },
+            { pts: "x1.35", lbl: "Bono Lobo Solitario (Solo)" }
+          ],
+          phases: [
+            {
+              tone: "relic",
+              step: "FASE 1 · EL GUARDIÁN",
+              time: "Hasta 20 min",
+              tag: "Jefe + PvP Activo",
+              title: "Combate contra el Guardián de Valhalla",
+              body: "Aparece el Guardián con vida escalada según los jugadores presentes mientras el PvP permanece activo en toda la arena. Cada 10,000 de daño al Jefe suma +10 WarScore. Al derrotarlo, el Top 3 de daño recibe 500 de Elemento cada uno (el #1 de daño suma un Chibi épico), todos los jugadores reciben curación al 100 % y +50,000 pts de victoria, y el WarScore sigue acumulándose hacia el Dino Campeón Nvl 450.",
+              note: "IMPORTANTE: Si el tiempo se agota y el Guardián no es derrotado, la Bóveda Suprema queda sellada permanentemente y NO se abrirá en la Fase 3.",
+              noteTone: "blood"
+            },
+            {
+              tone: "tek",
+              step: "FASE 2 · ALTARES AZULES",
+              time: "6 a 16 min",
+              tag: "Captura, Cura y Puntos",
+              title: "Conquista de los 3 Altares / Banderas",
+              body: "Se activan 3 Altares Azules (Norte, Suroeste y Sureste) con domos visibles de captura mientras aparecen Bestias Míticas Nvl 360. Al capturar un altar para tu tribu obtienes +20 WarScore; mientras lo mantienes controlado dentro de su zona, el altar cura progresivamente vida a tu personaje y montura (5 % cada 20 s) y entrega +4,000 pts extra cada 30 s más +15 WarScore constantes.",
+              note: "Defiende tu altar o disputa los enemigos: pelear dentro de un altar cuenta como actividad de combate continua.",
+              noteTone: "tek"
+            },
+            {
+              tone: "emerald",
+              step: "FASE 3 · LA BÓVEDA",
+              time: "Apertura Central",
+              tag: "Saqueo y Retirada",
+              title: "Apertura de la Bóveda Suprema",
+              body: "Si el Guardián fue derrotado en la Fase 1, la Bóveda Suprema del centro se desbloquea con Elemento, equipamiento Tek y planos de alto nivel. Es el momento decisivo para saquear el botín, proteger a tu equipo con tu dino terrestre y abrirte paso hacia la salida de la arena.",
+              note: null
+            },
+            {
+              tone: "relic",
+              step: "INTERMEDIO · EXTRACCIÓN",
+              time: "7 minutos exactos",
+              tag: "Regreso a Base",
+              title: "Ventana de 7 Minutos para Guardar tu Botín",
+              body: "Al finalizar el saqueo se abre un intermedio oficial de 7 minutos (420 s). Usa este tiempo para volver a tu base, guardar el Elemento, planos y premios ganados, reparar armaduras, curar tus dinos y reagruparte antes de que comience la ronda final.",
+              note: "Si tu inventario estaba lleno al ganar premios del evento, escribe /valhalla claim en base para reclamarlos sin perder nada.",
+              noteTone: "tek"
+            },
+            {
+              tone: "blood",
+              step: "FASE FINAL · LUNA DE SANGRE",
+              time: "16 minutos",
+              tag: "Puntos Disparados",
+              title: "Regreso a la Arena bajo la Luna de Sangre",
+              body: "Los sobrevivientes regresan a Valhalla para el clímax del evento. Las recompensas de puntos se disparan masivamente: 15,000 pts base por baja PvP (más bono de racha hasta +20,000 pts y robo de riqueza hasta +25,000 pts), 5,000 pts/min por control de zona, oleadas constantes de Drops Rojos (+5,000 pts y 5–10 Elemento c/u) y premios finales de Señor de la Sangre (+60,000 pts) y Kill Race (+40,000 pts).",
+              note: "El evento cierra coronando al Campeón de WarScore (Dino Nvl 450 + 120,000 pts), el Podio Top 3, premios de participación (+25,000 pts) y 2 Cajas Legendarias + 1 Caja Épica para TODOS los participantes activos por igual.",
+              noteTone: "blood"
+            }
           ]
         },
-        events: {
-          eyebrow: "Acción y Competencia",
-          title: "Coliseo de Duelos y Mega-Evento Valhalla",
-          lead: "Combate justo sin perder tus cosas, torneos semanales y el evento más épico de Ragnarok.",
-          bannerTitle: "Arena Valhalla · 1 Hora · 4 Fases · Sin Dinos Apex",
-          bannerSub: "Dinos permitidos: Rex, Spino, Wyvern, Reaper y menores (Peso <= 550 · NO Giga, Carcha ni Titanes). El servidor te guía en vivo al iniciar cada fase.",
-          valhallaPhases: [
-            { k: "Fase 1 · Guardián", v: "Derrota al Jefe: Top 3 daño gana +500 Elemento y todos +5,000 pts al caer." },
-            { k: "Fase 2 · 3 Altares", v: "Captura cúpulas azules (+300 pts c/30s) y suma WarScore x2 en PvP." },
-            { k: "Fase 3 · Bóveda", v: "Cúpula dorada abierta para extraer loot y premiar al Podio Top 3 WarScore." },
-            { k: "Fase 4 · Luna de Sangre", v: "PvP x3 + KillRace activo. Quien más mate gana Señor de la Sangre." }
-          ],
-          colosseum: {
-            pill: "Coliseo Oficial · 7 Modos",
-            title: "Pelea sin perder tu inventario ni salir de tu tribu",
-            body: "Entra a las gradas con /arena (requiere 60s fuera de combate PvP). Tu inventario, armadura y barra rápida se guardan de forma segura y se te devuelven completos al terminar, incluso si te desconectas.",
-            bullets: [
-              "7 modalidades: 1v1 y 3v3 Armas Primitivas Rotativas (Azul vs Verde + 1 Red por equipo), 1v1 y 3v3 Dinos Normalizados, FFA Armas, Bola Royale y Solo Garrote.",
-              "Equipos con nombre (/equipo) y cola justa: en 1v1 y 3v3 la espera baja automáticamente a 60 segundos al llenarse.",
-              "Apuestas de hasta 10,000 puntos (/apostar azul|verde) y premios de Top 1–3 cada semana."
-            ]
-          },
-          colGuideSummary: "Abrir Guía Detallada del Coliseo (Paso a Paso: 1v1, Equipos 3v3, Dinos, Apuestas y Comandos)",
-          colGuide: [
+        colosseum: {
+          eyebrow: "ARENA COMPETITIVA 100 % VANILLA",
+          title: "Wiki Oficial del Coliseo",
+          lead: "Duelos justos donde solo cuenta tu puntería y estrategia. Cero pérdida de inventario, clima completamente neutro, stats normalizados para todos y un único comando /a para entrar y combatir en segundos.",
+          stageTitle: "EL COLISEO · AZUL CONTRA VERDE",
+          stageMeta: "1v1 · 2v2 · 3v3 · ARMAS Y DINOS · STATS IGUALADOS 750 HP",
+          cards: [
             {
-              title: "1. Asistente paso a paso (/duelo) y Reto Directo (/retar)",
-              steps: [
-                { cmd: "/duelo", desc: "Abre el asistente interactivo en 3 pasos: eliges modalidad (/1–/4), Ranked o Casual (/1–/2) y si lo lanzas abierto al aire (/1) o contra un rival específico." },
-                { cmd: "/retar NombreJugador", desc: "Envía un reto 1v1 directo (o /retar NombreEquipo en 3v3). Tu rival solo escribe /yes y ambos entran automáticamente (Azul vs Verde)." },
-                { cmd: "/unirse", desc: "Si alguien lanzó un duelo abierto al aire, únete al instante (también puedes ir a las gradas con /arena). Armas ya cargadas y colocadas en teclas 1–0." }
+              kicker: "IGUALDAD TOTAL",
+              tone: "tek",
+              title: "Stats Normalizados y Clima Neutro",
+              items: [
+                "Al entrar a pelear todos reciben exactamente los mismos stats: 750 HP, 300 Estamina, 130 % Velocidad, 130 % Melee, 40 Fortaleza y 1,000 Peso.",
+                "Clima neutro permanente (cero daño por calor o frío extremo), limpieza de debuffs y vida al 100 % al iniciar.",
+                "Tu inventario, armadura y stats reales se guardan antes del duelo y se restauran al 100 % al salir."
               ]
             },
             {
-              title: "2. Cómo crear tu Equipo y pelear 3v3 contra otro equipo",
-              steps: [
-                { cmd: "/equipo crear MiEquipo", desc: "El líder crea el equipo permanente (máx. 3 jugadores)." },
-                { cmd: "/equipo invitar Jugador", desc: "Invita a tus compañeros: ellos solo responden /yes para unirse (o usa /equipo abrir para que cualquiera entre con /equipo unirse Nombre)." },
-                { cmd: "/duelo 3v3", desc: "El líder abre el duelo (o /duelo dinos3v3) y entra todo su equipo junto al lado Azul. El líder rival usa /unirse verde y entra su equipo completo." }
+              kicker: "MODALIDADES Y BALANCE",
+              tone: "emerald",
+              title: "Armas Infinitas y Dinos en Espejo",
+              items: [
+                "Modos clasificatorios y amistosos: 1v1, 2v2 y 3v3 de Armas (con munición, boleadoras, cohetes y curas infinitas y armas irrompibles).",
+                "Duelos de Dinos 2v2 y 3v3 en espejo (Equipo Azul vs Equipo Verde) con tope de daño por golpe (28 % vs dino / 35 % vs jugador) que elimina los 1-shots del Woolly Rhino.",
+                "Eventos especiales FFA: Armas, Bola Royale y Solo Garrote."
               ]
             },
             {
-              title: "3. Los 7 Modos disponibles (copia y pega)",
-              steps: [
-                { cmd: "/duelo 1v1", desc: "1v1 Armas Primitivas Rotativas (Escopeta, Franco, Longneck, Rifle, Arco Compuesto, Espada/Látigo + 1 Red)." },
-                { cmd: "/duelo 3v3", desc: "3v3 Armas Primitivas Rotativas (Equipo Azul vs Equipo Verde + 1 Red por equipo)." },
-                { cmd: "/duelo dinos1v1", desc: "1v1 con Dinos Normalizados en espejo (12 dinos rápidos: Therizino, Bear, Allo, Rhino, Carno, Thyla, Raptor, Saber, TerrorBird, Lobo, Deinonychus, Ravager)." },
-                { cmd: "/duelo dinos3v3", desc: "3v3 con 1 dino pesado rápido + 2 ágiles por lado (bajas de las gradas a montar tu color)." },
-                { cmd: "/duelo ffa", desc: "Evento Especial (Solo Admin · Sin Ranking): Todos contra todos con armas primitivas." },
-                { cmd: "/duelo bolas", desc: "Evento Especial (Solo Admin · Sin Ranking): Bola Royale FFA con velocidad extra." },
-                { cmd: "/duelo garrote", desc: "Evento Especial (Solo Admin · Sin Ranking): Solo Garrote FFA con velocidad extra." }
-              ]
-            },
-            {
-              title: "4. Apuestas, Cola de Espera, Ring-Out y Ranking",
-              steps: [
-                { cmd: "/apostar azul 1000", desc: "Apuesta entre 100 y 10,000 pts al Equipo Azul, Verde o a un jugador en FFA (pago máx. 2.5x)." },
-                { cmd: "/cola", desc: "Si ya hay un duelo en curso, tu /duelo entra en la cola justa. Sal con /salirq." },
-                { cmd: "/topcol", desc: "Consulta el Top Semanal de jugadores y equipos (premios al Top 1–3 cada semana). Regla Ring-Out: si subes a las escaleras >3s quedas eliminado." }
+              kicker: "APUESTAS Y EQUIPOS",
+              tone: "relic",
+              title: "Equipos con Nombre, Ranking ELO y Apuestas",
+              items: [
+                "Crea tu equipo con /equipo para competir juntos y escalar en el ranking /toparena.",
+                "Desde las gradas puedes apostar entre 100 y 10,000 puntos con /apostar azul <pts> o /apostar verde <pts> (multiplicador hasta x2.5).",
+                "Protección anti-amaño automática: si un duelo se arregla sin daño real mínimo, se anula y se devuelven todas las apuestas."
               ]
             }
           ],
-          valhalla: {
-            pill: "Evento Épico · 1 Hora (4 Fases)",
-            title: "Valhalla y Eventos Horarios",
-            body: "Cuando inicia Valhalla (/valhalla), se abre una arena de 1 hora dividida en 4 fases con altares, oleadas de dinos, drops rojos de alto valor y jefe final.",
-            bullets: [
-              "Eventos horarios automáticos por todo Ragnarok (/evento): tesoros, jefes salvajes y cajas con botín.",
-              "Torneo KillRace PvP (/racha): compite por el Top de bajas durante el evento activo.",
-              "Cueva de los Hongos (/mutagen): farmea Mutagen extra cazando criaturas salvajes."
-            ]
-          }
+          quickCmdTitle: "Cómo usar el Coliseo con un solo comando: /a",
+          quickCmdBody: "Si estás fuera del Coliseo, escribir /a te teletransporta directo a las gradas. Una vez dentro, escribir /a otra vez te une automáticamente si hay un duelo esperando jugadores, o abre el menú para crear uno nuevo. También puedes escribir /a 1v1, /a 2v2, /a dinos2v2 o /a dinos3v3 directamente."
         },
-        rules: {
-          eyebrow: "Juego limpio",
-          title: "Reglas, Biomas y Rates vigentes",
-          lead: "Claras, cortas y transparentes para todos (con /adminlog público).",
-          bannerTitle: "Ragnarok Salvaje · Progresión Ágil x15",
-          bannerSub: "Caza criaturas especiales en todo el mapa, farmea Mutagen en la Cueva de los Hongos y compite en igualdad con tribus 3Man sin alianzas.",
-          rates: [
-            { pill: "Progresión", tone: "gold", title: "x15 Farmeo y Tameo · x6 XP", body: "Incubación x80, Maduración x65, Mutaciones x3 y Fortitud +8 por nivel." },
-            { pill: "Tribus y Bases", tone: "sky", title: "3Man · Sin Alianzas · Máx. 2 Bases", body: "Hasta 3 jugadores por tribu y 150 torretas (Pesada 4 slots = 6,000 ARB; Tek 1 slot = 5,000 Shards)." },
-            { pill: "Horarios de Raideo", tone: "amber", title: "Lun–Vie 15:00–23:00 CR · Fin de Semana 24h", body: "PvP abierto 24/7. Fuera de horario las bases están protegidas con Anti-Soak activo (/raidtime)." },
-            { pill: "Balance y Novatos", tone: "emerald", title: "72h de Paz · Velocidad Topeada", body: "3 días de Protección de Novato automática (/pvp si quieres quitarla antes). Velocidad máx.: 170% jugador y 175% volador." }
-          ],
-          extraSummary: "Ver herramientas avanzadas de base (Torretas, Apagar/Encender, Catalejo, Balas)",
-          extraTools: [
-            { cmd: "/base", desc: "Menú único de herramientas de base (/base fill, torretas, off, on, balas, dinos, spy)." },
-            { cmd: "/fill", desc: "Reparte balas equitativamente entre tus torretas cercanas (bloqueado durante raideo)." },
-            { cmd: "/turrets", desc: "Configura rango y objetivos de tus torretas cercanas en 1 comando." },
-            { cmd: "/apagar  /encender", desc: "Apaga o enciende todas las forjas y estaciones de tu base." },
-            { cmd: "/balas", desc: "Encola fabricación automática de balas avanzadas en tus mesas cercanas." },
-            { cmd: "/spy", desc: "Activa el catalejo digital para ver stats y puntos de dinos salvajes." },
-            { cmd: "/alerta", desc: "Vincula alertas de raideo para enterarte si atacan tu base." }
+        market: {
+          eyebrow: "SANTUARIO SEGURO Y PERSONALIZACIÓN",
+          title: "Z-Market y Paleta Oficial de Colores",
+          lead: "Zona 100 % segura sin PvP accesible desde cualquier punto con /mk. Cura a tu dino (/c), personaliza sus colores con IDs sincronizados 1:1 con el juego (/color), participa en subastas y utiliza el Teleporter Tek sin consumo de combustible.",
+          stageTitle: "Z-MARKET · SANTUARIO DE COMERCIO",
+          stageMeta: "ZONA SEGURA · TELEPORTER SIN FUEL · TIENDA 44 ÍTEMS EXCLUSIVOS",
+          ctaTitle: "Catálogo Exclusivo de 44 Artículos",
+          ctaDesc: "Sin materiales básicos ni dinos comunes de Ragnarok: únicamente dinos DLC, equipo PvP y dependencias obligatorias de tameo y crianza, organizados en 4 páginas alfabéticas (/s 1 a /s 4).",
+          ctaBtn: "Abrir Catálogo Completo",
+          paletteTitle: "Paleta Oficial de 100 Colores de Dino (/color)",
+          paletteHint: "Selecciona la región del dino (0 a 5) y haz clic en cualquier color para copiar el comando exacto sincronizado con los archivos del servidor (150 pts en Z-Market; gratis para el Top 3 de puntos).",
+          regionLbl: "Región:",
+          searchPh: "Buscar color por nombre o número (ej: 68, DeepPink, 79, Glacial)...",
+          fams: [
+            { id: "all", label: "Todos (100)" },
+            { id: "red", label: "Rojos / Naranjas" },
+            { id: "blue", label: "Azules / Cian" },
+            { id: "green", label: "Verdes" },
+            { id: "yellow", label: "Amarillos" },
+            { id: "purple", label: "Morados / Rosas" },
+            { id: "mono", label: "Blancos / Negros" },
+            { id: "earth", label: "Naturales" }
           ]
         },
-        commands: {
-          eyebrow: "Referencia rápida",
-          title: "Comandos completos (para veteranos)",
-          lead: "No necesitas memorizarlos. Si buscas un comando específico, abre el buscador de abajo.",
-          drawerSummary: "Abrir lista completa de comandos y alias (con buscador)",
-          searchPh: "Buscar comando (ej: /duelo, /fill, /misiones, /bounty)...",
-          list: [
-            { cmd: "/yes  |  /no  |  /1–/9", copy: "/yes", cat: "Universal", desc: "Responde avisos (/yes, /no) y navega los asistentes paso a paso (/1–/9, /0 cerrar)." },
-            { cmd: "/yo", copy: "/yo", cat: "Maestro", desc: "Tu ficha única: puntos, rango, kits listos y misiones activas." },
-            { cmd: "/kit", copy: "/kit", cat: "Maestro", desc: "Ver o reclamar tus kits disponibles." },
-            { cmd: "/shop", copy: "/shop", cat: "Maestro", desc: "Asistente interactivo de tienda por categorías (/1–/8) y compra rápida." },
-            { cmd: "/arena", copy: "/arena", cat: "Maestro", desc: "Ir a las gradas del Coliseo (alias: /coliseo)." },
-            { cmd: "/duelo  |  /retar", copy: "/duelo", cat: "Coliseo", desc: "Asistente de duelos en 3 pasos (/duelo) o reto directo a jugador/equipo (/retar Nombre)." },
-            { cmd: "/unirse", copy: "/unirse", cat: "Coliseo", desc: "Unirte al duelo abierto o usar /yes al entrar." },
-            { cmd: "/equipo", copy: "/equipo", cat: "Coliseo", desc: "Crear o gestionar tu equipo fijo con nombre." },
-            { cmd: "/apostar", copy: "/apostar azul 1000", cat: "Coliseo", desc: "Apostar hasta 10,000 pts en el duelo actual." },
-            { cmd: "/cola  |  /salirq", copy: "/cola", cat: "Coliseo", desc: "Ver la cola de duelos o salir de ella." },
-            { cmd: "/topcol  |  /toparena", copy: "/topcol", cat: "Coliseo", desc: "Ver el ranking semanal del Coliseo." },
-            { cmd: "/misiones", copy: "/misiones", cat: "Economía", desc: "Ver tus misiones PvE diarias (entrega automática con /yes en Z-Market)." },
-            { cmd: "/sell", copy: "/sell", cat: "Economía", desc: "Vender recursos por puntos en Z-Market." },
-            { cmd: "/pagar", copy: "/pagar", cat: "Economía", desc: "Transferir puntos a otro jugador." },
-            { cmd: "/bounty  |  /rastrear", copy: "/bounty", cat: "PvP", desc: "Ver recompensas PvP activas y activar el radar de caza." },
-            { cmd: "/raidtime", copy: "/raidtime", cat: "PvP", desc: "Ver el reloj en vivo del horario de raideos." },
-            { cmd: "/npp  |  /pvp", copy: "/npp", cat: "PvP", desc: "Ver tu tiempo de Protección de Novato o activarte para PvP." },
-            { cmd: "/evento  |  /valhalla", copy: "/evento", cat: "Eventos", desc: "Ver el estado del evento de mapa o Valhalla." },
-            { cmd: "/fill  |  /turrets", copy: "/fill", cat: "Base", desc: "Llenar y configurar torretas cercanas." },
-            { cmd: "/apagar  |  /encender", copy: "/apagar", cat: "Base", desc: "Apagar o encender estaciones de tu base." },
-            { cmd: "/balas  |  /spy", copy: "/spy", cat: "Base", desc: "Autocraft de balas ARB y catalejo digital." },
-            { cmd: "/misdinos", copy: "/misdinos", cat: "Base", desc: "Ver el listado y ubicación de tus dinos." },
-            { cmd: "/curar  |  /color  |  /nombre", copy: "/curar", cat: "Z-Market", desc: "Curar, pintar o renombrar tu dino dentro de Z-Market." },
-            { cmd: "/subasta  |  /pujar", copy: "/subasta", cat: "Z-Market", desc: "Ver y pujar en la subasta de dinos élite." },
-            { cmd: "/casino  |  /slot  |  /dados", copy: "/casino", cat: "Z-Market", desc: "Juegos del casino en Z-Market." },
-            { cmd: "/musica  |  /es  |  /en", copy: "/musica", cat: "Preferencias", desc: "Controlar música de zonas o cambiar tu idioma." },
-            { cmd: "/help", copy: "/help", cat: "Ayuda", desc: "Menú de ayuda corto dentro del juego." }
+        world: {
+          eyebrow: "EQUILIBRIO DE MAPA Y REGLAS",
+          title: "Ragnarok Balanceado y Reglas Claras",
+          lead: "Diseñado para que el mapa se viva de verdad: spawns de DLC distribuidos por bioma sin sobrepoblación, Dino Wipe automático cada 4 horas, nivel base 130 con todos los engramas Tek/DLC y reglas PvP justas.",
+          stageTitle: "TIERRAS DE RAGNAROK · BIOMAS Y SPAWNS",
+          stageMeta: "NIVEL BASE 130 · WIPE CADA 4 H · SHADOWMANE -35 % PVP",
+          cards: [
+            {
+              kicker: "PROGRESIÓN Y MAPA",
+              tone: "tek",
+              title: "Nivel 130 y Spawns Organizados",
+              items: [
+                "Nivel base de personaje ampliado a 130 sin depender de Ascensiones, con todos los engramas Tek y DLC desbloqueados.",
+                "Giganotosaurus, Carcharodontosaurus y Rock Golem (tameable) reforzados de forma controlada sin saturar el mapa.",
+                "Ice Wyverns, Crystal Wyverns y dinos de otros DLC consolidados en una sola zona natural por especie + Wipe automático cada 4 horas para mantener equilibrio de machos y hembras."
+              ]
+            },
+            {
+              kicker: "PVP Y EVENTOS DE MAPA",
+              tone: "blood",
+              title: "Reliquia Maldita, 3 Bóvedas, Cajas (/cj) y Zonas Calientes (/z)",
+              items: [
+                "Cajas Misteriosas (/cj abrir): 4 rarezas (Común, Rara, Épica, Legendaria) obtenibles solo jugando en Bóvedas, Misiones diarias, Zonas Calientes, Bajas PvP, Reliquia y Valhalla; dan puntos, Elemento equilibrado (15–30 hasta 150–200 en Legendaria), planos top, estructuras Tek, Mek/Skiff y dinos reproducibles.",
+                "Reliquia Maldita (El Portador): sobrevive 10 min sin TP mientras tu GPS se anuncia cada 30 s; si alguien te mata, roba la reliquia y el temporizador se reinicia desde cero. Premio: 30,000 pts, 2 Legendarias, 2 Épicas y 150 Elemento.",
+                "3 Bóvedas (+10,000 pts + 2 Cajas + 40–75 Elemento y 2 planos top) + 10 Dinos de Élite PvP reproducibles (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo y Rex) + Zonas Calientes cada 45 min (/z) + Baja Directa PvP (+1,500 pts + 35 % Caja desde la 1.ª baja, cooldown 10 min por víctima)."
+              ]
+            }
           ]
         },
-        copied: "¡Copiado!",
-        footerLeft: "© @znewgen2026 · Ragnarok PvP x15 [3Man] · 100% Vanilla",
-        footerRight: "Discord Oficial"
+        patches: {
+          eyebrow: "HISTORIAL DE CAMBIOS",
+          title: "Notas del Parche",
+          lead: "Resumen claro y en lenguaje humano de todas las mejoras aplicadas recientemente en el servidor.",
+          viewAll: "Ver Historial Completo de Parches"
+        },
+        footer: {
+          left: "Z NEW GEN · Ragnarok PvP x15 [3Man] · Pre-Aquatica v361.7",
+          links: [
+            { href: "connect.html?lang=es", label: "Conectar" },
+            { href: "tienda.html?lang=es", label: "Catálogo" },
+            { href: "parches.html?lang=es", label: "Historial de Parches" },
+            { href: "https://discord.gg/gc89dKsDYE", label: "Discord Oficial", ext: true }
+          ]
+        }
       },
       en: {
-        pageTitle: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
         nav: [
-          { href: "#inicio", label: "Start" },
-          { href: "#tienda", label: "Shop" },
-          { href: "#coliseo", label: "Colosseum & Events" },
-          { href: "#reglas", label: "Rules" },
           { href: "#comandos", label: "Commands" },
-          { href: "tienda.html?lang=en", label: "Catalog", icon: "cart", ext: true },
-          { href: "parches.html?lang=en", label: "Patches", icon: "notes", ext: true }
+          { href: "#valhalla", label: "Valhalla" },
+          { href: "#coliseo", label: "Colosseum" },
+          { href: "#mercado", label: "Z-Market" },
+          { href: "#mundo", label: "Ragnarok" },
+          { href: "#parches", label: "Patches" },
+          { href: "tienda.html?lang=en", label: "Catalog", accent: true }
         ],
         hero: {
-          badge: "Ragnarok PvP x15 · 3Man Tribes · 100% Vanilla · No Admin Abuse",
-          title: "Join, play, and enjoy without memorizing commands",
-          sub: "Fair competitive 3Man PvP with no alliances, 72-hour Newbie Protection, 1-click visual shop, 7-mode Colosseum, and daily events. Almost everything works by simply replying /yes or /no.",
+          pill: "ARK PRE-AQUATICA · 100% VANILLA NO MODS",
+          title: "Z New Gen Official Codex",
+          desc: "Ragnarok x15 PvP server for 3-player tribes. Tuned combat balance, minimalist commands, multi-phase ground-only Valhalla, equal-stats Colosseum arena, and a clean exclusive economy with zero mod downloads.",
           btnPlay: "Connect to Server",
-          btnShop: "Open Visual Shop (96 items)",
-          btnDiscord: "Official Discord"
+          btnShop: "Browse Shop Catalog",
+          btnDiscord: "Join Discord",
+          captionLeft: "RAGNAROK OBELISK · Z NEW GEN",
+          captionRight: "NO MODS · STEAM / EPIC PC",
+          metrics: [
+            { val: "x15", lbl: "Harvest / Tame" },
+            { val: "3Man", lbl: "Tribe Limit" },
+            { val: "Lvl 130", lbl: "Base Cap + Tek" },
+            { val: "4 h", lbl: "Wild Dino Wipe" }
+          ]
         },
-        quick: {
-          eyebrow: "Your first 5 minutes",
-          title: "Start in 3 simple steps",
-          lead: "No giant command lists to memorize. Just do this when you join:",
-          steps: [
-            { num: "1", title: "Pick your language", body: "On your first join, an automatic prompt appears. Reply /yes for English or /no for Spanish." },
-            { num: "2", title: "Claim your free kit", body: "Type /kit and reply /yes to get your starter kit right away. You also start with 72h (3 days) of Newbie Protection." },
-            { num: "3", title: "Check your profile with /me", body: "One single command shows your points, rank, ready kits, and active missions on one card." }
+        cmdSec: {
+          eyebrow: "COMMAND CODEX",
+          title: "All Server Commands (Simplified Edition)",
+          lead: "Every essential action is 1 or 2 letters away. Click copy on any card to paste the command straight into ARK chat. All legacy commands and /yes /no prompts remain fully supported.",
+          searchPh: "Search command or feature (e.g. /s, turrets, radar, arena, color)...",
+          copy: "Copy",
+          copied: "Copied",
+          empty: "No commands match your search.",
+          cats: [
+            { id: "all", label: "All" },
+            { id: "core", label: "Essentials" },
+            { id: "shop", label: "Shop" },
+            { id: "market", label: "Z-Market" },
+            { id: "missions", label: "Missions & Events" },
+            { id: "arena", label: "Colosseum" },
+            { id: "base", label: "Base & PvP" },
+            { id: "social", label: "Rank & Audio" }
           ],
-          yesnoTitle: "The golden rule: just reply /yes or /no",
-          yesnoBody: "Bring a mission dino to Z-Market, get a team invite, enter an open Colosseum duel, or claim a ready kit — the server asks on screen and you simply reply /yes or /no."
-        },
-        masters: {
-          eyebrow: "All you need to remember",
-          title: "The 4 master commands",
-          lead: "Click any command to copy and paste it into in-game chat.",
           items: [
-            { cmd: "/me", pill: "Your Profile", tone: "gold", desc: "View your points, rank, ready kits, and active missions in one card." },
-            { cmd: "/kit", pill: "Free Kits", tone: "emerald", desc: "Claim your starter kit and available VIP kits in seconds with /yes." },
-            { cmd: "/shop", pill: "Shop", tone: "sky", desc: "Buy cryo dinos, saddles, and supplies (or 1-click copy IDs from the Web Catalog)." },
-            { cmd: "/arena", pill: "Colosseum", tone: "lavender", desc: "Teleport to the Colosseum stands and reply /yes to join an open match." }
+            { cat: "core", catLbl: "Essentials", cmd: "/m", copy: "/m", alias: "/menu · /help · /info", desc: "Opens the clean 6-line quick menu with every essential server command." },
+            { cat: "core", catLbl: "Essentials", cmd: "/p", copy: "/p", alias: "/points · /me · /yo", desc: "Displays your current point balance, daily streak, group, and profile summary." },
+            { cat: "core", catLbl: "Essentials", cmd: "/k", copy: "/k", alias: "/kit · /kits · /k 1..4", desc: "Lists and claims your free starter/PvP kits (auto-recharges every 20 min up to 2 uses)." },
+            { cat: "core", catLbl: "Essentials", cmd: "/ml", copy: "/ml", alias: "/maxlevel · /maxlvl", desc: "Instantly maxes out the experience of the dino you are currently riding." },
+            { cat: "core", catLbl: "Essentials", cmd: "/d", copy: "/d", alias: "/mydinos · /misdinos", desc: "Lists your tribe's dinos with exact GPS coordinates across the map." },
+            { cat: "core", catLbl: "Essentials", cmd: "/en", copy: "/en", alias: "/es · /english · /espanol", desc: "Switches all server chat messages, menus, and alerts between English and Spanish." },
+
+            { cat: "shop", catLbl: "Shop", cmd: "/s 1", copy: "/s 1", alias: "/shop 1..4 · /tienda 1..4", desc: "Opens the A–Z paginated shop: 1 DLC Dinos, 2 PvP/Combat, 3 Utility/QoL, 4 Taming/Raising." },
+            { cat: "shop", catLbl: "Shop", cmd: "/b 1", copy: "/b 1", alias: "/buy <num|ID|name> [qty]", desc: "Direct buy by list number, ID, or short name (defaults to quantity 1 if omitted)." },
+            { cat: "shop", catLbl: "Shop", cmd: "/v", copy: "/v", alias: "/sell · /vender", desc: "One-step auto-sell: sells all sellable items in your inventory at once and returns a 1-line summary." },
+            { cat: "shop", catLbl: "Shop", cmd: "/vl 1", copy: "/vl 1", alias: "/shopsell · /ventas", desc: "Displays the A–Z list of items the shop buys and their point payouts." },
+            { cat: "shop", catLbl: "Shop", cmd: "/shopfind cryo", copy: "/shopfind cryo", alias: "/buscar <keyword>", desc: "Searches for a specific shop item by keyword." },
+            { cat: "shop", catLbl: "Shop", cmd: "/pay Player 500", copy: "/pay ", alias: "/pagar · /trade", desc: "Transfers points directly from your balance to another online player." },
+
+            { cat: "market", catLbl: "Z-Market", cmd: "/mk", copy: "/mk", alias: "/market · /mercado", desc: "Teleports you directly to the safe Z-Market sanctuary (zero PvP, fuel-free Tek Teleporter)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/c", copy: "/c", alias: "/heal · /curar", desc: "Restores 100% health to your character and mounted dino inside Z-Market." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/color 0 68", copy: "/color 0 68", alias: "/color <region 0-5> <ID 1-100>", desc: "Paints the selected region of your mounted dino inside Z-Market (150 pts; free for Top 3 Points)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/rename NewName", copy: "/rename ", alias: "/nombre <NewName>", desc: "Renames your character inside Z-Market (3 to 18 characters)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/auction", copy: "/auction", alias: "/subasta", desc: "Checks the status of the active Special Auction (exclusive event opened by Admin)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/bid 15000", copy: "/bid ", alias: "/pujar Amount", desc: "Places a point bid in the active Special Auction (winning points go to the Z-Market Bank)." },
+            { cat: "market", catLbl: "Z-Market", cmd: "/slot", copy: "/slot", alias: "/subir", desc: "Plays the point slot machine inside Z-Market." },
+
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/mis", copy: "/mis", alias: "/missions · /misiones", desc: "Opens your interactive menu of active PvE/PvP missions and available objectives." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/e", copy: "/e", alias: "/deliver · /complete", desc: "Turns in your active mission items/objectives and collects your point reward." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/r", copy: "/r", alias: "/radar · /track", desc: "Activates the radar for active contracts, PvP targets, and bounties on the map." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/bounty", copy: "/bounty", alias: "/bounties · /recompensa", desc: "Checks active PvP bounties currently available to hunt." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/daily", copy: "/daily", alias: "Daily Streak", desc: "Checks your Daily Login Streak (keeps max Day 7+ payout without resetting)." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/ev", copy: "/ev", alias: "/event · /evento", desc: "Shows the active world event status, GPS coordinates, and timer (3 Vaults, Elite Dino, or Cursed Relic)." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/cj", copy: "/cj", alias: "/cj open · /cj c · /cj r · /cj e · /cj l", desc: "Shows your Mystery Crates balance and opens your highest-rarity crate or a specific tier." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/z", copy: "/z", alias: "/zona · /hotzone", desc: "Shows the active rotating Hot Zone (GPS and time left) for bonus farming points and Crate drops." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/valhalla", copy: "/valhalla", alias: "/valhalla claim", desc: "Shows live Valhalla status, your WarScore, and claims queued prizes with /valhalla claim." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/vg 1", copy: "/vg 1", alias: "/vg 1..7 · Valhalla Stable", desc: "Links your currently ridden ground dino to one of your 7 Valhalla Fast Battle Stable slots." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/vt", copy: "/vt", alias: "/vt 1..7 · /vt list", desc: "Instantly summons your next live stable dino next to you inside the Valhalla Prep SafeZone (zero Cryo Sickness)." },
+            { cat: "missions", catLbl: "Missions & Events", cmd: "/vb", copy: "/vb", alias: "Return to Base", desc: "Returns all your live summoned Valhalla dinos back to their original base coordinates." },
+
+            { cat: "arena", catLbl: "Colosseum", cmd: "/a", copy: "/a", alias: "/arena · /colosseum · /join", desc: "Unified smart hub: teleports to the Colosseum, auto-joins an open match inside, or opens the duel creation menu." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/ranked", copy: "/ranked", alias: "/a ranked · /leaveranked", desc: "Joins the dynamic 1v1 Ranked ELO queue with expanding matchmaking range for fast duels." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/a 1v1", copy: "/a 1v1", alias: "/duel <1v1|2v2|3v3|dinos2v2|dinos3v3>", desc: "Directly opens a match in the specified mode with no extra steps." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/challenge Player", copy: "/challenge ", alias: "/retar <Player or Team>", desc: "Sends a direct Colosseum challenge to another player or team (they accept with /yes)." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/team", copy: "/team", alias: "/equipo", desc: "Creates or manages your named team for 2v2, 3v3, and the weekly leaderboard." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/bet blue 500", copy: "/bet blue 500", alias: "/apostar <blue|green> <pts>", desc: "Bets 100 to 10,000 points on the winning side from the Colosseum stands." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/queue", copy: "/queue", alias: "/cola · /leaveq", desc: "Checks the current Colosseum duel queue or leaves it with /leaveq." },
+            { cat: "arena", catLbl: "Colosseum", cmd: "/toparena", copy: "/toparena", alias: "/topcoliseo · /topcol", desc: "Displays the ranked ELO leaderboard for top Colosseum duelists and teams." },
+
+            { cat: "base", catLbl: "Base & PvP", cmd: "/base", copy: "/base", alias: "Base Hub", desc: "Opens the quick base utilities wizard (turrets, ammo, and crafting stations)." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/f", copy: "/f", alias: "/fill · /llenar", desc: "Distributes ammo from your inventory to nearby turrets (blocked 30 min under raid damage or 3 min in PvP)." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/turrets", copy: "/turrets", alias: "/torretas", desc: "Bulk-configures targeting and range settings on nearby base turrets." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/craftarb", copy: "/craftarb", alias: "/balas", desc: "Quick-crafts Advanced Rifle Bullets using your nearby base materials." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/on", copy: "/on", alias: "/off", desc: "Turns all nearby forges, chemistry benches, and generators on or off at once." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/spy", copy: "/spy", alias: "/catalejo", desc: "Toggles detailed dino stat inspection when aiming at a creature." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/raidtime", copy: "/raidtime", alias: "/horario", desc: "Displays official raid hours and current structure protection status." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/raidalert", copy: "/raidalert", alias: "/alerta", desc: "Configures and tests instant raid alerts if your base comes under attack." },
+            { cat: "base", catLbl: "Base & PvP", cmd: "/npp", copy: "/npp", alias: "/novato · /pvp", desc: "Checks remaining New Player Protection time or opts into PvP early with /pvp." },
+
+            { cat: "social", catLbl: "Rank & Audio", cmd: "/yes", copy: "/yes", alias: "/no · /1../9 · /0", desc: "Fast responses for match invites, deliveries, and numbered menus." },
+            { cat: "social", catLbl: "Rank & Audio", cmd: "/stats", copy: "/stats", alias: "/mystats", desc: "Shows your PvP record: kills, deaths, streak, and K/D ratio." },
+            { cat: "social", catLbl: "Rank & Audio", cmd: "/topkills", copy: "/topkills", alias: "/toppoints", desc: "Shows the server-wide Top PvP Kills or Top Points leaderboard." },
+            { cat: "social", catLbl: "Rank & Audio", cmd: "/sound", copy: "/sound", alias: "/sonido · /music", desc: "Toggles server event sound alerts and arena music." },
+            { cat: "social", catLbl: "Rank & Audio", cmd: "/discord", copy: "/discord", alias: "/dc · /web", desc: "Prints the official Discord invite and website link in chat." }
           ]
         },
-        economy: {
-          eyebrow: "Shop & Points",
-          title: "Live catalog & 4 easy ways to earn points",
-          lead: "Every item, kit, and sellable resource in the web catalog is 100% synced with the live server.",
-          bannerTitle: "Z-Market · Safe Trade Oasis",
-          bannerSub: "PvP-free safe zone to turn in missions with /yes, sell resources, bid on elite auctions, and heal or paint your dinos.",
-          ctaTitle: "Visual Shop Catalog",
-          ctaBody: "Browse all 96 shop items, 4 kits, and 26 sellable resources with category filters and 1-click command copy.",
-          ctaBtn: "Open Shop Catalog →",
-          waysTitle: "How to earn points fast",
-          ways: [
-            "100% Automatic Daily Streak: credited automatically on login and NEVER resets at Day 7 (keep earning max Day 7+ rewards every day).",
-            "Playtime rewards: earn automatic points every 15 minutes online (plus weekend bonuses).",
-            "PvE Missions at Z-Market: bring the requested dino to the market and reply /yes for instant payout (~30k pts/day).",
-            "Events, PvP Bounties & Colosseum: big payouts for participating, hunting wanted targets, or ranking Weekly Top 3."
+        valhalla: {
+          eyebrow: "FLAGSHIP CONQUEST EVENT",
+          title: "Official Valhalla Wiki",
+          lead: "Z New Gen's signature ground-only PvP event. Runs every Wednesday (Desert Plains), Saturday (Valhalla Swamp), and Sunday (Frozen Plains) at 19:00. Pure ground warfare: no Tek Suits, no flyers, and a 5-stage progression.",
+          stageTitle: "VALHALLA ARENA · GROUND CONQUEST",
+          stageMeta: "WEDNESDAY · SATURDAY · SUNDAY · 19:00 · 100% GROUND COMBAT",
+          rulesTitle: "Ground-Only Combat Rules",
+          rules: [
+            "All Tek Suits, flying mounts, Shadowmane, soakers (Stego, Trike), Giga, Carcha, Mek, and Titanosaur are disabled inside the Valhalla dome.",
+            "Automatic fixed-stat Ascendant PvP Kit on entry/re-entry and every 2 minutes: 2x Flak Ascendant sets (260 armor / 420 durability), Compound Bow, Fab Sniper, Pump Shotgun, Tek Rifle (+5 Element), Harpoon + 6 Nets, full ammo, and 10 PvP brews/soups. Survive and escape to keep everything.",
+            "Valhalla Fast Battle Stable (7 Slots): ride your allowed ground dinos at base and bind them with /vg 1 to /vg 7. Inside the Valhalla Prep SafeZone type /vt (or /vt 1..7) to instantly summon your next live dino with zero Cryopods or Cryo Sickness, and type /vb to send them back to base afterward.",
+            "Active anti-camping: stay in combat activity (90 s window) to earn zone payouts; dying in Valhalla never deducts points."
           ],
-          moreSummary: "View extra Z-Market activities (Auctions, Hot Demand, Casino & Dino Services)",
-          moreItems: [
-            { title: "Elite Dino Auctions", body: "High-level dinos go up for global auction periodically. Bid with /bid and claim in Z-Market with /claim." },
-            { title: "Hot Demand 2x", body: "Periodically the market pays double for a featured resource: type /dem in Z-Market and reply /yes." },
-            { title: "Z-Market Dino Services", body: "Instantly heal (/heal), paint (/color), or rename (/rename) your dinos inside the safe zone." },
-            { title: "Casino & PvP Bounties", body: "Play Slots (/slot), Dice (/dice), or Risk (/risk) in Z-Market, or hunt wanted players with /bounty and /track." }
+          rosterTitle: "Complete Valhalla Allowed Dinos List (42 Ground Species — 39 Rebalanced)",
+          rosterDesc: "Every species below is enabled inside Valhalla and tuned server-wide (PvP-only Damage, Health, Speed & Stamina for tamed dinos). Wild DLC spawns on Ragnarok: Ferox (Snow), Velonasaur (Dunes), Dinopithecus (Redwoods), Andrewsarchus & Ravager (Mountains), Bloodstalker & Karkinos (Swamp), Roll Rat (Central Canyon); breedable Lvl 450 Deinonychus, Basilisk, Blood Packs & Giant Bee Honey are stocked in the shop (/s).",
+          rosterGroups: [
+            { kicker: "MOBILITY & DISMOUNT (13)", tone: "tek", list: "Kaprosuchus · Thylacoleo · Megaloceros · Terror Bird · Raptor · Sabertooth · Procoptodon · Gallimimus · Deinonychus · Ravager · Bloodstalker · Iguanodon · Microraptor" },
+            { kicker: "ARTILLERY, VENOM & TORPOR (9)", tone: "blood", list: "Chalicotherium · Arthropluera · Basilisk · Thorny Dragon · Beelzebufo · Velonasaur · Dinopithecus · Equus · Megalania" },
+            { kicker: "COMMANDERS, BRAWLERS & AMBUSH (17)", tone: "relic", list: "Yutyrannus · Allosaurus · Megalosaurus · Therizinosaurus · Woolly Rhino (65% cap) · Dire Bear · Carnotaurus · Baryonyx · Spinosaurus · Direwolf · Ferox · Andrewsarchus · Roll Rat · Karkinos · Mantis · Purlovia · Sarcosuchus" },
+            { kicker: "CLASSIC SUPPORT & HEAVY (3)", tone: "emerald", list: "Rex · Daeodon · Megatherium" }
+          ],
+          warscoreTitle: "WarScore System",
+          warscoreDesc: "WarScore tracks your true combat impact from the opening minute through the altar/flag phases. It crowns the #1 Champion (Breedable Lvl 450 Exclusive Dino Cryopod — Giga, Carcha, Rhynio, Reaper, Voidwyrm, Noglin, Fenrir, Astrocetus, or Rock Drake — plus 120,000 pts) and the Top 3 Podium (75,000 pts for #2 and 50,000 pts for #3).",
+          wsItems: [
+            { pts: "+50 WS", lbl: "Guardian last hit" },
+            { pts: "+40 WS", lbl: "PvP kill in arena" },
+            { pts: "+30 WS", lbl: "Top #1 Guardian damage" },
+            { pts: "+20 WS", lbl: "Blue Altar capture" },
+            { pts: "+15 WS", lbl: "Altar hold tick" },
+            { pts: "+10 WS", lbl: "Per 10,000 Boss damage" },
+            { pts: "+5 WS", lbl: "Per active arena minute" },
+            { pts: "x1.35", lbl: "Lone Wolf solo bonus" }
+          ],
+          phases: [
+            {
+              tone: "relic",
+              step: "PHASE 1 · THE GUARDIAN",
+              time: "Up to 20 min",
+              tag: "Boss + Live PvP",
+              title: "Slay the Valhalla Guardian",
+              body: "The Guardian spawns with HP scaled to player count while PvP remains live across the arena. Every 10,000 damage dealt adds +10 WarScore. When the Guardian falls, the Top 3 damage dealers each earn 500 Element (#1 damage also gets an Epic Chibi), everyone receives a 100% heal plus +50,000 victory points, and WarScore builds toward the Lvl 450 Champion Dino.",
+              note: "IMPORTANT: If the timer expires and the Guardian is NOT defeated, the Supreme Vault remains permanently sealed and will NOT open in Phase 3.",
+              noteTone: "blood"
+            },
+            {
+              tone: "tek",
+              step: "PHASE 2 · BLUE ALTARS",
+              time: "6 to 16 min",
+              tag: "Capture, Heal & Points",
+              title: "Capture the 3 Blue Conquest Altars",
+              body: "Three Blue Altars (North, Southwest, and Southeast) activate with visible capture domes while Lvl 360 Mythic Beasts spawn. Capturing an altar grants +20 WarScore; holding your altar progressively heals your player and mount (5% every 20 s) and awards +4,000 bonus points every 30 s plus steady +15 WarScore.",
+              note: "Hold your altar or contest rivals: fighting inside an altar zone counts as continuous combat activity.",
+              noteTone: "tek"
+            },
+            {
+              tone: "emerald",
+              step: "PHASE 3 · THE VAULT",
+              time: "Center Unlock",
+              tag: "Loot & Escape",
+              title: "Supreme Vault Unlock",
+              body: "If the Guardian was defeated in Phase 1, the central Supreme Vault unlocks with Element, Tek gear, and high-tier blueprints. Grab the loot, escort your mount out of the dome, and prepare to secure your haul.",
+              note: null
+            },
+            {
+              tone: "relic",
+              step: "INTERMISSION · EXTRACTION",
+              time: "7 minutes",
+              tag: "Bank at Base",
+              title: "7-Minute Intermission to Store Your Loot",
+              body: "After the vault phase, a 7-minute (420 s) intermission begins. Use this window to return to base, store Element, blueprints, and dinos safely, repair your armor, heal mounts, and regroup before the final round.",
+              note: "If your inventory was full during reward payouts, type /valhalla claim back at base to collect queued prizes.",
+              noteTone: "tek"
+            },
+            {
+              tone: "blood",
+              step: "FINAL PHASE · BLOOD MOON",
+              time: "16 minutes",
+              tag: "Massive Point Surge",
+              title: "Return to Valhalla Under the Blood Moon",
+              body: "Survivors return to the arena for the finale where point payouts skyrocket: 15,000 base points per PvP kill (plus streak bonus up to +20,000 pts and wealth steal up to +25,000 pts), 5,000 pts/min zone control, constant Red Drop waves (+5,000 pts and 5–10 Element each), plus Blood Lord (+60,000 pts) and Kill Race (+40,000 pts) finales.",
+              note: "The event concludes by awarding the WarScore Champion (Lvl 450 Dino + 120,000 pts), Top 3 Podium, participation rewards (+25,000 pts), and 2 Legendary + 1 Epic Mystery Crates for ALL active participants equally.",
+              noteTone: "blood"
+            }
           ]
         },
-        events: {
-          eyebrow: "Action & Competition",
-          title: "Colosseum Duels & Valhalla Mega-Event",
-          lead: "Fair fights with zero loot loss, weekly rankings, and Ragnarok's flagship 1-hour battle.",
-          bannerTitle: "Valhalla Arena · 1 Hour · 4 Phases · No Apex Giants",
-          bannerSub: "Allowed dinos: Rex, Spino, Wyvern, Reaper & smaller (Drag Weight <= 550 · NO Giga, Carcha or Titans). Live briefings guide you at every phase.",
-          valhallaPhases: [
-            { k: "Phase 1 · Guardian", v: "Slay the Boss: Top 3 damage wins +500 Element & everyone gets +5,000 pts." },
-            { k: "Phase 2 · 3 Altars", v: "Capture blue domes (+300 pts/30s) and earn 2x PvP WarScore." },
-            { k: "Phase 3 · Vault", v: "Golden dome opens for loot extraction & Top 3 WarScore Podium rewards." },
-            { k: "Phase 4 · Blood Moon", v: "3x PvP + KillRace live. Most kills wins Blood Lord (+3,000 pts & Element)." }
-          ],
-          colosseum: {
-            pill: "Official Colosseum · 7 Modes",
-            title: "Fight with zero loot loss & without leaving your tribe",
-            body: "Teleport to the stands with /arena (requires 60s out of PvP combat). Your inventory, armor, and hotbar are safely saved and restored automatically when the match ends, even if you disconnect.",
-            bullets: [
-              "7 modes: 1v1 & 3v3 Rotating Primitive Weapons (Blue vs Green + 1 Net per team), 1v1 & 3v3 Normalized Dinos, FFA Weapons, Bola Royale, and Club KO.",
-              "Named custom teams (/team) and fair match queue: 1v1 and 3v3 auto-shorten to a 60-second countdown once full.",
-              "Bet up to 10,000 points (/bet blue|green) and compete for Weekly Top 1–3 rewards."
-            ]
-          },
-          colGuideSummary: "Open Detailed Colosseum Guide (Step-by-Step: 1v1, 3v3 Teams, Dinos, Betting & All Commands)",
-          colGuide: [
+        colosseum: {
+          eyebrow: "100% VANILLA COMPETITIVE ARENA",
+          title: "Official Colosseum Wiki",
+          lead: "Skill-first duels where only aim and tactics matter. Zero loot loss, neutral climate, normalized player stats, and a single /a command to jump into action.",
+          stageTitle: "THE COLOSSEUM · BLUE VS GREEN",
+          stageMeta: "1v1 · 2v2 · 3v3 · WEAPONS & DINOS · EQUALIZED 750 HP",
+          cards: [
             {
-              title: "1. Step-by-Step Duel Wizard (/duel) & Direct Challenge (/challenge)",
-              steps: [
-                { cmd: "/duel", desc: "Opens the 3-step interactive wizard: pick mode (/1–/4), Ranked or Casual (/1–/2), and open match (/1) or direct rival." },
-                { cmd: "/challenge PlayerName", desc: "Sends a direct 1v1 invite (or /challenge TeamName for 3v3). Your rival simply replies /yes and both sides enroll automatically (Blue vs Green)." },
-                { cmd: "/join", desc: "Join any open match instantly (or visit stands with /arena). All weapons spawn pre-loaded and auto-placed on hotbar keys 1–0." }
+              kicker: "EQUAL FOOTING",
+              tone: "tek",
+              title: "Normalized Stats & Neutral Climate",
+              items: [
+                "Every fighter receives identical stats inside the pit: 750 HP, 300 Stamina, 130% Speed, 130% Melee, 40 Fortitude, and 1,000 Weight.",
+                "Permanent neutral climate (zero heat/cold drain), automatic debuff purge, and 100% vitals at match start.",
+                "Your real inventory, armor, and stats are safely stored and 100% restored on exit."
               ]
             },
             {
-              title: "2. How to build a Team & fight 3v3 against another team",
-              steps: [
-                { cmd: "/team create MyTeam", desc: "Leader creates a persistent named team (max 3 players)." },
-                { cmd: "/team invite Player", desc: "Invite teammates: they simply reply /yes to join (or use /team open so anyone can join with /team join Name)." },
-                { cmd: "/duel 3v3", desc: "Leader opens the match (or /duel dinos3v3) and their whole team enters Blue. Rival leader types /join green to bring their full team." }
+              kicker: "MODES & BALANCE",
+              tone: "emerald",
+              title: "Infinite Kits & Mirrored Dino Fights",
+              items: [
+                "Ranked and casual 1v1, 2v2, and 3v3 Weapon duels with infinite ammo, bolas, rockets, med brews, and unbreakable duel weapons.",
+                "Mirrored 2v2 and 3v3 Dino battles (Blue vs Green) with a single-hit damage cap (28% vs dino / 35% vs player) preventing Woolly Rhino one-shots.",
+                "Special unranked FFA events: Weapons, Bola Royale, and Club Knockout."
               ]
             },
             {
-              title: "3. All 7 Available Modes (click to copy)",
-              steps: [
-                { cmd: "/duel 1v1", desc: "1v1 Rotating Primitive Weapons (Pump Shotgun, Sniper, Longneck, Rifle, Compound Bow, Sword/Whip + 1 Net)." },
-                { cmd: "/duel 3v3", desc: "3v3 Rotating Primitive Weapons (Blue vs Green + 1 Net per team)." },
-                { cmd: "/duel dinos1v1", desc: "1v1 Mirrored Normalized Dinos (12 fast dinos: Therizino, Bear, Allo, Rhino, Carno, Thyla, Raptor, Saber, TerrorBird, Wolf, Deinonychus, Ravager)." },
-                { cmd: "/duel dinos3v3", desc: "3v3 with 1 fast heavy + 2 agile dinos per side (descend from stands to mount your color)." },
-                { cmd: "/duel ffa", desc: "Special Event (Admin Only · Unranked): Free-For-All Primitive Weapons." },
-                { cmd: "/duel bolas", desc: "Special Event (Admin Only · Unranked): Bola Royale FFA with speed boost." },
-                { cmd: "/duel club", desc: "Special Event (Admin Only · Unranked): Club Knockout FFA with speed boost." }
-              ]
-            },
-            {
-              title: "4. Betting, Match Queue, Ring-Out & Rankings",
-              steps: [
-                { cmd: "/bet blue 1000", desc: "Bet 100 to 10,000 pts on Blue, Green, or a player in FFA (max 2.5x payout)." },
-                { cmd: "/queue", desc: "If a duel is live, your /duel enters the fair queue. Leave anytime with /leaveq." },
-                { cmd: "/toparena", desc: "Check the Weekly Leaderboard (Top 1–3 win prizes every week). Ring-Out rule: staying on stairs >3s disqualifies you." }
+              kicker: "BETTING & TEAMS",
+              tone: "relic",
+              title: "Custom Teams, ELO Ranking & Betting",
+              items: [
+                "Create a named team with /team to queue together and climb /toparena.",
+                "Spectators can bet 100 to 10,000 points with /bet blue <pts> or /bet green <pts> (up to x2.5 payout).",
+                "Built-in anti-fixing: staged matches without real combat are automatically voided and all bets refunded."
               ]
             }
           ],
-          valhalla: {
-            pill: "Epic Event · 1 Hour (4 Phases)",
-            title: "Valhalla & Hourly World Events",
-            body: "When Valhalla starts (/valhalla), a 1-hour, 4-phase arena opens with altars, dino waves, high-tier red drops, and a final boss.",
-            bullets: [
-              "Automatic hourly map events across Ragnarok (/event): treasures, wild bosses, and loot crates.",
-              "KillRace PvP (/killrace): compete for the top kill streak while the race is live.",
-              "Mushroom Cave (/mutagen): farm extra Mutagen from wild creatures."
-            ]
-          }
+          quickCmdTitle: "One Command Does It All: /a",
+          quickCmdBody: "Outside the Colosseum, /a teleports you straight to the stands. Inside, typing /a automatically joins an open waiting match or opens the duel creation menu. You can also launch modes directly with /a 1v1, /a 2v2, /a dinos2v2, or /a dinos3v3."
         },
-        rules: {
-          eyebrow: "Fair Play",
-          title: "Live Server Rules, Biomes & Rates",
-          lead: "Short, clear, and transparent for everyone (public /adminlog).",
-          bannerTitle: "Wild Ragnarok · Fast x15 Progression",
-          bannerSub: "Hunt wild creatures across every biome, farm extra Mutagen in the Mushroom Cave, and compete fairly in 3Man tribes with no alliances.",
-          rates: [
-            { pill: "Progression", tone: "gold", title: "x15 Harvest & Taming · x6 XP", body: "x80 Hatching, x65 Maturation, x3 Mutation chance, and +8 Fortitude per level." },
-            { pill: "Tribes & Bases", tone: "sky", title: "3Man · No Alliances · Max 2 Bases", body: "Up to 3 players per tribe and 150 turrets (Heavy 4 slots = 6,000 ARB; Tek 1 slot = 5,000 Shards)." },
-            { pill: "Raid Schedule", tone: "amber", title: "Mon–Fri 15:00–23:00 CR · Weekends 24h", body: "Open PvP 24/7. Outside raid hours, bases are protected with Anti-Soak active (/raidtime)." },
-            { pill: "Balance & Newbies", tone: "emerald", title: "72h Protection · Speed Caps", body: "3 days of automatic Newbie Protection (/pvp to opt in early). Speed caps: 170% player, 175% flyer." }
-          ],
-          extraSummary: "View advanced base tools (Turret Fill, On/Off, Spyglass, Auto-Ammo)",
-          extraTools: [
-            { cmd: "/base", desc: "Unified base tools hub (/base fill, turrets, off, on, arb, dinos, spy)." },
-            { cmd: "/fill", desc: "Evenly distributes ammo across nearby tribe turrets (disabled during raids)." },
-            { cmd: "/turrets", desc: "Configure range and targeting on nearby turrets in 1 command." },
-            { cmd: "/off  /on", desc: "Turn off or on all forges and crafting stations in your base." },
-            { cmd: "/craftarb", desc: "Auto-queue Advanced Rifle Bullets in nearby fabricators/replicators." },
-            { cmd: "/spy", desc: "Toggle digital spyglass to inspect wild dino stats and points." },
-            { cmd: "/alert", desc: "Link raid alerts so you get notified if your base is attacked." }
+        market: {
+          eyebrow: "SAFE SANCTUARY & CUSTOMIZATION",
+          title: "Z-Market & Official Dino Color Palette",
+          lead: "100% PvP-free sanctuary reachable anytime with /mk. Heal your mount (/c), paint exact game-synced dino colors (/color), browse player auctions, and use the fuel-free Tek Teleporter.",
+          stageTitle: "Z-MARKET · TRADE SANCTUARY",
+          stageMeta: "SAFE ZONE · FUEL-FREE TELEPORTER · 44 EXCLUSIVE SHOP ITEMS",
+          ctaTitle: "Exclusive 44-Item Shop Catalog",
+          ctaDesc: "Zero farmable clutter or native Ragnarok dinos: strictly cross-DLC dinos, PvP gear, and required taming/raising supplies sorted A–Z across 4 clean pages (/s 1 to /s 4).",
+          ctaBtn: "Open Full Catalog",
+          paletteTitle: "Official 100-Color Dino Palette (/color)",
+          paletteHint: "Pick a dino region (0 to 5) and click any swatch to copy the exact server-synced command (150 pts inside Z-Market; free for Top 3 Points).",
+          regionLbl: "Region:",
+          searchPh: "Search color by name or ID (e.g. 68, DeepPink, 79, Glacial)...",
+          fams: [
+            { id: "all", label: "All (100)" },
+            { id: "red", label: "Red / Orange" },
+            { id: "blue", label: "Blue / Cyan" },
+            { id: "green", label: "Green" },
+            { id: "yellow", label: "Yellow" },
+            { id: "purple", label: "Purple / Pink" },
+            { id: "mono", label: "White / Black" },
+            { id: "earth", label: "Natural" }
           ]
         },
-        commands: {
-          eyebrow: "Quick Reference",
-          title: "Full command list (for veterans)",
-          lead: "No need to memorize these. Open the searchable list below only when you need a specific command.",
-          drawerSummary: "Open full command & alias directory (searchable)",
-          searchPh: "Search command (e.g. /duel, /fill, /missions, /bounty)...",
-          list: [
-            { cmd: "/yes  |  /no  |  /1–/9", copy: "/yes", cat: "Universal", desc: "Answer prompts (/yes, /no) and navigate step-by-step wizards (/1–/9, /0 close)." },
-            { cmd: "/me", copy: "/me", cat: "Master", desc: "Unified profile card: points, rank, ready kits, and active missions." },
-            { cmd: "/kit", copy: "/kit", cat: "Master", desc: "View or claim available starter and VIP kits." },
-            { cmd: "/shop", copy: "/shop", cat: "Master", desc: "Interactive category shop wizard (/1–/8) with one-step purchasing." },
-            { cmd: "/arena", copy: "/arena", cat: "Master", desc: "Teleport to the Colosseum stands (alias: /colosseum)." },
-            { cmd: "/duel  |  /challenge", copy: "/duel", cat: "Colosseum", desc: "3-step duel wizard (/duel) or direct player/team challenge (/challenge Name)." },
-            { cmd: "/join", copy: "/join", cat: "Colosseum", desc: "Join the open duel (or just reply /yes)." },
-            { cmd: "/team", copy: "/team", cat: "Colosseum", desc: "Create or manage your saved named team." },
-            { cmd: "/bet", copy: "/bet blue 1000", cat: "Colosseum", desc: "Bet up to 10,000 pts on the active duel." },
-            { cmd: "/queue  |  /leaveq", copy: "/queue", cat: "Colosseum", desc: "View or leave the match queue." },
-            { cmd: "/toparena  |  /topcol", copy: "/toparena", cat: "Colosseum", desc: "Check the weekly Colosseum leaderboard." },
-            { cmd: "/missions", copy: "/missions", cat: "Economy", desc: "View daily PvE missions (auto-deliver with /yes in Z-Market)." },
-            { cmd: "/sell", copy: "/sell", cat: "Economy", desc: "Sell resources for points at Z-Market." },
-            { cmd: "/trade", copy: "/trade", cat: "Economy", desc: "Send points to another player." },
-            { cmd: "/bounty  |  /track", copy: "/bounty", cat: "PvP", desc: "Check active PvP bounties and use the hunter radar." },
-            { cmd: "/raidtime", copy: "/raidtime", cat: "PvP", desc: "Live raid schedule status." },
-            { cmd: "/npp  |  /pvp", copy: "/npp", cat: "PvP", desc: "Check Newbie Protection time or opt into PvP early." },
-            { cmd: "/event  |  /valhalla", copy: "/event", cat: "Events", desc: "Check live map event or Valhalla status." },
-            { cmd: "/fill  |  /turrets", copy: "/fill", cat: "Base", desc: "Fill and configure nearby turrets." },
-            { cmd: "/off  |  /on", copy: "/off", cat: "Base", desc: "Toggle base crafting stations off or on." },
-            { cmd: "/craftarb  |  /spy", copy: "/spy", cat: "Base", desc: "Auto-queue ARB crafting and digital spyglass." },
-            { cmd: "/mydinos", copy: "/mydinos", cat: "Base", desc: "List and locate your tribe's dinos." },
-            { cmd: "/heal  |  /color  |  /rename", copy: "/heal", cat: "Z-Market", desc: "Heal, paint, or rename dinos inside Z-Market." },
-            { cmd: "/auction  |  /bid", copy: "/auction", cat: "Z-Market", desc: "Check and bid on elite dino auctions." },
-            { cmd: "/casino  |  /slot  |  /dice", copy: "/casino", cat: "Z-Market", desc: "Play Z-Market casino minigames." },
-            { cmd: "/music  |  /en  |  /es", copy: "/music", cat: "Prefs", desc: "Toggle zone music or switch language." },
-            { cmd: "/help", copy: "/help", cat: "Help", desc: "Layered in-game help menu." }
-          ]
-        },
-        copied: "Copied!",
-        footerLeft: "© @znewgen2026 · Ragnarok PvP x15 [3Man] · 100% Vanilla",
-        footerRight: "Official Discord"
-      },
-      ja: {
-        pageTitle: "Z NEW GEN · Ragnarok PvP x15 [3Man]",
-        nav: [
-          { href: "#inicio", label: "はじめに" },
-          { href: "#tienda", label: "ショップ" },
-          { href: "#coliseo", label: "コロシアム＆イベント" },
-          { href: "#reglas", label: "ルール" },
-          { href: "#comandos", label: "コマンド" },
-          { href: "tienda.html?lang=ja", label: "カタログ", icon: "cart", ext: true },
-          { href: "parches.html?lang=ja", label: "パッチ", icon: "notes", ext: true }
-        ],
-        hero: {
-          badge: "Ragnarok PvP x15 · 3人トライブ · 100%バニラ · 不正なし",
-          title: "コマンド暗記不要！すぐ遊べる快適PvPサーバー",
-          sub: "同盟禁止の公平な3Man PvP、初心者72時間保護、ワンクリックショップ、全7モードのコロシアム＆毎日イベント。ほとんどの操作は /yes か /no で完了します。",
-          btnPlay: "サーバーに接続",
-          btnShop: "ショップカタログ (96種)",
-          btnDiscord: "公式Discord"
-        },
-        quick: {
-          eyebrow: "最初の5分間ガイド",
-          title: "かんたん3ステップでスタート",
-          lead: "大量のコマンドを覚える必要はありません。まずはこれだけでOK：",
-          steps: [
-            { num: "1", title: "言語を選択", body: "初回ログイン時に自動案内が出ます。英語は /yes、スペイン語は /no と入力するだけ。" },
-            { num: "2", title: "無料キット受取", body: "/kit と打って /yes で即スターターキット獲得！さらに72時間（3日間）の初心者保護付き。" },
-            { num: "3", title: "/me でプロフィール確認", body: "ポイント・ランク・利用可能キット・進行中ミッションを1画面で確認できます。" }
-          ],
-          yesnoTitle: "基本ルール：画面の案内に /yes か /no で答えるだけ",
-          yesnoBody: "Z-Marketへのミッション恐竜納品、チーム招待、コロシアム参加、無料キット受取はすべて自動表示。/yes か /no だけで完結します。"
-        },
-        masters: {
-          eyebrow: "覚えるのはこれだけ",
-          title: "基本の4コマンド",
-          lead: "クリックするとコピーできるので、ゲーム内チャットに貼り付けて使えます。",
-          items: [
-            { cmd: "/me", pill: "プロフィール", tone: "gold", desc: "ポイント・ランク・キット・ミッションをまとめて確認。" },
-            { cmd: "/kit", pill: "無料キット", tone: "emerald", desc: "スターターキットやVIPキットを /yes で即受取。" },
-            { cmd: "/shop", pill: "ショップ", tone: "sky", desc: "低温ポッド恐竜やアイテムを購入（Webカタログで1クリックコピー可能）。" },
-            { cmd: "/arena", pill: "コロシアム", tone: "lavender", desc: "コロシアム観客席へ移動し、/yes で決闘に参加。" }
-          ]
-        },
-        economy: {
-          eyebrow: "ショップ＆ポイント",
-          title: "最新カタログ＆ポイントの稼ぎ方4選",
-          lead: "Webカタログのアイテム・キット・売却リストはサーバーと100%同期しています。",
-          bannerTitle: "Z-Market · 安全な交易オアシス",
-          bannerSub: "PvP禁止の安全地帯で /yes ミッション納品・資源売却・オークション入札・恐竜回復/染色が可能。",
-          ctaTitle: "ビジュアル・ショップカタログ",
-          ctaBody: "全96アイテム・4キット・26売却資源をカテゴリ検索＆1クリックコピー。",
-          ctaBtn: "ショップカタログを開く →",
-          waysTitle: "効率よくポイントを貯める方法",
-          ways: [
-            "完全自動デイリーボーナス：ログインするだけで自動付与＆7日目でリセットされず、毎日最大報酬を維持！",
-            "プレイ時間報酬：15分ごとに自動ポイント獲得（週末ボーナスあり）。",
-            "Z-Market PvEミッション：対象恐竜を連れて /yes で即時報酬（約30k pts/日）。",
-            "イベント・PvP賞金首・コロシアム：参加報酬や週間ランキング報酬で大量獲得。"
-          ],
-          moreSummary: "Z-Marketの追加コンテンツを見る（オークション・需要2倍・カジノ・恐竜サービス）",
-          moreItems: [
-            { title: "エリート恐竜オークション", body: "高レベル恐竜が定期的に出品。/bid で入札し、Z-Marketで /claim。" },
-            { title: "ホットデマンド 2倍売却", body: "指定資源の売却価格が2倍にアップ：Z-Marketで /dem と打って /yes で即納品。" },
-            { title: "恐竜サービス", body: "安全地帯内で即時回復（/heal）・染色（/color）・改名（/rename）。" },
-            { title: "カジノ＆賞金首", body: "スロット（/slot）・ダイス（/dice）・リスク（/risk）、PvP賞金首（/bounty・/track）。" }
-          ]
-        },
-        events: {
-          eyebrow: "対戦＆イベント",
-          title: "コロシアム決闘＆ヴァルハラ大型イベント",
-          lead: "アイテムロスト無しの公平なバトルと、ラグナロク最大の1時間イベント。",
-          bannerTitle: "ヴァルハラ闘技場 · 1時間 · 4フェーズ · 大型Apex禁止",
-          bannerSub: "参加可能：レックス・スピノ・ワイバーン・リーパー以下（重量<=550・ギガ/カルカロ/タイタン禁止）。各フェーズ開始時に画面案内あり。",
-          valhallaPhases: [
-            { k: "第1段階 · ガーディアン", v: "ボス討伐：ダメージ上位3名にエレメント500＆討伐で全員+5,000 pts。" },
-            { k: "第2段階 · 3つの祭壇", v: "青い祭壇を占拠（30秒毎+300 pts）＆PvPキル2倍でWarScore獲得。" },
-            { k: "第3段階 · 至高の金庫", v: "金ドーム開放で戦利品回収＆WarScore上位3名を表彰。" },
-            { k: "第4段階 · 紅月PvP", v: "PvP3倍＆KillRace同時開催。最多撃破でブラッドロード報酬。" }
-          ],
-          colosseum: {
-            pill: "公式コロシアム · 全7モード",
-            title: "アイテムロスト無し・トライブ脱退不要で対戦",
-            body: "/arena で観客席へ移動（PvP戦闘終了後60秒で入場可）。インベントリ・防具・ホットバーは安全に自動保存され、終了時に完全復元されます（切断時も安心）。",
-            bullets: [
-              "全7モード：1v1/3v3武器ローテ（青vs緑＋各チームネット弾1発）、1v1/3v3統一恐竜戦、FFA武器、ボーラロワイヤル、棍棒KO。",
-              "チーム作成（/team）＆公平な待機列（1v1/3v3は満員で自動的に60秒カウントへ短縮）。",
-              "最大10,000ポイント賭け（/bet blue|green）＆週間Top 1〜3報酬。"
-            ]
-          },
-          colGuideSummary: "コロシアム詳細ガイドを開く（1v1・3v3チーム戦・恐竜戦・賭け・全コマンド）",
-          colGuide: [
+        world: {
+          eyebrow: "MAP BALANCE & SERVER RULES",
+          title: "Balanced Ragnarok & Fair PvP",
+          lead: "Built so the map feels alive: single-biome DLC spawns with zero overpopulation, 4-hour automatic wild dino wipes, base level cap 130 with all Tek/DLC engrams unlocked, and clean PvP rules.",
+          stageTitle: "LANDS OF RAGNAROK · BIOMES & SPAWNS",
+          stageMeta: "BASE CAP 130 · 4H WILD WIPE · SHADOWMANE -35% PVP",
+          cards: [
             {
-              title: "1. 特定のフレンドと1v1する方法",
-              steps: [
-                { cmd: "/arena", desc: "2人とも観客席へ移動（PvP戦闘終了後60秒で移動可）。" },
-                { cmd: "/duel 1v1", desc: "片方が募集を開始（恐竜戦は /duel dinos1v1、ランク無しは末尾に friendly）。" },
-                { cmd: "/join green", desc: "相手が参加（または /yes）。満員になると60秒後に試合開始。" }
+              kicker: "PROGRESSION & MAP",
+              tone: "tek",
+              title: "Level 130 Cap & Curated Spawns",
+              items: [
+                "Base character level cap raised to 130 without Ascensions, unlocking all Tek and DLC engrams.",
+                "Controlled spawn boosts for Giganotosaurus, Carcharodontosaurus, and tameable Rock Golems without map saturation.",
+                "Ice Wyverns, Crystal Wyverns, and cross-DLC dinos assigned to one dedicated biome each, plus automatic wild dino wipes every 4 hours for balanced male/female spawns."
               ]
             },
             {
-              title: "2. チーム作成＆3v3チーム戦",
-              steps: [
-                { cmd: "/team create MyTeam", desc: "リーダーがチームを作成（最大3名）。" },
-                { cmd: "/team invite Player", desc: "仲間を招待（相手は /yes だけで加入。公開は /team open）。" },
-                { cmd: "/duel 3v3", desc: "リーダーが /duel 3v3（または dinos3v3）で全員青チーム参戦。相手リーダーが /join green で緑チーム参戦。" }
-              ]
-            },
-            {
-              title: "3. 賭け・待機列・ランキング",
-              steps: [
-                { cmd: "/bet blue 1000", desc: "100〜10,000 ptsを青・緑またはFFA選手に賭け可能（最大2.5倍）。" },
-                { cmd: "/queue", desc: "試合中は自動で待機列に入ります（離脱は /leaveq）。" },
-                { cmd: "/toparena", desc: "週間ランキング確認（Top 1〜3報酬）。階段上に3秒以上いるとリングアウト。" }
+              kicker: "PVP & WORLD EVENTS",
+              tone: "blood",
+              title: "Cursed Relic, 3 Vaults, Mystery Crates (/cj) & Hot Zones (/z)",
+              items: [
+                "Mystery Crates (/cj open): 4 rarities (Common, Rare, Epic, Legendary) earned purely by playing (Vaults, Daily Missions, Hot Zones, PvP Kills, Relic & Valhalla), awarding points, balanced Element (15–30 up to 150–200 in Legendary), top BPs, Tek structures, Mek/Skiff, and breedable dinos.",
+                "Cursed Relic (The Carrier): survive 10 full minutes with teleports blocked while your GPS broadcasts every 30s; if killed, the killer steals it and the timer resets from zero. Grand prize: 30,000 pts, 2 Legendary + 2 Epic Crates, and 150 Element.",
+                "3 Supply Vaults (+10,000 pts + 2 Crates + 40–75 Element & 2 top BPs) + 10 breedable PvP Elite Dinos (Giga, Carcha, Shadowmane, Managarmr, Snow Owl, Stego, Maewing, Velonasaur, Thylacoleo & Rex) + Rotating Hot Zones every 45m (/z) + Direct PvP Kills (+1,500 pts + 35% Crate chance from kill #1, 10-min victim cooldown)."
               ]
             }
-          ],
-          valhalla: {
-            pill: "大型イベント · 1時間（4フェーズ）",
-            title: "ヴァルハラ＆定時イベント",
-            body: "ヴァルハラ開始時（/valhalla）は1時間・全4フェーズのアリーナが開放され、祭壇・恐竜ウェーブ・赤ドロップ・最終ボス戦が楽しめます。",
-            bullets: [
-              "ラグナロク各地の定時イベント（/event）：宝探し・野生ボス・クレート。",
-              "KillRace PvP（/killrace）：開催中の撃破数ランキング大会。",
-              "キノコ洞窟（/mutagen）：野生生物討伐で追加ムタゲン獲得。"
-            ]
-          }
-        },
-        rules: {
-          eyebrow: "フェアプレイ",
-          title: "サーバールール・バイオーム＆倍率",
-          lead: "全員が安心して遊べる明確なルール（/adminlog公開）。",
-          bannerTitle: "ワイルド・ラグナロク · 快適x15成長",
-          bannerSub: "各バイオームの野生討伐やキノコ洞窟ムタゲン周回、同盟なしの3Man PvPを公平に楽しめます。",
-          rates: [
-            { pill: "倍率", tone: "gold", title: "採取・テイム x15 · 経験値 x6", body: "孵化x80・成熟x65・変異確率x3・忍耐+8/Lv。" },
-            { pill: "トライブ＆拠点", tone: "sky", title: "3Man · 同盟禁止 · 最大2拠点", body: "最大3人、タレット150基（ヘビー4枠=6,000弾、Tek1枠=5,000シャード）。" },
-            { pill: "レイド時間", tone: "amber", title: "平日 15:00–23:00 CR · 週末24h", body: "PvPは24時間開放。レイド時間外は拠点保護＋アンチソーク有効（/raidtime）。" },
-            { pill: "バランス＆初心者", tone: "emerald", title: "72時間保護 · 速度上限", body: "初心者保護3日間（早期解除は /pvp）。移動速度上限：プレイヤー170%、飛行175%。" }
-          ],
-          extraSummary: "拠点便利ツールを見る（タレット補充・一括ON/OFF・スパイグラス・自動弾薬）",
-          extraTools: [
-            { cmd: "/fill", desc: "近くのタレットへ弾薬を均等補充（レイド中は無効）。" },
-            { cmd: "/turrets", desc: "周囲のタレット射程・対象を一括設定。" },
-            { cmd: "/off  /on", desc: "拠点の炉や作業台を一括停止・起動。" },
-            { cmd: "/craftarb", desc: "近くの旋盤・レプリケーターで弾薬を自動作成。" },
-            { cmd: "/spy", desc: "デジタル望遠鏡で野生恐竜のステータスを表示。" },
-            { cmd: "/raidalert", desc: "拠点襲撃アラートを連携。" }
           ]
         },
-        commands: {
-          eyebrow: "コマンド一覧",
-          title: "全コマンド検索（上級者向け）",
-          lead: "覚える必要はありません。必要なときだけ開いて検索してください。",
-          drawerSummary: "全コマンド＆エイリアス一覧を開く（検索付き）",
-          searchPh: "コマンドを検索（例: /duel, /fill, /missions, /bounty）...",
-          list: [
-            { cmd: "/yes  |  /no", copy: "/yes", cat: "共通", desc: "画面の案内に回答（納品・キット・決闘・チーム・言語）。" },
-            { cmd: "/me", copy: "/me", cat: "基本", desc: "ポイント・ランク・キット・ミッションを一括表示。" },
-            { cmd: "/kit", copy: "/kit", cat: "基本", desc: "利用可能なキットを確認・受取。" },
-            { cmd: "/shop", copy: "/shop", cat: "基本", desc: "ショップ確認＆購入（/buy <id>）。" },
-            { cmd: "/arena", copy: "/arena", cat: "基本", desc: "コロシアム観客席へ移動（/colosseum）。" },
-            { cmd: "/duel", copy: "/duel 1v1", cat: "コロシアム", desc: "決闘を作成（1v1, 3v3, 1v1dino, 3v3dino, ffa, bola, club）。" },
-            { cmd: "/join", copy: "/join", cat: "コロシアム", desc: "募集中の決闘に参加。" },
-            { cmd: "/team", copy: "/team", cat: "コロシアム", desc: "固定チームを作成・管理。" },
-            { cmd: "/bet", copy: "/bet blue 1000", cat: "コロシアム", desc: "最大10,000 ptsを賭ける。" },
-            { cmd: "/missions", copy: "/missions", cat: "経済", desc: "デイリーPvEミッション確認（Z-Marketで /yes 納品）。" },
-            { cmd: "/sell", copy: "/sell", cat: "経済", desc: "Z-Marketで資源を売却。" },
-            { cmd: "/bounty  |  /track", copy: "/bounty", cat: "PvP", desc: "賞金首確認＆レーダー追跡。" },
-            { cmd: "/raidtime", copy: "/raidtime", cat: "PvP", desc: "レイド時間帯のライブ表示。" },
-            { cmd: "/fill  |  /turrets", copy: "/fill", cat: "拠点", desc: "タレット補充＆一括設定。" },
-            { cmd: "/off  |  /on  |  /spy", copy: "/spy", cat: "拠点", desc: "設備一括切替＆デジタル望遠鏡。" },
-            { cmd: "/help", copy: "/help", cat: "ヘルプ", desc: "ゲーム内ヘルプを表示。" }
-          ]
+        patches: {
+          eyebrow: "CHANGELOG",
+          title: "Patch Notes",
+          lead: "Clear, human-readable breakdown of every recent improvement and balance update on the server.",
+          viewAll: "View Full Patch Archive"
         },
-        copied: "コピーしました！",
-        footerLeft: "© @znewgen2026 · Ragnarok PvP x15 [3Man] · 100% Vanilla",
-        footerRight: "公式Discord"
+        footer: {
+          left: "Z NEW GEN · Ragnarok PvP x15 [3Man] · Pre-Aquatica v361.7",
+          links: [
+            { href: "connect.html?lang=en", label: "Connect" },
+            { href: "tienda.html?lang=en", label: "Catalog" },
+            { href: "parches.html?lang=en", label: "Patch Archive" },
+            { href: "https://discord.gg/gc89dKsDYE", label: "Official Discord", ext: true }
+          ]
+        }
       }
     };
 
-    const ICONS = {
-      cart: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
-      notes: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
-      play: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
-      discord: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-      check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      user: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-      gift: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
-      swords: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>',
-      flame: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
-      shield: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
-    };
-    const MASTER_ICONS = ["user", "gift", "cart", "swords"];
-
-    let lang = "es";
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    let lang = (urlLang === "en" || urlLang === "es") ? urlLang : (localStorage.getItem("zng_lang") === "en" ? "en" : "es");
+    let cmdCat = "all";
     let cmdQuery = "";
     let colorRegion = 0;
     let colorFam = "all";
     let colorQuery = "";
 
-    const COLOR_UI = {
-      es: {
-        summary: "Paleta Oficial de Colores de Dino (ARK Wiki · 100 Colores · /color)",
-        regionLabel: "Región del dino:",
-        wikiLink: "Referencia oficial: ARK Wiki Color IDs",
-        searchPh: "Buscar color por nombre o número (ej: 79, Cyan, Black, Gold, Magenta)...",
-        hint: "Haz clic en cualquier color para copiar /color <región> <id> y pegarlo dentro de Z-Market (150 pts).",
-        fams: [
-          { id: "all", label: "Todos (100)" },
-          { id: "red", label: "Rojos / Naranjas" },
-          { id: "blue", label: "Azules / Cian" },
-          { id: "green", label: "Verdes" },
-          { id: "yellow", label: "Amarillos / Oro" },
-          { id: "purple", label: "Morados / Rosas" },
-          { id: "mono", label: "Blancos / Negros" },
-          { id: "earth", label: "Naturales / Tierra" }
-        ]
-      },
-      en: {
-        summary: "Official ARK Wiki Dino Color Palette (100 Colors · /color)",
-        regionLabel: "Dino Region:",
-        wikiLink: "Official reference: ARK Wiki Color IDs",
-        searchPh: "Search color by name or ID (e.g. 79, Cyan, Black, Gold, Magenta)...",
-        hint: "Click any swatch to copy /color <region> <id> and paste it inside Z-Market (150 pts).",
-        fams: [
-          { id: "all", label: "All (100)" },
-          { id: "red", label: "Red / Orange" },
-          { id: "blue", label: "Blue / Cyan" },
-          { id: "green", label: "Green" },
-          { id: "yellow", label: "Yellow / Gold" },
-          { id: "purple", label: "Purple / Pink" },
-          { id: "mono", label: "White / Black" },
-          { id: "earth", label: "Natural / Earth" }
-        ]
-      },
-      ja: {
-        summary: "ARK公式Wiki準拠 恐竜カラーパレット（全100色・/color）",
-        regionLabel: "部位リージョン:",
-        wikiLink: "公式参照: ARK Wiki Color IDs",
-        searchPh: "色名または番号で検索（例: 79, Cyan, Black, Gold）...",
-        hint: "クリックで /color <部位> <ID> をコピーし、Z-Market内で貼り付けて染色（150 pts）。",
-        fams: [
-          { id: "all", label: "すべて (100)" },
-          { id: "red", label: "赤・オレンジ" },
-          { id: "blue", label: "青・シアン" },
-          { id: "green", label: "緑" },
-          { id: "yellow", label: "黄・ゴールド" },
-          { id: "purple", label: "紫・ピンク" },
-          { id: "mono", label: "白・黒・灰" },
-          { id: "earth", label: "自然色" }
-        ]
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function setLang(next) {
+      lang = (next === "en") ? "en" : "es";
+      localStorage.setItem("zng_lang", lang);
+      document.documentElement.lang = lang;
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", u);
+      renderAll();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mainNav").classList.toggle("open");
+    }
+
+    function copyCmd(text, btn) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const d = CONTENT[lang].cmdSec;
+      btn.classList.add("copied");
+      btn.innerHTML = ICONS.check + "<span>" + esc(d.copied) + "</span>";
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICONS.copy + "<span>" + esc(d.copy) + "</span>";
+      }, 1200);
+    }
+
+    function renderCommands() {
+      const root = document.getElementById("cmdGridRoot");
+      if (!root) return;
+      const d = CONTENT[lang].cmdSec;
+      const q = cmdQuery.trim().toLowerCase();
+      const filtered = d.items.filter(item => {
+        if (cmdCat !== "all" && item.cat !== cmdCat) return false;
+        if (!q) return true;
+        return item.cmd.toLowerCase().includes(q) || item.alias.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.catLbl.toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        root.innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--muted);">${esc(d.empty)}</div>`;
+        return;
       }
-    };
+      root.innerHTML = filtered.map(item => `
+        <div class="cmd-row">
+          <div>
+            <div class="cmd-top">
+              <span class="cmd-code">${esc(item.cmd)}</span>
+              <span class="cmd-cat">${esc(item.catLbl)}</span>
+            </div>
+            <p class="cmd-desc" style="margin-top:8px;">${esc(item.desc)}</p>
+          </div>
+          <div class="cmd-foot">
+            <span class="cmd-alias">${esc(item.alias)}</span>
+            <button type="button" class="copy-btn" onclick="copyCmd('${esc(item.copy)}', this)">${ICONS.copy}<span>${esc(d.copy)}</span></button>
+          </div>
+        </div>
+      `).join("");
+    }
 
     function renderColorGrid() {
       const root = document.getElementById("colorGridRoot");
@@ -1315,7 +1755,7 @@
           <button type="button" class="color-card" onclick="copyColorCard('${cmd}', this)" title="${esc(cmd)} · ${esc(c.hex)}">
             <span class="color-swatch" style="background:${esc(c.hex)};"></span>
             <span class="color-meta">
-              <span class="color-id">#${c.id} · /color ${colorRegion} ${c.id}</span>
+              <span class="color-id">#${c.id} · ${esc(cmd)}</span>
               <span class="color-name">${esc(c.name)}</span>
             </span>
           </button>
@@ -1328,356 +1768,363 @@
       btn.classList.add("copied");
       const idEl = btn.querySelector(".color-id");
       const prev = idEl ? idEl.textContent : "";
-      if (idEl) idEl.textContent = DATA[lang].copied + " " + cmd;
+      if (idEl) idEl.textContent = (lang === "en" ? "Copied: " : "Copiado: ") + cmd;
       setTimeout(() => {
         btn.classList.remove("copied");
         if (idEl) idEl.textContent = prev;
       }, 1100);
     }
 
+    function setCmdCat(c) {
+      cmdCat = c;
+      document.querySelectorAll("[data-cmd-cat]").forEach(b => b.classList.toggle("active", b.dataset.cmdCat === c));
+      renderCommands();
+    }
+
     function setColorRegion(r) {
       colorRegion = r;
-      document.querySelectorAll(".region-pill").forEach(el => {
-        el.classList.toggle("active", Number(el.dataset.region) === r);
-      });
+      document.querySelectorAll("[data-region]").forEach(b => b.classList.toggle("active", Number(b.dataset.region) === r));
       renderColorGrid();
     }
 
     function setColorFam(f) {
       colorFam = f;
-      document.querySelectorAll(".fam-pill").forEach(el => {
-        el.classList.toggle("active", el.dataset.fam === f);
-      });
+      document.querySelectorAll("[data-fam]").forEach(b => b.classList.toggle("active", b.dataset.fam === f));
       renderColorGrid();
     }
 
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function detectLang() {
-      const p = new URLSearchParams(location.search).get("lang");
-      if (p && DATA[p]) return p;
-      const saved = localStorage.getItem("znewgen_lang");
-      if (saved && DATA[saved]) return saved;
-      const nav = (navigator.language || "es").toLowerCase();
-      if (nav.startsWith("ja")) return "ja";
-      if (nav.startsWith("en")) return "en";
-      return "es";
-    }
-
-    function copyCmd(text, btn) {
-      navigator.clipboard?.writeText(text).catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = DATA[lang].copied;
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.classList.remove("copied");
-      }, 1100);
-    }
-
-    function renderCmdRows() {
-      const root = document.getElementById("cmdListRoot");
-      if (!root) return;
-      const q = cmdQuery.trim().toLowerCase();
-      const rows = DATA[lang].commands.list.filter(item =>
-        !q || (item.cmd + " " + item.cat + " " + item.desc).toLowerCase().includes(q)
-      );
-      root.innerHTML = rows.map(item => `
-        <div class="cmd-row">
-          <div class="cmd-row-top">
-            <button type="button" class="cmd-chip" onclick="copyCmd('${esc(item.copy)}', this)">${esc(item.cmd)}</button>
-            <span class="cmd-cat">${esc(item.cat)}</span>
+    function renderLatestPatch() {
+      const notes = Array.isArray(window.PATCH_NOTES) ? window.PATCH_NOTES : [];
+      if (!notes.length) return "";
+      const latest = notes[0];
+      const badge = latest.badge?.[lang] || latest.badge?.es || latest.version;
+      const title = latest.title?.[lang] || latest.title?.es || "";
+      const summary = latest.summary?.[lang] || latest.summary?.es || "";
+      const sectionsHtml = (latest.sections || []).map(sec => {
+        const stitle = sec.title?.[lang] || sec.title?.es || "";
+        const itemsHtml = (sec.items || []).map(it => `
+          <div class="patch-item">
+            <span class="patch-tag">${esc(it.tag?.[lang] || it.tag?.es || "")}</span>
+            <h4>${esc(it.title?.[lang] || it.title?.es || "")}</h4>
+            <p>${esc(it.detail?.[lang] || it.detail?.es || "")}</p>
           </div>
-          <div class="cmd-desc">${esc(item.desc)}</div>
+        `).join("");
+        return `
+          <div class="patch-group">
+            <div class="patch-group-title">${esc(stitle)}</div>
+            <div class="patch-items">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="patch-card">
+          <div class="patch-head">
+            <div>
+              <span class="patch-badge">${esc(latest.version)} · ${esc(badge)} · ${esc(latest.date)}</span>
+              <h3 style="font-size:1.3rem;margin-bottom:8px;">${esc(title)}</h3>
+              <p style="color:var(--text-soft);font-size:0.92rem;max-width:860px;">${esc(summary)}</p>
+            </div>
+            <a class="btn btn-ghost" href="parches.html?lang=${lang}">${esc(CONTENT[lang].patches.viewAll)}${ICONS.ext}</a>
+          </div>
+          ${sectionsHtml}
         </div>
-      `).join("");
+      `;
     }
 
-    function render() {
-      const d = DATA[lang];
-      document.documentElement.lang = lang;
-      document.title = d.pageTitle;
-      ["ES", "EN", "JA"].forEach(code => {
-        document.getElementById("btn" + code).classList.toggle("active", lang === code.toLowerCase());
-      });
+    function renderAll() {
+      const d = CONTENT[lang];
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
 
-      document.getElementById("topNav").innerHTML = d.nav.map(n => `
-        <a class="nav-btn ${n.ext ? "ext" : ""}" href="${esc(n.href)}">${n.icon ? ICONS[n.icon] : ""}${esc(n.label)}</a>
+      document.getElementById("mainNav").innerHTML = d.nav.map(n => `
+        <a class="nav-link ${n.accent ? "accent" : ""}" href="${n.href}" onclick="document.getElementById('mainNav').classList.remove('open')">${esc(n.label)}</a>
       `).join("");
 
-      document.getElementById("app").innerHTML = `
-        <section class="hero" id="inicio">
-          <div class="hero-badge">${ICONS.shield}${esc(d.hero.badge)}</div>
-          <h1>${esc(d.hero.title)}</h1>
-          <p>${esc(d.hero.sub)}</p>
-          <div class="cta-row">
-            <a class="btn-primary" href="connect.html?lang=${lang}">${ICONS.play}${esc(d.hero.btnPlay)}</a>
-            <a class="btn-secondary" href="tienda.html?lang=${lang}">${ICONS.cart}${esc(d.hero.btnShop)}</a>
-            <a class="btn-secondary" href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">${ICONS.discord}${esc(d.hero.btnDiscord)}</a>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">${esc(d.quick.eyebrow)}</span>
-              <h2>${esc(d.quick.title)}</h2>
-              <p class="sub-lead">${esc(d.quick.lead)}</p>
+      const main = document.getElementById("top");
+      main.innerHTML = `
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="hero-emblem-row">
+              <img src="img/logo-znewgen.svg" alt="Z New Gen" />
+              <span class="hero-pill">${esc(d.hero.pill)}</span>
             </div>
-          </div>
-          <div class="grid-3">
-            ${d.quick.steps.map(s => `
-              <article class="card">
-                <div class="step-num">${esc(s.num)}</div>
-                <h3>${esc(s.title)}</h3>
-                <p>${esc(s.body)}</p>
-              </article>
-            `).join("")}
-          </div>
-          <div class="yesno-banner">
-            <div>
-              <h3>${esc(d.quick.yesnoTitle)}</h3>
-              <p>${esc(d.quick.yesnoBody)}</p>
+            <h1>${esc(d.hero.title)}</h1>
+            <p>${esc(d.hero.desc)}</p>
+            <div class="cta-row">
+              <a class="btn btn-tek" href="connect.html?lang=${lang}">${ICONS.play}<span>${esc(d.hero.btnPlay)}</span></a>
+              <a class="btn btn-ghost" href="tienda.html?lang=${lang}">${esc(d.hero.btnShop)}</a>
+              <a class="btn btn-ghost" href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">${esc(d.hero.btnDiscord)}${ICONS.ext}</a>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="cmd-chip" onclick="copyCmd('/yes', this)">/yes</button>
-              <button type="button" class="cmd-chip" onclick="copyCmd('/no', this)">/no</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">${esc(d.masters.eyebrow)}</span>
-              <h2>${esc(d.masters.title)}</h2>
-              <p class="sub-lead">${esc(d.masters.lead)}</p>
-            </div>
-          </div>
-          <div class="grid-4">
-            ${d.masters.items.map((m, i) => `
-              <article class="card highlight">
-                <div class="card-head-ico">
-                  <span class="ico-badge">${ICONS[MASTER_ICONS[i]] || ""}</span>
-                  <span class="pill pill-${esc(m.tone)}" style="margin-bottom:0;">${esc(m.pill)}</span>
+            <div class="hero-metrics">
+              ${d.hero.metrics.map(m => `
+                <div class="metric">
+                  <span class="metric-val">${esc(m.val)}</span>
+                  <span class="metric-lbl">${esc(m.lbl)}</span>
                 </div>
-                <div style="margin:4px 0 10px;">
-                  <button type="button" class="cmd-chip" onclick="copyCmd('${esc(m.cmd)}', this)">${esc(m.cmd)}</button>
-                </div>
-                <p>${esc(m.desc)}</p>
-              </article>
-            `).join("")}
+              `).join("")}
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="img/hero-ragnarok.svg" alt="Ragnarok Obelisk" />
+            <div class="hero-art-caption">
+              <span>${esc(d.hero.captionLeft)}</span>
+              <span>${esc(d.hero.captionRight)}</span>
+            </div>
           </div>
         </section>
 
-        <section class="section" id="tienda">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">${esc(d.economy.eyebrow)}</span>
-              <h2>${esc(d.economy.title)}</h2>
-              <p class="sub-lead">${esc(d.economy.lead)}</p>
-            </div>
-          </div>
-          <div class="art-banner" style="background-image:url('img/market-oasis.svg');">
-            <div class="art-banner-inner">
-              <h3>${esc(d.economy.bannerTitle)}</h3>
-              <p>${esc(d.economy.bannerSub)}</p>
-            </div>
-          </div>
-          <div class="grid-2">
-            <article class="card highlight" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
-              <div>
-                <span class="pill pill-emerald">96 ítems · 4 kits · 26 ventas</span>
-                <h3>${esc(d.economy.ctaTitle)}</h3>
-                <p>${esc(d.economy.ctaBody)}</p>
-              </div>
-              <div>
-                <a class="btn-primary" href="tienda.html?lang=${lang}">${esc(d.economy.ctaBtn)}</a>
-              </div>
-            </article>
-            <article class="card">
-              <h3>${esc(d.economy.waysTitle)}</h3>
-              <ul>
-                ${d.economy.ways.map(w => `<li>${esc(w)}</li>`).join("")}
-              </ul>
-            </article>
-          </div>
-          <details class="drawer">
-            <summary>${esc(d.economy.moreSummary)}</summary>
-            <div class="drawer-body">
-              <div class="grid-2" style="margin-top:10px;">
-                ${d.economy.moreItems.map(it => `
-                  <div class="cmd-row">
-                    <strong style="color:var(--gold-bright);font-size:0.93rem;">${esc(it.title)}</strong>
-                    <div class="cmd-desc">${esc(it.body)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </details>
-          <details class="drawer">
-            <summary>${esc((COLOR_UI[lang] || COLOR_UI.es).summary)}</summary>
-            <div class="drawer-body">
-              <div class="color-toolbar">
-                <div class="color-pill-group">
-                  <span style="font-size:0.82rem;color:var(--text-soft);font-weight:600;">${esc((COLOR_UI[lang] || COLOR_UI.es).regionLabel)}</span>
-                  ${[0, 1, 2, 3, 4, 5].map(r => `<button type="button" class="color-pill region-pill ${colorRegion === r ? "active" : ""}" data-region="${r}" onclick="setColorRegion(${r})">${r}</button>`).join("")}
-                </div>
-                <a href="https://ark.wiki.gg/wiki/Color_IDs" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--gold-bright);text-decoration:underline;">${esc((COLOR_UI[lang] || COLOR_UI.es).wikiLink)}</a>
-              </div>
-              <div class="color-pill-group" style="margin-bottom:8px;">
-                ${(COLOR_UI[lang] || COLOR_UI.es).fams.map(f => `<button type="button" class="color-pill fam-pill ${colorFam === f.id ? "active" : ""}" data-fam="${f.id}" onclick="setColorFam('${f.id}')">${esc(f.label)}</button>`).join("")}
-              </div>
-              <input type="search" class="search-box" placeholder="${esc((COLOR_UI[lang] || COLOR_UI.es).searchPh)}" value="${esc(colorQuery)}" oninput="colorQuery=this.value;renderColorGrid();" />
-              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">${esc((COLOR_UI[lang] || COLOR_UI.es).hint)}</div>
-              <div class="color-grid" id="colorGridRoot"></div>
-            </div>
-          </details>
-        </section>
-
-        <section class="section" id="coliseo">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">${esc(d.events.eyebrow)}</span>
-              <h2>${esc(d.events.title)}</h2>
-              <p class="sub-lead">${esc(d.events.lead)}</p>
-            </div>
-          </div>
-          <div class="art-banner" style="background-image:url('img/valhalla-arena.svg');">
-            <div class="art-banner-inner" style="max-width:100%;width:100%;">
-              <h3>${esc(d.events.bannerTitle)}</h3>
-              <p>${esc(d.events.bannerSub)}</p>
-              <div class="phase-strip">
-                ${d.events.valhallaPhases.map(p => `
-                  <div class="phase-pill">
-                    <strong>${esc(p.k)}</strong>
-                    <span>${esc(p.v)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-          <div class="grid-2">
-            <article class="card highlight">
-              <div class="card-head-ico">
-                <span class="ico-badge">${ICONS.swords}</span>
-                <span class="pill pill-lavender" style="margin-bottom:0;">${esc(d.events.colosseum.pill)}</span>
-              </div>
-              <h3>${esc(d.events.colosseum.title)}</h3>
-              <p>${esc(d.events.colosseum.body)}</p>
-              <ul>
-                ${d.events.colosseum.bullets.map(b => `<li>${esc(b)}</li>`).join("")}
-              </ul>
-            </article>
-            <article class="card">
-              <div class="card-head-ico">
-                <span class="ico-badge">${ICONS.flame}</span>
-                <span class="pill pill-amber" style="margin-bottom:0;">${esc(d.events.valhalla.pill)}</span>
-              </div>
-              <h3>${esc(d.events.valhalla.title)}</h3>
-              <p>${esc(d.events.valhalla.body)}</p>
-              <ul>
-                ${d.events.valhalla.bullets.map(b => `<li>${esc(b)}</li>`).join("")}
-              </ul>
-            </article>
-          </div>
-          <details class="drawer">
-            <summary>${esc(d.events.colGuideSummary)}</summary>
-            <div class="drawer-body">
-              <div class="grid-2" style="margin-top:12px;">
-                ${d.events.colGuide.map(g => `
-                  <div class="card" style="padding:16px;">
-                    <h3 style="font-size:0.98rem;color:var(--gold-bright);margin-bottom:10px;">${esc(g.title)}</h3>
-                    <div style="display:grid;gap:8px;">
-                      ${g.steps.map(st => `
-                        <div class="cmd-row">
-                          <div><button type="button" class="cmd-chip" onclick="copyCmd('${esc(st.cmd)}', this)">${esc(st.cmd)}</button></div>
-                          <div class="cmd-desc">${esc(st.desc)}</div>
-                        </div>
-                      `).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <section class="section" id="reglas">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">${esc(d.rules.eyebrow)}</span>
-              <h2>${esc(d.rules.title)}</h2>
-              <p class="sub-lead">${esc(d.rules.lead)}</p>
-            </div>
-          </div>
-          <div class="art-banner" style="background-image:url('img/biomes-wild.svg');">
-            <div class="art-banner-inner">
-              <h3>${esc(d.rules.bannerTitle)}</h3>
-              <p>${esc(d.rules.bannerSub)}</p>
-            </div>
-          </div>
-          <div class="grid-4">
-            ${d.rules.rates.map(r => `
-              <article class="card">
-                <span class="pill pill-${esc(r.tone)}">${esc(r.pill)}</span>
-                <h3>${esc(r.title)}</h3>
-                <p>${esc(r.body)}</p>
-              </article>
-            `).join("")}
-          </div>
-          <details class="drawer">
-            <summary>${esc(d.rules.extraSummary)}</summary>
-            <div class="drawer-body">
-              <div class="cmd-list" style="margin-top:10px;">
-                ${d.rules.extraTools.map(t => `
-                  <div class="cmd-row">
-                    <div><button type="button" class="cmd-chip" onclick="copyCmd('${esc(t.cmd.split(' ')[0])}', this)">${esc(t.cmd)}</button></div>
-                    <div class="cmd-desc">${esc(t.desc)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </details>
-        </section>
-
+        <!-- COMMANDS -->
         <section class="section" id="comandos">
-          <div class="section-head">
+          <div class="section-header">
             <div>
-              <span class="eyebrow">${esc(d.commands.eyebrow)}</span>
-              <h2>${esc(d.commands.title)}</h2>
-              <p class="sub-lead">${esc(d.commands.lead)}</p>
+              <div class="eyebrow"><span class="eyebrow-bar"></span>${esc(d.cmdSec.eyebrow)}</div>
+              <h2>${esc(d.cmdSec.title)}</h2>
+              <p class="section-lead">${esc(d.cmdSec.lead)}</p>
             </div>
           </div>
-          <details class="drawer">
-            <summary>${esc(d.commands.drawerSummary)}</summary>
-            <div class="drawer-body">
-              <input type="search" class="search-box" id="cmdSearchInput" placeholder="${esc(d.commands.searchPh)}" value="${esc(cmdQuery)}" oninput="cmdQuery=this.value;renderCmdRows();" />
-              <div class="cmd-list" id="cmdListRoot"></div>
+
+          <div class="toolbar">
+            <div class="tabs">
+              ${d.cmdSec.cats.map(c => `
+                <button type="button" class="tab-btn ${cmdCat === c.id ? "active" : ""}" data-cmd-cat="${c.id}" onclick="setCmdCat('${c.id}')">${esc(c.label)}</button>
+              `).join("")}
             </div>
-          </details>
+            <div class="search-box">
+              ${ICONS.search}
+              <input type="search" value="${esc(cmdQuery)}" placeholder="${esc(d.cmdSec.searchPh)}" oninput="cmdQuery=this.value;renderCommands();" />
+            </div>
+          </div>
+
+          <div class="cmd-grid" id="cmdGridRoot"></div>
         </section>
 
-        <footer>
-          <span>${esc(d.footerLeft)}</span>
-          <a href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">${esc(d.footerRight)}</a>
+        <!-- VALHALLA WIKI -->
+        <section class="section" id="valhalla">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow blood"><span class="eyebrow-bar"></span>${esc(d.valhalla.eyebrow)}</div>
+              <h2>${esc(d.valhalla.title)}</h2>
+              <p class="section-lead">${esc(d.valhalla.lead)}</p>
+            </div>
+          </div>
+
+          <div class="art-stage">
+            <img src="img/valhalla-arena.svg" alt="Valhalla Arena" />
+            <div class="art-stage-bar">
+              <div class="art-stage-title">${esc(d.valhalla.stageTitle)}</div>
+              <div class="art-stage-meta">${esc(d.valhalla.stageMeta)}</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-blood">
+              <div class="card-kicker blood">${esc(d.valhalla.rulesTitle)}</div>
+              <ul class="clean-list blood">
+                ${d.valhalla.rules.map(r => `<li>${esc(r)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="card card-relic">
+              <div class="card-kicker relic">${esc(d.valhalla.warscoreTitle)}</div>
+              <p>${esc(d.valhalla.warscoreDesc)}</p>
+              <div class="ws-grid">
+                ${d.valhalla.wsItems.map(w => `
+                  <div class="ws-item">
+                    <div class="ws-pts">${esc(w.pts)}</div>
+                    <div class="ws-lbl">${esc(w.lbl)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <div class="card-kicker tek">${esc(d.valhalla.rosterTitle)}</div>
+            <p style="margin-bottom:14px;">${esc(d.valhalla.rosterDesc)}</p>
+            <div class="grid-2">
+              ${d.valhalla.rosterGroups.map(g => `
+                <div class="ws-item">
+                  <div class="card-kicker ${g.tone}" style="margin-bottom:4px;">${esc(g.kicker)}</div>
+                  <div style="font-size:0.86rem;color:var(--text-soft);line-height:1.55;">${esc(g.list)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="timeline">
+            ${d.valhalla.phases.map(p => `
+              <article class="phase-card ${p.tone}">
+                <div class="phase-meta">
+                  <span class="phase-step">${esc(p.step)}</span>
+                  <span class="phase-time">${esc(p.time)}</span>
+                  <span class="phase-tag">${esc(p.tag)}</span>
+                </div>
+                <div class="phase-body">
+                  <h3>${esc(p.title)}</h3>
+                  <p>${esc(p.body)}</p>
+                  ${p.note ? `<div class="phase-note ${p.noteTone || ""}">${esc(p.note)}</div>` : ""}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- COLOSSEUM WIKI -->
+        <section class="section" id="coliseo">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow emerald"><span class="eyebrow-bar"></span>${esc(d.colosseum.eyebrow)}</div>
+              <h2>${esc(d.colosseum.title)}</h2>
+              <p class="section-lead">${esc(d.colosseum.lead)}</p>
+            </div>
+          </div>
+
+          <div class="art-stage">
+            <img src="img/colosseum-arena.svg" alt="Colosseum Arena" />
+            <div class="art-stage-bar">
+              <div class="art-stage-title">${esc(d.colosseum.stageTitle)}</div>
+              <div class="art-stage-meta">${esc(d.colosseum.stageMeta)}</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            ${d.colosseum.cards.map(c => `
+              <div class="card">
+                <div class="card-kicker ${c.tone}">${esc(c.kicker)}</div>
+                <h3>${esc(c.title)}</h3>
+                <ul class="clean-list ${c.tone}">
+                  ${c.items.map(i => `<li>${esc(i)}</li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="callout tek">
+            ${ICONS.shield}
+            <div>
+              <div class="callout-title">${esc(d.colosseum.quickCmdTitle)}</div>
+              <p>${esc(d.colosseum.quickCmdBody)}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Z-MARKET & COLOR PALETTE -->
+        <section class="section" id="mercado">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow relic"><span class="eyebrow-bar"></span>${esc(d.market.eyebrow)}</div>
+              <h2>${esc(d.market.title)}</h2>
+              <p class="section-lead">${esc(d.market.lead)}</p>
+            </div>
+          </div>
+
+          <div class="art-stage">
+            <img src="img/market-oasis.svg" alt="Z-Market Sanctuary" />
+            <div class="art-stage-bar">
+              <div class="art-stage-title">${esc(d.market.stageTitle)}</div>
+              <div class="art-stage-meta">${esc(d.market.stageMeta)}</div>
+            </div>
+          </div>
+
+          <div class="card card-relic" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin-bottom:4px;">${esc(d.market.ctaTitle)}</h3>
+              <p style="max-width:720px;">${esc(d.market.ctaDesc)}</p>
+            </div>
+            <a class="btn btn-tek" href="tienda.html?lang=${lang}">${esc(d.market.ctaBtn)}${ICONS.ext}</a>
+          </div>
+
+          <div class="palette-panel">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+              <div>
+                <h3 style="margin-bottom:4px;">${esc(d.market.paletteTitle)}</h3>
+                <p style="color:var(--muted);font-size:0.86rem;max-width:680px;">${esc(d.market.paletteHint)}</p>
+              </div>
+              <div class="region-pills">
+                <span style="font-family:var(--mono);font-size:0.74rem;color:var(--muted);margin-right:4px;">${esc(d.market.regionLbl)}</span>
+                ${[0,1,2,3,4,5].map(r => `
+                  <button type="button" class="region-pill ${colorRegion === r ? "active" : ""}" data-region="${r}" onclick="setColorRegion(${r})">${r}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="tabs">
+                ${d.market.fams.map(f => `
+                  <button type="button" class="tab-btn ${colorFam === f.id ? "active" : ""}" data-fam="${f.id}" onclick="setColorFam('${f.id}')">${esc(f.label)}</button>
+                `).join("")}
+              </div>
+              <div class="search-box">
+                ${ICONS.search}
+                <input type="search" value="${esc(colorQuery)}" placeholder="${esc(d.market.searchPh)}" oninput="colorQuery=this.value;renderColorGrid();" />
+              </div>
+            </div>
+
+            <div class="color-grid" id="colorGridRoot"></div>
+          </div>
+        </section>
+
+        <!-- RAGNAROK WORLD & RULES -->
+        <section class="section" id="mundo">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-bar"></span>${esc(d.world.eyebrow)}</div>
+              <h2>${esc(d.world.title)}</h2>
+              <p class="section-lead">${esc(d.world.lead)}</p>
+            </div>
+          </div>
+
+          <div class="art-stage">
+            <img src="img/biomes-wild.svg" alt="Ragnarok Biomes" />
+            <div class="art-stage-bar">
+              <div class="art-stage-title">${esc(d.world.stageTitle)}</div>
+              <div class="art-stage-meta">${esc(d.world.stageMeta)}</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            ${d.world.cards.map(c => `
+              <div class="card">
+                <div class="card-kicker ${c.tone}">${esc(c.kicker)}</div>
+                <h3>${esc(c.title)}</h3>
+                <ul class="clean-list ${c.tone}">
+                  ${c.items.map(i => `<li>${esc(i)}</li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- PATCH NOTES -->
+        <section class="section" id="parches">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-bar"></span>${esc(d.patches.eyebrow)}</div>
+              <h2>${esc(d.patches.title)}</h2>
+              <p class="section-lead">${esc(d.patches.lead)}</p>
+            </div>
+          </div>
+          ${renderLatestPatch()}
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="img/logo-znewgen.svg" alt="Z New Gen" style="width:24px;height:24px;" />
+            <span>${esc(d.footer.left)}</span>
+          </div>
+          <div class="footer-links">
+            ${d.footer.links.map(l => `<a href="${l.href}" ${l.ext ? 'target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join("")}
+          </div>
         </footer>
       `;
 
-      renderCmdRows();
+      renderCommands();
       renderColorGrid();
     }
 
-    function setLang(next) {
-      if (!DATA[next]) return;
-      lang = next;
-      localStorage.setItem("znewgen_lang", next);
-      render();
-    }
-
-    setLang(detectLang());
+    document.documentElement.lang = lang;
+    renderAll();
   </script>
 </body>
 </html>
