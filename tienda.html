@@ -1,1411 +1,915 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Z NEW GEN · Tienda, Kits y Ventas (/shop & /sell)</title>
+  <title>Z NEW GEN · Catálogo Z-Shop</title>
   <link rel="icon" type="image/svg+xml" href="img/logo-znewgen.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0a0d;
-      --card: rgba(20, 18, 24, 0.9);
-      --border: rgba(230, 185, 106, 0.15);
-      --border-hi: rgba(230, 185, 106, 0.36);
-      --text: #f4eee4;
-      --text-soft: #ded6ca;
-      --muted: #a69c8e;
-      --gold: #e6b96a;
-      --gold-bright: #f7d694;
-      --emerald: #4fd1a5;
-      --sky: #70c6f5;
-      --shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
-      --display: "Cinzel", "Noto Sans JP", Georgia, serif;
-      --sans: "Plus Jakarta Sans", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
-      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --bg: #07080B;
+      --bg-elev: #0D1016;
+      --surface: #11151E;
+      --surface-hi: #161C28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F2F4F8;
+      --text-soft: #C6CEDD;
+      --muted: #8490A5;
+      --tek: #38D9F5;
+      --tek-bg: rgba(56, 217, 245, 0.10);
+      --tek-border: rgba(56, 217, 245, 0.30);
+      --relic: #D4AF6A;
+      --relic-bg: rgba(212, 175, 106, 0.10);
+      --relic-border: rgba(212, 175, 106, 0.30);
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.10);
+      --emerald-border: rgba(52, 211, 153, 0.30);
+      --blood: #F43F5E;
+      --blood-bg: rgba(244, 63, 94, 0.10);
+      --blood-border: rgba(244, 63, 94, 0.30);
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
       color: var(--text);
       background:
-        radial-gradient(960px 560px at 10% 10%, rgba(230, 185, 106, 0.08), transparent 65%),
-        radial-gradient(880px 520px at 90% 35%, rgba(79, 209, 165, 0.06), transparent 65%),
+        radial-gradient(960px 520px at 14% 0%, rgba(56, 217, 245, 0.06), transparent 60%),
+        radial-gradient(840px 500px at 88% 12%, rgba(212, 175, 106, 0.06), transparent 60%),
         var(--bg);
-      line-height: 1.72;
+      line-height: 1.62;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(11, 10, 13, 0.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 8, 11, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
-
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 13px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 0.98rem;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-bright), #a97327);
-      color: #0b0a0d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-      box-shadow: 0 6px 18px rgba(230, 185, 106, 0.34);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .back-link {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 12px;
       text-decoration: none;
-      color: var(--gold-bright);
-      background: rgba(230, 185, 106, 0.1);
-      border: 1px solid rgba(230, 185, 106, 0.34);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
+      color: var(--text);
     }
-
-    .back-link:hover {
-      background: rgba(230, 185, 106, 0.22);
-      border-color: var(--gold-bright);
+    .brand img { width: 34px; height: 34px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name {
+      font-family: var(--display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
     }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-link:hover { border-color: var(--tek-border); color: var(--tek); }
 
     .lang-switch {
       display: inline-flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-family: var(--sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .lang-btn.active {
-      background: var(--gold);
-      color: #0b0a0d;
-    }
-
-    .store-hero {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 36px 24px 22px;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      background: rgba(230, 185, 106, 0.1);
-      border: 1px solid rgba(230, 185, 106, 0.3);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .store-hero h1 {
-      font-family: var(--display);
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
-      letter-spacing: 0.06em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .store-hero p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 720px;
-      margin: 0 auto 20px;
-    }
-
-    .search-wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-wrap svg {
-      position: absolute;
-      left: 16px;
-      width: 18px;
-      height: 18px;
-      color: var(--gold);
-      pointer-events: none;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 13px 64px 13px 44px;
-      border-radius: 14px;
-      border: 1px solid var(--border-hi);
-      background: rgba(20, 18, 24, 0.92);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 0.92rem;
-      outline: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-      transition: border-color 0.18s ease;
-    }
-
-    .search-wrap input:focus {
-      border-color: var(--gold-bright);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 4px 9px;
       border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .search-clear:hover {
-      color: var(--gold-bright);
-      border-color: var(--gold);
-    }
-
-    main {
-      max-width: 1220px;
-      margin: 0 auto 60px;
-      padding: 0 24px;
-    }
-
-    .section-card {
-      background: var(--card);
-      border: 1px solid rgba(230, 185, 106, 0.32);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .cmd-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.018);
-    }
-
-    .filter-pill {
-      background: rgba(11, 10, 13, 0.62);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: var(--sans);
-      font-size: 0.81rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .filter-pill:hover {
-      border-color: rgba(230, 185, 106, 0.55);
-      color: var(--gold-bright);
-    }
-
-    .filter-pill.active {
-      background: rgba(230, 185, 106, 0.18);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-    }
-
-    .filter-count {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-    }
-
-    .filter-pill.active .filter-count {
-      background: rgba(230, 185, 106, 0.25);
-      color: var(--gold-bright);
-    }
-
-    .shop-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 24px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 10, 13, 0.4);
-    }
-
-    .shop-loc-pills {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .section-body {
-      padding: 24px;
-    }
-
-    .shop-cat-block {
-      margin-bottom: 34px;
-    }
-
-    .shop-cat-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .shop-cat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 13px 18px;
-      margin-bottom: 16px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(230, 185, 106, 0.12), rgba(11, 10, 13, 0.45));
-      border: 1px solid rgba(230, 185, 106, 0.3);
-    }
-
-    .shop-cat-head.emerald {
-      background: linear-gradient(90deg, rgba(79, 209, 165, 0.13), rgba(11, 10, 13, 0.45));
-      border-color: rgba(79, 209, 165, 0.34);
-    }
-
-    .shop-cat-head.sky {
-      background: linear-gradient(90deg, rgba(112, 198, 245, 0.12), rgba(11, 10, 13, 0.45));
-      border-color: rgba(112, 198, 245, 0.32);
-    }
-
-    .shop-cat-head-left {
-      display: flex;
-      flex-direction: column;
+      padding: 3px;
       gap: 2px;
     }
-
-    .shop-cat-title {
-      font-family: var(--display);
-      font-size: 1.05rem;
-      color: var(--gold-bright);
-      letter-spacing: 0.04em;
-      font-weight: 600;
-    }
-
-    .shop-cat-head.emerald .shop-cat-title {
-      color: var(--emerald);
-    }
-
-    .shop-cat-head.sky .shop-cat-title {
-      color: var(--sky);
-    }
-
-    .shop-cat-sub {
-      font-size: 0.8rem;
+    .lang-btn {
+      border: none;
+      background: transparent;
       color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--tek); color: #05070B; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 24px 88px;
     }
 
-    .shop-cat-head-right {
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(17, 21, 30, 0.94), rgba(11, 14, 21, 0.98));
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero-copy {
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .pill-gold {
-      color: var(--gold-bright);
-      background: rgba(230, 185, 106, 0.12);
-      border-color: rgba(230, 185, 106, 0.35);
-    }
-
-    .pill-emerald {
-      color: var(--emerald);
-      background: rgba(79, 209, 165, 0.12);
-      border-color: rgba(79, 209, 165, 0.35);
-    }
-
-    .pill-sky {
-      color: var(--sky);
-      background: rgba(112, 198, 245, 0.12);
-      border-color: rgba(112, 198, 245, 0.35);
-    }
-
-    .copy-btn {
-      background: rgba(230, 185, 106, 0.12);
-      border: 1px solid rgba(230, 185, 106, 0.38);
-      color: var(--gold-bright);
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .copy-btn:hover {
-      background: rgba(230, 185, 106, 0.25);
-      border-color: var(--gold-bright);
-    }
-
-    .copy-btn.copied {
-      background: rgba(79, 209, 165, 0.24);
-      border-color: var(--emerald);
-      color: #d1fae5;
-    }
-
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
-    }
-
-    .shop-card {
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(11, 10, 13, 0.74));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .shop-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(230, 185, 106, 0.54);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46);
-    }
-
-    .shop-card.is-kit {
-      border-color: rgba(79, 209, 165, 0.36);
-      background: linear-gradient(180deg, rgba(79, 209, 165, 0.055), rgba(11, 10, 13, 0.78));
-    }
-
-    .shop-card.is-kit:hover {
-      border-color: rgba(79, 209, 165, 0.68);
-    }
-
-    .shop-card-top {
-      display: flex;
-      gap: 14px;
-      padding: 16px 16px 12px;
-      align-items: center;
-    }
-
-    .shop-thumb {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: radial-gradient(circle at 50% 42%, rgba(230, 185, 106, 0.18), rgba(11, 10, 13, 0.88) 76%);
-      border: 1px solid rgba(230, 185, 106, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      overflow: hidden;
-    }
-
-    .shop-card.is-kit .shop-thumb {
-      background: radial-gradient(circle at 50% 42%, rgba(79, 209, 165, 0.2), rgba(11, 10, 13, 0.88) 76%);
-      border-color: rgba(79, 209, 165, 0.38);
-    }
-
-    .shop-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
-    }
-
-    .shop-id-badge {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 6px;
-      background: rgba(11, 10, 13, 0.88);
-      color: var(--gold-bright);
-      border: 1px solid rgba(230, 185, 106, 0.34);
-    }
-
-    .shop-thumb.is-dino {
-      background: radial-gradient(circle at 50% 50%, rgba(230, 185, 106, 0.16), rgba(11, 10, 13, 0.72));
-    }
-
-    .shop-thumb.is-dino img,
-    .pack-chip.is-dino img {
-      filter: invert(0.94) sepia(0.38) saturate(1.55) hue-rotate(4deg) brightness(1.06) drop-shadow(0 0 6px rgba(230, 185, 106, 0.34));
-    }
-
-    .shop-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .shop-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-
-    .shop-badge {
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 999px;
+      color: var(--relic);
+    }
+    .eyebrow-bar { width: 18px; height: 1.5px; background: currentColor; display: inline-block; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: 0.04em; }
+    .hero h1 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.18; }
+    .hero p { color: var(--text-soft); font-size: 0.92rem; max-width: 600px; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .metric {
+      background: var(--bg-elev);
       border: 1px solid var(--border);
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
-
-    .shop-badge.global {
-      color: var(--emerald);
-      border-color: rgba(79, 209, 165, 0.36);
-      background: rgba(79, 209, 165, 0.1);
-    }
-
-    .shop-badge.market {
-      color: var(--gold-bright);
-      border-color: rgba(230, 185, 106, 0.36);
-      background: rgba(230, 185, 106, 0.1);
-    }
-
-    .shop-badge.sky {
-      color: var(--sky);
-      border-color: rgba(112, 198, 245, 0.34);
-      background: rgba(112, 198, 245, 0.1);
-    }
-
-    .shop-title {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-
-    .shop-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .shop-price {
+    .metric-val {
+      display: block;
       font-family: var(--mono);
       font-size: 0.98rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--tek);
     }
-
-    .shop-price.sell {
-      color: var(--emerald);
-    }
-
-    .shop-subnote {
-      font-size: 0.75rem;
+    .metric-lbl {
+      display: block;
+      font-size: 0.72rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .pack-contents {
-      margin: 0 14px 12px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(11, 10, 13, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      flex: 1;
-    }
-
-    .pack-contents-head {
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .pack-chips {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 7px;
-    }
-
-    .pack-chip {
+    .hero-art {
+      position: relative;
+      border-left: 1px solid var(--border);
+      background: #090C12;
       display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 7px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      min-width: 0;
-    }
-
-    .pack-chip img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
-    }
-
-    .pack-chip-txt {
-      min-width: 0;
-      line-height: 1.22;
-    }
-
-    .pack-chip-name {
-      font-size: 0.74rem;
-      color: var(--text-soft);
-      font-weight: 500;
-      white-space: nowrap;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 240px;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-
-    .pack-chip-qty {
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      color: var(--gold-bright);
-      font-weight: 600;
+    .hero-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
     }
-
-    .shop-buy-bar {
+    .hero-art-bar {
+      position: relative;
+      z-index: 2;
+      padding: 12px 18px;
+      background: linear-gradient(180deg, transparent, rgba(7, 8, 11, 0.92) 45%);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 11px 14px;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 10, 13, 0.68);
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.03);
-      overflow: hidden;
-    }
-
-    .qty-btn {
-      width: 28px;
-      height: 30px;
-      border: none;
-      background: transparent;
-      color: var(--gold-bright);
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .qty-btn:hover {
-      background: rgba(230, 185, 106, 0.16);
-    }
-
-    .qty-val {
-      min-width: 28px;
-      text-align: center;
       font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--text);
-      font-weight: 600;
+      font-size: 0.72rem;
+      color: var(--text-soft);
     }
 
-    .buy-cmd-btn {
-      flex: 1;
-      min-width: 155px;
-      display: inline-flex;
+    /* MODE TABS & FILTERS */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .mode-bar {
+      display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 22px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(230, 185, 106, 0.42);
-      background: linear-gradient(135deg, rgba(230, 185, 106, 0.16), rgba(230, 185, 106, 0.06));
-      color: var(--gold-bright);
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.84rem;
       font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
-
-    .buy-cmd-btn:hover {
-      background: linear-gradient(135deg, rgba(230, 185, 106, 0.3), rgba(230, 185, 106, 0.14));
-      border-color: var(--gold-bright);
+    .mode-btn:hover { border-color: var(--tek-border); color: var(--tek); }
+    .mode-btn.active {
+      background: var(--tek-bg);
+      border-color: var(--tek-border);
+      color: var(--tek);
     }
-
-    .buy-cmd-btn.copied {
-      background: rgba(79, 209, 165, 0.24);
-      border-color: var(--emerald);
-      color: #d1fae5;
-    }
-
-    .buy-cmd-btn.kit-claim {
-      border-color: rgba(79, 209, 165, 0.45);
-      background: linear-gradient(135deg, rgba(79, 209, 165, 0.2), rgba(79, 209, 165, 0.08));
-      color: #a7f3d0;
-    }
-
-    .buy-cmd-btn.kit-claim:hover {
-      background: linear-gradient(135deg, rgba(79, 209, 165, 0.34), rgba(79, 209, 165, 0.14));
-      border-color: var(--emerald);
-    }
-
-    .buy-cmd-tag {
-      font-family: var(--sans);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      opacity: 0.85;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 20px 44px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      border-top: 1px solid var(--border);
-    }
-
-    footer a {
-      color: var(--gold-bright);
-      text-decoration: none;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 14, 20, 0.96);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
-      padding: 10px 20px;
-      border-radius: 999px;
+    .mode-count {
       font-family: var(--mono);
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-      opacity: 0;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+    }
+    .mode-btn.active .mode-count {
+      background: rgba(56, 217, 245, 0.22);
+      color: var(--tek);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 16, 22, 0.55);
+    }
+    .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .cat-btn:hover { border-color: var(--relic-border); color: var(--relic); }
+    .cat-btn.active {
+      background: var(--relic-bg);
+      border-color: var(--relic-border);
+      color: var(--relic);
+    }
+
+    .search-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 300px;
+      justify-content: flex-end;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 200;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      padding: 8px 12px 8px 34px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--tek-border); }
+    .sort-sel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 20px 22px 26px;
+    }
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--tek-border);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--surface-hi);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 5px;
+    }
+    .item-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .item-icon svg {
+      width: 26px;
+      height: 26px;
+      color: var(--tek);
+    }
+    .card-meta { flex: 1; min-width: 0; }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .badge.id { color: var(--tek); border-color: var(--tek-border); background: var(--tek-bg); }
+    .badge.breed { color: var(--emerald); border-color: var(--emerald-border); background: var(--emerald-bg); }
+    .badge.neuter { color: var(--blood); border-color: var(--blood-border); background: var(--blood-bg); }
+    .badge.market { color: var(--relic); border-color: var(--relic-border); background: var(--relic-bg); }
+    .card-title {
+      font-family: var(--sans);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
     }
 
-    @media (max-width: 780px) {
+    .contents-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .content-chip {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
 
-      .topbar-inner,
-      .store-hero,
-      main {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price {
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--relic);
+    }
+    .price.sell { color: var(--emerald); }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--tek-border);
+      background: var(--tek-bg);
+      color: var(--tek);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(56, 217, 245, 0.20); }
+    .copy-btn.copied {
+      border-color: var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+    .ico { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }
 
-      .cmd-filter-bar,
-      .shop-toolbar,
-      .section-body {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-      .shop-grid {
-        grid-template-columns: 1fr;
-      }
+    .footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-      .pack-chips {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { border-left: none; border-top: 1px solid var(--border); min-height: 190px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px 64px; }
+      .hero-copy { padding: 22px 18px; }
+      .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; padding: 14px; }
     }
   </style>
 </head>
-
 <body>
-
-  <nav class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
-      <a class="logo" id="logoLink" href="index.html">
-        <div class="logo-mark">Z</div>
-        <span id="logoLabel">Z NEW GEN · TIENDA</span>
+      <a class="brand" id="homeLink" href="index.html">
+        <img src="img/logo-znewgen.svg" alt="Z New Gen" />
+        <span class="brand-text">
+          <span class="brand-name">Z NEW GEN</span>
+          <span class="brand-sub">CATALOGO Z-SHOP</span>
+        </span>
       </a>
-      <div class="top-actions">
-        <a class="back-link" id="backLink" href="index.html"></a>
-        <a class="back-link" id="patchesLink" href="parches.html"></a>
+      <div class="nav-actions">
+        <a class="nav-link" id="backCodex" href="index.html">Volver al Códice</a>
+        <a class="nav-link" id="patchLink" href="parches.html">Notas del Parche</a>
+        <a class="nav-link" id="connectLink" href="connect.html">Conectar</a>
         <div class="lang-switch">
-          <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
-          <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" id="btnJA" onclick="setLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
         </div>
       </div>
-    </div>
-  </nav>
-
-  <header class="store-hero">
-    <div class="hero-badge" id="heroBadge"></div>
-    <h1 id="heroTitle"></h1>
-    <p id="heroSub"></p>
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-      <input id="searchInput" type="text" autocomplete="off" />
-      <button class="search-clear" id="clearBtn">Esc</button>
     </div>
   </header>
 
-  <main id="storeRoot"></main>
-
-  <footer id="footerText"></footer>
-  <div class="toast" id="toast"></div>
+  <main class="container" id="root"></main>
 
   <script src="shop_data.js"></script>
   <script>
-    let lang = "es";
-    let shopCat = "all";
-    let shopLoc = "all";
-    let query = "";
-    const shopQty = {};
+    const ICONS = {
+      copy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      shop: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+      kit: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+      sell: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+      fallbackDino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M6 19l2-7 4-5 5 1 2 4-4 2-1 5"/></svg>',
+      fallbackItem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+    };
 
-    const I18N = {
+    const UI = {
       es: {
-        logo: "Z NEW GEN · TIENDA",
-        back: "<- Volver a Guía del Servidor",
-        badge: "Catálogo Oficial en Vivo · Z-SHOP & /shopsell",
-        title: "Tienda Visual, Kits y Ventas",
-        sub: "Explora todos los packs, dinos, monturas, kits y lotes de venta con sus imágenes y contenido exacto. Ajusta la cantidad y copia el comando con 1 clic para pegarlo en el chat.",
-        searchPh: "Buscar ítems, dinos, monturas, kits o ventas... (ej. flak, c4, rock drake, railgun, miel, kit 4)",
-        toastPrefix: "Copiado:",
+        back: "Volver al Códice",
+        patches: "Notas del Parche",
+        connect: "Conectar",
+        eyebrow: "ECONOMÍA SIN LÍMITE DIARIO · Z-MARKET",
+        title: "Catálogo Oficial Z-Shop",
+        lead: "Consulta todos los ítems de compra (/s 1..4 y /b), kits gratuitos cada 20 min (/k) y recursos de venta rápida (/v) sincronizados directo con el servidor.",
+        artLeft: "Z-MARKET SANCTUARY · 0 % PVP",
+        artRight: "Sincronizado",
+        mItems: "Ítems en Tienda",
+        mKits: "Kits Gratis c/20m",
+        mSell: "Recursos Vendibles",
+        mCap: "Límite Diario",
+        mCapVal: "Sin Cap",
+        tabShop: "Tienda (/b)",
+        tabKits: "Kits Gratis (/k)",
+        tabSell: "Venta Rápida (/v)",
+        searchPh: "Buscar por nombre, ID o contenido (ej: Flak, Cryo, C4, Deinonychus)...",
+        sortAz: "Orden: A-Z",
+        sortAsc: "Precio: Menor a Mayor",
+        sortDesc: "Precio: Mayor a Menor",
         copied: "Copiado",
+        empty: "No hay artículos que coincidan con tu búsqueda.",
+        breedable: "Reproducible",
+        neutered: "Castrado",
+        marketOnly: "Z-Market",
+        freeEvery: "Gratis cada",
+        sellBatch: "Por lote de",
+        updated: "Catálogo generado",
         cats: [
-          { id: "all", label: "Todo el Catálogo" },
-          { id: "kits", label: "Kits" },
-          { id: "dinos", label: "Dinos" },
-          { id: "monturas", label: "Monturas" },
-          { id: "pvp", label: "PvP" },
+          { id: "all", label: "Todos" },
+          { id: "dinos", label: "Dinos y Élite" },
+          { id: "pvp", label: "Combate PvP" },
           { id: "consumibles", label: "Consumibles" },
-          { id: "materiales", label: "Materiales" },
-          { id: "tek", label: "Tek y Estaciones" },
-          { id: "elite", label: "Élite (Nvl 450)" },
-          { id: "god", label: "Titanes (GOD)" },
-          { id: "sell", label: "Vender (/sell)" }
-        ],
-        catSections: [
-          { id: "dinos", title: "Dinos Nivel 429 en Cryopod (+ Giga Nvl 149)", sub: "Castrados y con montura incluida donde indica (Solo Z-MARKET)", cmd: "/tienda dinos", tone: "sky" },
-          { id: "monturas", title: "Monturas de Combate y Farmeo", sub: "Armadura 60 a 70 listas para equipar (Solo Z-MARKET)", cmd: "/tienda monturas", tone: "" },
-          { id: "pvp", title: "Combate PvP, Armaduras y Raideo", sub: "Flak, armas, C4, cohetes y munición PvP (Global en todo el mapa)", cmd: "/tienda pvp", tone: "" },
-          { id: "consumibles", title: "Consumibles, Brebajes, Tameo y Crianza", sub: "Brebajes PvP, Mindwipe, Cerveza, Kibbles, Elixir, Cristal Primigenio, Cestas de Pesca, Leche, Repelente y más (Global)", cmd: "/tienda consumibles", tone: "emerald" },
-          { id: "materiales", title: "Materiales y Recursos Farmeables", sub: "Lingotes de Metal, Cemento, Electrónica, Obsidiana, Cristal, Pólvora, Sílice, Gemas, Gas y Madera Fúngica a precios cómodos (Global)", cmd: "/tienda materiales", tone: "emerald" },
-          { id: "tek", title: "Tek, Cryopods y Estaciones Industriales", sub: "Cryopods globales (T1) · Elemento, Traje Tek, Nevera Cryo, Pack Industrial y Caña Mastercraft (T6) en Z-MARKET", cmd: "/tienda tek", tone: "sky" },
-          { id: "elite", title: "Tienda Élite · Dinos Nivel 450 (100% Impronta)", sub: "19 dinos Élite Nivel 450 con 100% Impronta y castrados (Solo Z-MARKET)", cmd: "/tienda elite", tone: "" },
-          { id: "god", title: "Tienda GOD · Titanes de Extinction", sub: "Los 3 Titanes de Extinction (sin Cryopod, alimentación habilitada, fuera de Z-MARKET)", cmd: "/tienda god", tone: "" }
-        ],
-        kitsTitle: "Kits Disponibles (/kit)",
-        kitsSub: "Funcionan en cualquier punto del mapa · Kit 1 se recarga automáticamente cada 20 min",
-        sellTitle: "Vender Recursos en Z-MARKET (/shopsell)",
-        sellSub: "Vende lotes 100% farmeables en Ragnarok por puntos dentro de Z-MARKET",
-        locAll: "Todos los lugares",
-        locGlobal: "Global (Todo el Mapa)",
-        locMarket: "Solo Z-MARKET",
-        hint: "Ajusta la cantidad (- / +) y haz clic para copiar el comando exacto",
-        badgeGlobal: "Global",
-        badgeMarket: "Z-MARKET",
-        includes: "Contenido exacto del pack",
-        kitIncludes: "Todo lo que trae este Kit",
-        dinoNote: it => it.cat === "god"
-          ? `Titán · Sin Cryo`
-          : `Nvl ${it.level || 429} · Cryo${it.neutered ? " · Castrado" : ""}`,
-        armorLbl: a => `Arm. ${a}`,
-        qualLbl: q => q >= 3 ? "Calidad Alta" : (q === 2 ? "Calidad Media" : "Mejorado"),
-        freeUses: k => k.rechargeMinutes > 0
-          ? `${k.defaultAmount} usos gratis · recarga c/${k.rechargeMinutes}m`
-          : (k.defaultAmount > 0 ? `${k.defaultAmount} uso gratis incluido` : "Compra usos con puntos"),
-        claimKit: "Reclamar",
-        buyExtra: "Comprar usos",
-        copyTag: "Copiar",
-        sellBatch: a => `Lote de ${fmtPts(a)} unidades`,
-        emptyCat: "No se encontraron artículos con ese filtro o búsqueda.",
-        footer: "Z NEW GEN · Ragnarok PvP x15 [3Man] · Consulta reglas, horario de raideo, Valhalla y comandos en la Guía del Servidor."
+          { id: "materiales", label: "Materiales y Tameo" },
+          { id: "tek", label: "Tek y Cryos" },
+          { id: "monturas", label: "Monturas" }
+        ]
       },
       en: {
-        logo: "Z NEW GEN · SHOP",
-        back: "<- Back to Server Guide",
-        badge: "Official Live Catalog · Z-SHOP & /shopsell",
-        title: "Visual Shop, Kits & Selling",
-        sub: "Browse every pack, dino, saddle, kit & sell batch with official icons and exact contents. Pick a quantity and copy the chat command in 1 click.",
-        searchPh: "Search items, dinos, saddles, kits or sells... (e.g. flak, c4, rock drake, railgun, honey, kit 4)",
-        toastPrefix: "Copied:",
+        back: "Back to Codex",
+        patches: "Patch Notes",
+        connect: "Connect",
+        eyebrow: "CAP-FREE ECONOMY · Z-MARKET",
+        title: "Official Z-Shop Catalog",
+        lead: "Browse every shop item (/s 1..4 and /b), free kits every 20 min (/k), and quick-sell resources (/v) synced directly from live server files.",
+        artLeft: "Z-MARKET SANCTUARY · ZERO PVP",
+        artRight: "Synced",
+        mItems: "Shop Items",
+        mKits: "Free Kits / 20m",
+        mSell: "Sellable Items",
+        mCap: "Daily Cap",
+        mCapVal: "No Cap",
+        tabShop: "Shop (/b)",
+        tabKits: "Free Kits (/k)",
+        tabSell: "Quick Sell (/v)",
+        searchPh: "Search by name, ID, or content (e.g. Flak, Cryo, C4, Deinonychus)...",
+        sortAz: "Sort: A-Z",
+        sortAsc: "Price: Low to High",
+        sortDesc: "Price: High to Low",
         copied: "Copied",
+        empty: "No catalog entries match your filter.",
+        breedable: "Breedable",
+        neutered: "Neutered",
+        marketOnly: "Z-Market",
+        freeEvery: "Free every",
+        sellBatch: "Per batch of",
+        updated: "Catalog built",
         cats: [
-          { id: "all", label: "Full Catalog" },
-          { id: "kits", label: "Kits" },
-          { id: "dinos", label: "Dinos" },
-          { id: "monturas", label: "Saddles" },
-          { id: "pvp", label: "PvP" },
+          { id: "all", label: "All" },
+          { id: "dinos", label: "Dinos & Elite" },
+          { id: "pvp", label: "PvP Gear" },
           { id: "consumibles", label: "Consumables" },
-          { id: "materiales", label: "Materials" },
-          { id: "tek", label: "Tek & Stations" },
-          { id: "elite", label: "Elite (Lvl 450)" },
-          { id: "god", label: "Titans (GOD)" },
-          { id: "sell", label: "Sell (/sell)" }
-        ],
-        catSections: [
-          { id: "dinos", title: "Level 429 Dinos in Cryopod (+ Lvl 149 Giga)", sub: "Neutered with saddle included where listed (Z-MARKET only)", cmd: "/shop dinos", tone: "sky" },
-          { id: "monturas", title: "Combat & Farming Saddles", sub: "60 to 70 Armor saddles ready to equip (Z-MARKET only)", cmd: "/shop saddles", tone: "" },
-          { id: "pvp", title: "PvP Combat, Weapons & Raiding", sub: "Flak, guns, C4, rockets & PvP ammo (Global anywhere)", cmd: "/shop pvp", tone: "" },
-          { id: "consumibles", title: "Consumables, Brews, Taming & Raising", sub: "PvP brews, Mindwipe, Beer, Kibbles, Elixir, Primal Crystal, Fish Baskets, Milk, Bug Repellant & more (Global)", cmd: "/shop consumables", tone: "emerald" },
-          { id: "materiales", title: "Materials & Base Resources", sub: "Metal Ingots, Paste, Electronics, Obsidian, Crystal, Gunpowder, Silica, Gems, Gas & Fungal Wood at fair prices (Global)", cmd: "/shop materials", tone: "emerald" },
-          { id: "tek", title: "Tek, Cryopods & Industrial Stations", sub: "Cryopods global (T1) · Element, Tek Suit, Cryofridge, Industrial Pack & Mastercraft Fishing Rod (T6) in Z-MARKET", cmd: "/shop tek", tone: "sky" },
-          { id: "elite", title: "Elite Shop · Level 450 Dinos (100% Imprint)", sub: "19 endgame Level 450 Elite dinos with 100% Imprint, neutered (Z-MARKET only)", cmd: "/shop elite", tone: "" },
-          { id: "god", title: "GOD Shop · Extinction Titans", sub: "All 3 Extinction Titans (No Cryo, raid dino feeding enabled, spawn outside Z-MARKET)", cmd: "/shop god", tone: "" }
-        ],
-        kitsTitle: "Available Kits (/kit)",
-        kitsSub: "Work anywhere on the map · Kit 1 automatically recharges every 20m",
-        sellTitle: "Sell Resources at Z-MARKET (/shopsell)",
-        sellSub: "Turn in 100% farmable Ragnarok resource batches for points inside Z-MARKET",
-        locAll: "All locations",
-        locGlobal: "Global (Anywhere)",
-        locMarket: "Z-MARKET Only",
-        hint: "Adjust quantity (- / +) and click to copy the exact chat command",
-        badgeGlobal: "Global",
-        badgeMarket: "Z-MARKET",
-        includes: "Exact pack contents",
-        kitIncludes: "Everything inside this Kit",
-        dinoNote: it => it.cat === "god"
-          ? `Titan · No Cryo`
-          : `Lvl ${it.level || 429} · Cryo${it.neutered ? " · Neutered" : ""}`,
-        armorLbl: a => `${a} Armor`,
-        qualLbl: q => q >= 3 ? "High Quality" : (q === 2 ? "Mid Quality" : "Upgraded"),
-        freeUses: k => k.rechargeMinutes > 0
-          ? `${k.defaultAmount} free uses · recharges every ${k.rechargeMinutes}m`
-          : (k.defaultAmount > 0 ? `${k.defaultAmount} free use included` : "Purchase uses with points"),
-        claimKit: "Claim",
-        buyExtra: "Buy uses",
-        copyTag: "Copy",
-        sellBatch: a => `Batch of ${fmtPts(a)} items`,
-        emptyCat: "No items match that filter or search.",
-        footer: "Z NEW GEN · Ragnarok PvP x15 [3Man] · View rules, raid schedule, Valhalla & commands in the Server Guide."
+          { id: "materiales", label: "Materials & Taming" },
+          { id: "tek", label: "Tek & Cryos" },
+          { id: "monturas", label: "Saddles" }
+        ]
       },
       ja: {
-        logo: "Z NEW GEN · ショップ",
-        back: "<- サーバーガイドへ戻る",
-        badge: "公式ショップカタログ · Z-SHOP & /shopsell",
-        title: "ショップ・キット・資源買取",
-        sub: "全パック・恐竜・サドル・キット・買取バッチの中身をアイコン付きで確認できます。数量を選んで1クリックでチャットコマンドをコピー。",
-        searchPh: "アイテム・恐竜・サドル・キット・売却を検索... (例: flak, c4, rock drake, 蜂蜜, kit 4)",
-        toastPrefix: "コピーしました:",
+        back: "ガイドに戻る",
+        patches: "パッチノート",
+        connect: "接続方法",
+        eyebrow: "ポイント上限なし · Z-MARKET",
+        title: "公式 Z-Shop カタログ",
+        lead: "サーバー設定と完全同期されたショップ商品 (/s 1..4, /b)、20分毎の無料キット (/k)、一括売却リソース (/v) の全一覧です。",
+        artLeft: "Z-MARKET 安全地帯 · PvP禁止",
+        artRight: "同期済",
+        mItems: "ショップ商品",
+        mKits: "無料キット",
+        mSell: "売却対象",
+        mCap: "1日上限",
+        mCapVal: "上限なし",
+        tabShop: "ショップ (/b)",
+        tabKits: "無料キット (/k)",
+        tabSell: "一括売却 (/v)",
+        searchPh: "名前・ID・内容で検索 (例: Flak, Cryo, C4, エレメント)...",
+        sortAz: "並び順: A-Z",
+        sortAsc: "価格: 安い順",
+        sortDesc: "価格: 高い順",
         copied: "コピー済",
+        empty: "条件に一致するアイテムが見つかりませんでした。",
+        breedable: "繁殖可能",
+        neutered: "去勢済",
+        marketOnly: "Z-Market",
+        freeEvery: "無料リチャージ",
+        sellBatch: "1セット",
+        updated: "カタログ生成",
         cats: [
-          { id: "all", label: "全カテゴリ" },
-          { id: "kits", label: "キット" },
-          { id: "dinos", label: "恐竜" },
-          { id: "monturas", label: "サドル" },
-          { id: "pvp", label: "PvP" },
+          { id: "all", label: "すべて" },
+          { id: "dinos", label: "恐竜・エリート" },
+          { id: "pvp", label: "PvP装備" },
           { id: "consumibles", label: "消耗品" },
-          { id: "materiales", label: "資源・素材" },
-          { id: "tek", label: "Tek・設備" },
-          { id: "elite", label: "エリート (Lv.450)" },
-          { id: "god", label: "タイタン (GOD)" },
-          { id: "sell", label: "資源売却 (/sell)" }
-        ],
-        catSections: [
-          { id: "dinos", title: "Lv.429 恐竜（クライオポッド入り）＋ Lv.149 ギガノト", sub: "去勢済・記載のサドル付き（Z-MARKET限定）", cmd: "/shop dinos", tone: "sky" },
-          { id: "monturas", title: "戦闘＆採取用サドル", sub: "防御力60〜70の即戦力サドル（Z-MARKET限定）", cmd: "/shop saddles", tone: "" },
-          { id: "pvp", title: "PvP装備・武器・レイド弾薬", sub: "金属防具、銃、C4、ロケット、PvP弾薬（マップ全域対応）", cmd: "/shop pvp", tone: "" },
-          { id: "consumibles", title: "消耗品・回復薬・テイム＆育成", sub: "戦闘バフ薬、マインドワイプ、キブル、エリキシル、プライマルクリスタル、魚籠、ミルク、虫除け（全域）", cmd: "/shop consumables", tone: "emerald" },
-          { id: "materiales", title: "基本素材＆DLC資源", sub: "金属インゴット、セメント、電子基板、黒曜石、水晶、火薬、真珠、宝石、ガス、菌類木材（全域）", cmd: "/shop materials", tone: "emerald" },
-          { id: "tek", title: "Tek・クライオ・工業設備", sub: "クライオは全域対応 (T1) · エレメント・Tek装備・工業設備・名工の釣り竿 (T6) はZ-MARKET限定", cmd: "/shop tek", tone: "sky" },
-          { id: "elite", title: "エリートショップ · Lv.450 恐竜（刷り込み100%）", sub: "刷り込み100%・去勢済みのエンドゲーム用 Lv.450 エリート恐竜19種（Z-MARKET限定）", cmd: "/shop elite", tone: "" },
-          { id: "god", title: "GODショップ · タイタン3種", sub: "エクスティンクション・タイタン3種（クライオ不可・餌やり有効・Z-MARKET外）", cmd: "/shop god", tone: "" }
-        ],
-        kitsTitle: "利用可能なキット (/kit)",
-        kitsSub: "マップどこでも受取可 · Kit 1は20分ごとに自動チャージ",
-        sellTitle: "Z-MARKET 資源買取 (/shopsell)",
-        sellSub: "ラグナロクで採取できる資源バッチをZ-MARKET内でポイントに換金",
-        locAll: "すべて表示",
-        locGlobal: "全域利用可",
-        locMarket: "Z-MARKET限定",
-        hint: "数量（- / +）を調整してワンクリックでコマンドをコピー",
-        badgeGlobal: "全域OK",
-        badgeMarket: "Z-MARKET",
-        includes: "パック内容一覧",
-        kitIncludes: "キットに含まれる全アイテム",
-        dinoNote: it => it.cat === "god"
-          ? `タイタン · クライオ不可`
-          : `Lv.${it.level || 429} · クライオ${it.neutered ? " · 去勢済" : ""}`,
-        armorLbl: a => `防御 ${a}`,
-        qualLbl: q => q >= 3 ? "高品質" : (q === 2 ? "中品質" : "強化済"),
-        freeUses: k => k.rechargeMinutes > 0
-          ? `無料${k.defaultAmount}回 · ${k.rechargeMinutes}分毎チャージ`
-          : (k.defaultAmount > 0 ? `無料${k.defaultAmount}回付き` : "ポイントで購入"),
-        claimKit: "受取",
-        buyExtra: "追加購入",
-        copyTag: "コピー",
-        sellBatch: a => `${fmtPts(a)}個まとめて売却`,
-        emptyCat: "該当する商品はありません。",
-        footer: "Z NEW GEN · Ragnarok PvP x15 [3Man] · ルール・レイド時間・ヴァルハラ・コマンド一覧はサーバーガイドへ。"
+          { id: "materiales", label: "素材・テイム" },
+          { id: "tek", label: "Tek・クライオ" },
+          { id: "monturas", label: "サドル" }
+        ]
       }
     };
 
-    function fmtPts(n) { return Number(n || 0).toLocaleString("en-US"); }
-    function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-    function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-    function matchesSearch(text) {
-      const q = norm(query.trim());
-      if (!q) return true;
-      const hay = norm(text);
-      return q.split(/\s+/).every(tok => hay.includes(tok));
+    const VALID_LANGS = ["es", "en", "ja"];
+    const qLang = new URLSearchParams(window.location.search).get("lang");
+    const savedLang = localStorage.getItem("zng_lang");
+    let lang = VALID_LANGS.includes(qLang) ? qLang : (VALID_LANGS.includes(savedLang) ? savedLang : "es");
+    let mode = "shop";
+    let cat = "all";
+    let query = "";
+    let sortBy = "az";
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    function getShopQty(key) { return Math.max(1, shopQty[key] || 1); }
-    function stepShopQty(key, delta) {
-      shopQty[key] = Math.max(1, Math.min(99, getShopQty(key) + delta));
+
+    function setLang(next) {
+      lang = VALID_LANGS.includes(next) ? next : "es";
+      localStorage.setItem("zng_lang", lang);
+      document.documentElement.lang = lang;
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", u);
       render();
     }
-    function setShopCat(c) { shopCat = c; render(); }
-    function setShopLoc(l) { shopLoc = l; render(); }
 
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const t = I18N[lang];
-        if (btn) {
-          const oldHtml = btn.innerHTML;
-          btn.textContent = t.copied;
-          btn.classList.add("copied");
-          setTimeout(() => { btn.innerHTML = oldHtml; btn.classList.remove("copied"); }, 1200);
+    function normalizeCat(raw) {
+      const c = String(raw || "").toLowerCase();
+      if (c === "elite" || c === "god" || c === "dinos") return "dinos";
+      if (c === "tameo" || c === "materiales") return "materiales";
+      return c;
+    }
+
+    async function copyCommand(cmd, btn) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(cmd);
+          ok = true;
         }
-        const toast = document.getElementById("toast");
-        toast.textContent = `${t.toastPrefix} ${text}`;
-        toast.classList.add("show");
-        clearTimeout(window._t);
-        window._t = setTimeout(() => toast.classList.remove("show"), 1800);
-      });
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = cmd;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      if (btn) {
+        const prev = btn.innerHTML;
+        btn.classList.add("copied");
+        btn.innerHTML = ICONS.check + "<span>" + esc(UI[lang].copied) + "</span>";
+        setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = prev; }, 1300);
+      }
     }
 
-    function detectInitialLang() {
-      const p = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
-      if (p === "ja" || p === "jp") return "ja";
-      if (p === "en") return "en";
-      if (p === "es") return "es";
-      const nl = (navigator.language || "").toLowerCase();
-      if (nl.startsWith("ja")) return "ja";
-      return "es";
+    function pickName(obj) {
+      return String(obj?.[lang] || obj?.es || obj?.en || obj?.id || "").replace(/\|/g, "-");
     }
 
-    function setLang(l) {
-      if (!I18N[l]) l = "es";
-      lang = l;
-      document.documentElement.lang = l;
-      document.getElementById("btnES").classList.toggle("active", l === "es");
-      document.getElementById("btnEN").classList.toggle("active", l === "en");
-      document.getElementById("btnJA").classList.toggle("active", l === "ja");
-      render();
+    function renderGrid() {
+      const grid = document.getElementById("catalogGrid");
+      if (!grid) return;
+      const ui = UI[lang];
+      const data = window.ZSHOP_CATALOG || { items: [], kits: [], sell: [] };
+      const q = query.trim().toLowerCase();
+
+      let list = [];
+      if (mode === "shop") list = [...(data.items || [])];
+      else if (mode === "kits") list = [...(data.kits || [])];
+      else list = [...(data.sell || [])];
+
+      if (mode === "shop" && cat !== "all") {
+        list = list.filter(it => normalizeCat(it.cat) === cat);
+      }
+
+      if (q) {
+        list = list.filter(it => {
+          const contentTxt = (it.contents || []).map(c => `${c.es || ""} ${c.en || ""} ${c.ja || ""}`).join(" ");
+          const blob = `${it.id} ${it.es || ""} ${it.en || ""} ${it.ja || ""} ${it.cat || ""} ${contentTxt}`.toLowerCase();
+          return blob.includes(q);
+        });
+      }
+
+      if (sortBy === "asc") list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      else if (sortBy === "desc") list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      else list.sort((a, b) => pickName(a).localeCompare(pickName(b), undefined, { numeric: true }));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">${esc(ui.empty)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(it => {
+        const name = pickName(it);
+        const iconHtml = it.icon
+          ? `<img src="${esc(it.icon)}" alt="${esc(name)}" loading="lazy" />`
+          : (it.type === "dino" ? ICONS.fallbackDino : ICONS.fallbackItem);
+
+        const badges = [`<span class="badge id">${esc(it.id)}</span>`];
+        if (mode === "shop") {
+          if (it.type === "dino") {
+            if (it.level > 0) badges.push(`<span class="badge">Lv.${it.level}</span>`);
+            badges.push(it.neutered
+              ? `<span class="badge neuter">${esc(ui.neutered)}</span>`
+              : `<span class="badge breed">${esc(ui.breedable)}</span>`);
+          }
+          if (it.requireMarket) badges.push(`<span class="badge market">${esc(ui.marketOnly)}</span>`);
+        } else if (mode === "kits") {
+          badges.push(`<span class="badge breed">${esc(ui.freeEvery)} ${it.rechargeMinutes || 20}m</span>`);
+        } else {
+          badges.push(`<span class="badge breed">${esc(ui.sellBatch)} ${it.amount || 1}</span>`);
+        }
+
+        const contentsHtml = Array.isArray(it.contents) && it.contents.length > 1
+          ? `<div class="contents-list">${it.contents.slice(0, 6).map(c => `<span class="content-chip">${c.amount || 1}x ${esc(pickName(c))}</span>`).join("")}${it.contents.length > 6 ? `<span class="content-chip">+${it.contents.length - 6}</span>` : ""}</div>`
+          : "";
+
+        let cmd = `/b ${it.id}`;
+        let priceTxt = `${Number(it.price || 0).toLocaleString()} pts`;
+        let priceCls = "price";
+        if (mode === "kits") {
+          cmd = `/k ${it.id}`;
+          priceTxt = `${Number(it.price || 0).toLocaleString()} pts`;
+        } else if (mode === "sell") {
+          cmd = `/v`;
+          priceTxt = `+${Number(it.price || 0).toLocaleString()} pts`;
+          priceCls = "price sell";
+        }
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="item-icon">${iconHtml}</div>
+              <div class="card-meta">
+                <div class="badges">${badges.join("")}</div>
+                <h3 class="card-title">${esc(name)}</h3>
+              </div>
+            </div>
+            ${contentsHtml}
+            <div class="card-foot">
+              <span class="${priceCls}">${esc(priceTxt)}</span>
+              <button type="button" class="copy-btn" onclick="copyCommand('${esc(cmd)}', this)">${ICONS.copy}<span>${esc(cmd)}</span></button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function render() {
-      const t = I18N[lang];
-      const catData = window.ZSHOP_CATALOG || { items: [], kits: [], sell: [] };
-      const guideHref = `index.html?lang=${lang}`;
+      const ui = UI[lang];
+      const data = window.ZSHOP_CATALOG || { items: [], kits: [], sell: [], generatedAt: "" };
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("homeLink").href = `index.html?lang=${lang}`;
+      document.getElementById("backCodex").href = `index.html?lang=${lang}`;
+      document.getElementById("backCodex").textContent = ui.back;
+      document.getElementById("patchLink").href = `parches.html?lang=${lang}`;
+      document.getElementById("patchLink").textContent = ui.patches;
+      document.getElementById("connectLink").href = `connect.html?lang=${lang}`;
+      document.getElementById("connectLink").textContent = ui.connect;
 
-      document.getElementById("logoLabel").textContent = t.logo;
-      document.getElementById("logoLink").href = guideHref;
-      document.getElementById("backLink").href = guideHref;
-      document.getElementById("backLink").textContent = t.back;
-      const patchesEl = document.getElementById("patchesLink");
-      if (patchesEl) {
-        patchesEl.href = `parches.html?lang=${lang}`;
-        patchesEl.textContent = lang === "ja" ? "パッチノート" : (lang === "en" ? "Patch Notes" : "Parches");
-      }
-      document.getElementById("heroBadge").textContent = t.badge;
-      document.getElementById("heroTitle").textContent = t.title;
-      document.getElementById("heroSub").textContent = t.sub;
-      document.getElementById("searchInput").placeholder = t.searchPh;
-      document.getElementById("footerText").innerHTML = `${esc(t.footer)} · <a href="${guideHref}">${esc(t.back)}</a>`;
-
-      const isSearching = query.trim().length > 0;
-      const itemHay = it => `${it.id} /buy ${it.id} ${it.cat} ${it.es} ${it.en} ${it.ja} ${(it.contents || []).map(c => `${c.es} ${c.en} ${c.ja}`).join(" ")}`;
-      const kitHay = k => `kit ${k.id} /kit ${k.id} /buykit ${k.id} ${k.es} ${k.en} ${k.ja} ${(k.contents || []).map(c => `${c.es} ${c.en} ${c.ja}`).join(" ")}`;
-      const sellHay = s => `sell vender ${s.id} /sell ${s.id} ${s.es} ${s.en} ${s.ja}`;
-
-      const catCounts = {
-        all: catData.items.length + catData.kits.length + catData.sell.length,
-        kits: catData.kits.length,
-        dinos: catData.items.filter(i => i.cat === "dinos").length,
-        monturas: catData.items.filter(i => i.cat === "monturas").length,
-        pvp: catData.items.filter(i => i.cat === "pvp").length,
-        consumibles: catData.items.filter(i => i.cat === "consumibles").length,
-        materiales: catData.items.filter(i => i.cat === "materiales").length,
-        tek: catData.items.filter(i => i.cat === "tek").length,
-        sell: catData.sell.length
-      };
-
-      const showKits = isSearching || shopCat === "all" || shopCat === "kits";
-      const showItems = isSearching || (shopCat !== "kits" && shopCat !== "sell");
-      const showSell = isSearching || shopCat === "all" || shopCat === "sell";
-
-      const filteredKits = showKits ? catData.kits.filter(k => {
-        if (!isSearching && shopLoc === "market") return false;
-        return matchesSearch(kitHay(k));
-      }) : [];
-
-      const filteredItems = showItems ? catData.items.filter(it => {
-        if (!isSearching && shopCat !== "all" && it.cat !== shopCat) return false;
-        if (!isSearching && shopLoc === "global" && it.requireMarket) return false;
-        if (!isSearching && shopLoc === "market" && !it.requireMarket) return false;
-        return matchesSearch(itemHay(it));
-      }) : [];
-
-      const filteredSell = showSell ? catData.sell.filter(s => {
-        if (!isSearching && shopLoc === "global") return false;
-        return matchesSearch(sellHay(s));
-      }) : [];
-
-      const renderChip = c => {
-        const nm = c[lang] || c.en || c.es;
-        const tags = [];
-        if (c.level) tags.push(`Lv.${c.level}`);
-        else tags.push(`x${fmtPts(c.amount || 1)}`);
-        if (c.armor) tags.push(t.armorLbl(c.armor));
-        if (c.quality) tags.push(t.qualLbl(c.quality));
-        return `
-      <div class="pack-chip${c.level ? ' is-dino' : ''}" title="${esc(nm)} (${esc(tags.join(' · '))})">
-        ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(nm)}" loading="lazy">` : ""}
-        <div class="pack-chip-txt">
-          <div class="pack-chip-name">${esc(nm)}</div>
-          <div class="pack-chip-qty">${esc(tags.join(" · "))}</div>
-        </div>
-      </div>`;
-      };
-
-      const renderKitCard = k => {
-        const qKey = `kit_${k.id}`;
-        const qty = getShopQty(qKey);
-        const total = k.price * qty;
-        const claimCmd = `/kit ${k.id}`;
-        const buyCmd = `/buykit ${k.id} ${qty}`;
-        return `
-      <article class="shop-card is-kit">
-        <div class="shop-card-top">
-          <div class="shop-thumb${(k.icon && k.icon.includes('character_bp')) ? ' is-dino' : ''}">
-            <span class="shop-id-badge">KIT ${esc(k.id)}</span>
-            ${k.icon ? `<img src="${esc(k.icon)}" alt="${esc(k[lang] || k.es)}" loading="lazy">` : ""}
-          </div>
-          <div class="shop-meta">
-            <div class="shop-badges">
-              <span class="shop-badge global">${esc(t.badgeGlobal)}</span>
-              <span class="shop-badge sky">${esc(t.freeUses(k))}</span>
-            </div>
-            <div class="shop-title">${esc(k[lang] || k.es)}</div>
-            <div class="shop-price-row">
-              <span class="shop-price">${fmtPts(total)} pts</span>
-              <span class="shop-subnote">${esc(t.buyExtra)} (${fmtPts(k.price)}/u)</span>
+      document.getElementById("root").innerHTML = `
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-bar"></span>${esc(ui.eyebrow)}</div>
+            <h1>${esc(ui.title)}</h1>
+            <p>${esc(ui.lead)}</p>
+            <div class="hero-metrics">
+              <div class="metric"><span class="metric-val">${(data.items || []).length}</span><span class="metric-lbl">${esc(ui.mItems)}</span></div>
+              <div class="metric"><span class="metric-val">${(data.kits || []).length}</span><span class="metric-lbl">${esc(ui.mKits)}</span></div>
+              <div class="metric"><span class="metric-val">${(data.sell || []).length}</span><span class="metric-lbl">${esc(ui.mSell)}</span></div>
+              <div class="metric"><span class="metric-val">${esc(ui.mCapVal)}</span><span class="metric-lbl">${esc(ui.mCap)}</span></div>
             </div>
           </div>
-        </div>
-        <div class="pack-contents">
-          <div class="pack-contents-head">${esc(t.kitIncludes)} (${k.contents.length})</div>
-          <div class="pack-chips">${k.contents.map(renderChip).join("")}</div>
-        </div>
-        <div class="shop-buy-bar">
-          <button type="button" class="buy-cmd-btn kit-claim" style="min-width:118px;flex:0 0 auto;" onclick="copyText('${claimCmd}', this)">
-            <span>${esc(claimCmd)}</span>
-            <span class="buy-cmd-tag">${esc(t.claimKit)}</span>
-          </button>
-          <div class="qty-stepper">
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', -1)">-</button>
-            <span class="qty-val">${qty}</span>
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', 1)">+</button>
+          <div class="hero-art">
+            <img src="img/market-oasis.svg" alt="Z-Market Sanctuary" />
+            <div class="hero-art-bar">
+              <span>${esc(ui.artLeft)}</span>
+              <span>${esc(ui.artRight)}: ${esc(data.generatedAt || "")}</span>
+            </div>
           </div>
-          <button type="button" class="buy-cmd-btn" onclick="copyText('${buyCmd}', this)">
-            <span>${esc(buyCmd)}</span>
-            <span class="buy-cmd-tag">${esc(t.copyTag)}</span>
-          </button>
-        </div>
-      </article>`;
-      };
+        </section>
 
-      const renderItemCard = it => {
-        const qKey = `buy_${it.id}`;
-        const qty = getShopQty(qKey);
-        const total = it.price * qty;
-        const buyCmd = `/buy ${it.id} ${qty}`;
-        const catObj = t.cats.find(c => c.id === it.cat);
-        const catLabel = catObj ? catObj.label : it.cat;
-        return `
-      <article class="shop-card">
-        <div class="shop-card-top">
-          <div class="shop-thumb${it.type === 'dino' ? ' is-dino' : ''}">
-            <span class="shop-id-badge">#${esc(it.id)}</span>
-            ${it.icon ? `<img src="${esc(it.icon)}" alt="${esc(it[lang] || it.es)}" loading="lazy">` : ""}
-          </div>
-          <div class="shop-meta">
-            <div class="shop-badges">
-              <span class="shop-badge ${it.requireMarket ? 'market' : 'global'}">${esc(it.requireMarket ? t.badgeMarket : t.badgeGlobal)}</span>
-              <span class="shop-badge">${esc(catLabel)}</span>
-              ${it.type === 'dino' ? `<span class="shop-badge sky">${esc(typeof t.dinoNote === 'function' ? t.dinoNote(it) : t.dinoNote)}</span>` : ""}
+        <section class="panel">
+          <div class="mode-bar">
+            <div class="mode-tabs">
+              <button type="button" class="mode-btn ${mode === "shop" ? "active" : ""}" onclick="mode='shop';render();">${ICONS.shop}<span>${esc(ui.tabShop)}</span><span class="mode-count">${(data.items || []).length}</span></button>
+              <button type="button" class="mode-btn ${mode === "kits" ? "active" : ""}" onclick="mode='kits';render();">${ICONS.kit}<span>${esc(ui.tabKits)}</span><span class="mode-count">${(data.kits || []).length}</span></button>
+              <button type="button" class="mode-btn ${mode === "sell" ? "active" : ""}" onclick="mode='sell';render();">${ICONS.sell}<span>${esc(ui.tabSell)}</span><span class="mode-count">${(data.sell || []).length}</span></button>
             </div>
-            <div class="shop-title">${esc(it[lang] || it.es)}</div>
-            <div class="shop-price-row">
-              <span class="shop-price">${fmtPts(total)} pts</span>
-              ${qty > 1 ? `<span class="shop-subnote">(${fmtPts(it.price)} x ${qty})</span>` : ""}
-            </div>
-          </div>
-        </div>
-        <div class="pack-contents">
-          <div class="pack-contents-head">${esc(t.includes)} (${it.contents.length})</div>
-          <div class="pack-chips">${it.contents.map(renderChip).join("")}</div>
-        </div>
-        <div class="shop-buy-bar">
-          <div class="qty-stepper">
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', -1)">-</button>
-            <span class="qty-val">${qty}</span>
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', 1)">+</button>
-          </div>
-          <button type="button" class="buy-cmd-btn" onclick="copyText('${buyCmd}', this)">
-            <span>${esc(buyCmd)}</span>
-            <span class="buy-cmd-tag">${esc(t.copyTag)}</span>
-          </button>
-        </div>
-      </article>`;
-      };
-
-      const renderSellCard = s => {
-        const qKey = `sell_${s.id}`;
-        const qty = getShopQty(qKey);
-        const total = s.price * qty;
-        const sellCmd = `/sell ${s.id} ${qty}`;
-        return `
-      <article class="shop-card">
-        <div class="shop-card-top">
-          <div class="shop-thumb">
-            <span class="shop-id-badge">S#${esc(s.id)}</span>
-            ${s.icon ? `<img src="${esc(s.icon)}" alt="${esc(s[lang] || s.es)}" loading="lazy">` : ""}
-          </div>
-          <div class="shop-meta">
-            <div class="shop-badges">
-              <span class="shop-badge market">${esc(t.badgeMarket)}</span>
-              <span class="shop-badge global">x${fmtPts(s.amount * qty)}</span>
-            </div>
-            <div class="shop-title">${esc(s[lang] || s.es)}</div>
-            <div class="shop-price-row">
-              <span class="shop-price sell">+${fmtPts(total)} pts</span>
-              <span class="shop-subnote">${esc(t.sellBatch(s.amount))}</span>
-            </div>
-          </div>
-        </div>
-        <div class="shop-buy-bar" style="margin-top:auto;">
-          <div class="qty-stepper">
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', -1)">-</button>
-            <span class="qty-val">${qty}</span>
-            <button type="button" class="qty-btn" onclick="stepShopQty('${qKey}', 1)">+</button>
-          </div>
-          <button type="button" class="buy-cmd-btn kit-claim" onclick="copyText('${sellCmd}', this)">
-            <span>${esc(sellCmd)}</span>
-            <span class="buy-cmd-tag">${esc(t.copyTag)}</span>
-          </button>
-        </div>
-      </article>`;
-      };
-
-      const html = `
-    <section class="section-card">
-      ${!isSearching ? `
-        <div class="cmd-filter-bar">
-          ${t.cats.map(c => `
-            <button type="button" class="filter-pill ${shopCat === c.id ? 'active' : ''}" onclick="setShopCat('${c.id}')">
-              <span>${esc(c.label)}</span>
-              <span class="filter-count">${catCounts[c.id]}</span>
-            </button>
-          `).join("")}
-        </div>
-        ${shopCat !== "sell" && shopCat !== "kits" ? `
-          <div class="shop-toolbar">
-            <div class="shop-loc-pills">
-              <button type="button" class="filter-pill ${shopLoc === 'all' ? 'active' : ''}" onclick="setShopLoc('all')">${esc(t.locAll)}</button>
-              <button type="button" class="filter-pill ${shopLoc === 'global' ? 'active' : ''}" onclick="setShopLoc('global')">${esc(t.locGlobal)}</button>
-              <button type="button" class="filter-pill ${shopLoc === 'market' ? 'active' : ''}" onclick="setShopLoc('market')">${esc(t.locMarket)}</button>
-            </div>
-            <span style="font-size:0.79rem;color:var(--muted);">${esc(t.hint)}</span>
-          </div>` : ""}
-      ` : ""}
-      <div class="section-body">
-        ${filteredKits.length ? `
-          <div class="shop-cat-block">
-            <div class="shop-cat-head emerald">
-              <div class="shop-cat-head-left">
-                <div class="shop-cat-title">${esc(t.kitsTitle)}</div>
-                <div class="shop-cat-sub">${esc(t.kitsSub)}</div>
+            <div class="search-sort">
+              <div class="search-box">
+                ${ICONS.search}
+                <input type="search" value="${esc(query)}" placeholder="${esc(ui.searchPh)}" oninput="query=this.value;renderGrid();" />
               </div>
-              <div class="shop-cat-head-right">
-                <span class="pill pill-emerald">${filteredKits.length}</span>
-                <button type="button" class="copy-btn" onclick="copyText('/kit', this)">/kit</button>
+              <select class="sort-sel" onchange="sortBy=this.value;renderGrid();">
+                <option value="az" ${sortBy === "az" ? "selected" : ""}>${esc(ui.sortAz)}</option>
+                <option value="asc" ${sortBy === "asc" ? "selected" : ""}>${esc(ui.sortAsc)}</option>
+                <option value="desc" ${sortBy === "desc" ? "selected" : ""}>${esc(ui.sortDesc)}</option>
+              </select>
+            </div>
+          </div>
+
+          ${mode === "shop" ? `
+            <div class="controls-row">
+              <div class="cat-tabs">
+                ${ui.cats.map(c => `<button type="button" class="cat-btn ${cat === c.id ? "active" : ""}" onclick="cat='${c.id}';render();">${esc(c.label)}</button>`).join("")}
               </div>
             </div>
-            <div class="shop-grid">${filteredKits.map(renderKitCard).join("")}</div>
-          </div>
-        ` : ""}
-        ${t.catSections.map(sec => {
-        const secItems = filteredItems.filter(it => it.cat === sec.id);
-        if (!secItems.length) return "";
-        return `
-            <div class="shop-cat-block">
-              <div class="shop-cat-head ${sec.tone}">
-                <div class="shop-cat-head-left">
-                  <div class="shop-cat-title">${esc(sec.title)}</div>
-                  <div class="shop-cat-sub">${esc(sec.sub)}</div>
-                </div>
-                <div class="shop-cat-head-right">
-                  <span class="pill ${sec.tone === 'emerald' ? 'pill-emerald' : (sec.tone === 'sky' ? 'pill-sky' : 'pill-gold')}">${secItems.length}</span>
-                  <button type="button" class="copy-btn" onclick="copyText('${sec.cmd}', this)">${esc(sec.cmd)}</button>
-                </div>
-              </div>
-              <div class="shop-grid">${secItems.map(renderItemCard).join("")}</div>
-            </div>`;
-      }).join("")}
-        ${filteredSell.length ? `
-          <div class="shop-cat-block">
-            <div class="shop-cat-head emerald">
-              <div class="shop-cat-head-left">
-                <div class="shop-cat-title">${esc(t.sellTitle)}</div>
-                <div class="shop-cat-sub">${esc(t.sellSub)}</div>
-              </div>
-              <div class="shop-cat-head-right">
-                <span class="pill pill-emerald">${filteredSell.length}</span>
-                <button type="button" class="copy-btn" onclick="copyText('/shopsell', this)">/shopsell</button>
-              </div>
-            </div>
-            <div class="shop-grid">${filteredSell.map(renderSellCard).join("")}</div>
-          </div>
-        ` : ""}
-        ${(!filteredKits.length && !filteredItems.length && !filteredSell.length) ? `
-          <div style="text-align:center;padding:42px;color:var(--muted);">${esc(t.emptyCat)}</div>
-        ` : ""}
-      </div>
-    </section>`;
+          ` : ""}
 
-      document.getElementById("storeRoot").innerHTML = html;
+          <div class="grid" id="catalogGrid"></div>
+        </section>
+
+        <footer class="footer">
+          <span>Z NEW GEN · Ragnarok PvP x15 [3Man]</span>
+          <span>${esc(ui.updated)}: ${esc(data.generatedAt || "")}</span>
+        </footer>
+      `;
+
+      renderGrid();
     }
 
-    const searchInput = document.getElementById("searchInput");
-    searchInput.addEventListener("input", e => { query = e.target.value; render(); });
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      query = ""; searchInput.value = ""; render(); searchInput.focus();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { query = ""; searchInput.value = ""; render(); }
-      else if (e.key === "/" && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); }
-    });
-
-    setLang(detectInitialLang());
+    document.documentElement.lang = lang;
+    render();
   </script>
 </body>
-
 </html>
