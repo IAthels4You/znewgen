@@ -88,6 +88,20 @@ window.PATCH_NOTES = [
               ja: "スターターキット (/k 1) のプテラノドンをグリフィン Lv300 に刷新し、開始直後から快適な移動が可能になりました。さらにブリーディングは1回のケアで刷り込み100%達成 (BabyImprintAmountMultiplier=100) となり、低温冷蔵庫をショップから除外しました。"
             },
             cmd: "/k 1"
+          },
+          {
+            tag: { es: "Crossplay", en: "Crossplay", ja: "クロスプレイ" },
+            title: {
+              es: "Crossplay Oficial Steam + Epic Games con Soporte Completo de Plugins",
+              en: "Official Steam + Epic Games Crossplay with Full Plugin Support",
+              ja: "Steam + Epic Games クロスプレイ完全対応"
+            },
+            detail: {
+              es: "El servidor ahora soporta jugadores de Steam y Epic Games en igualdad total de condiciones: mapeo nativo de IDs EOS para que los jugadores de Epic disfruten de tienda (/s 1..4), venta rápida (/v), kits (/k), misiones (/mis), Cajas Misteriosas (/cj), protección NPP (/npp), Coliseo (/ranked) y Valhalla sin restricciones.",
+              en: "The server now welcomes both Steam and Epic Games players with full feature parity: native EOS ID mapping ensures Epic players get full access to the shop (/s 1..4), quick-sell (/v), kits (/k), missions (/mis), Mystery Crates (/cj), NPP (/npp), Colosseum (/ranked), and Valhalla seamlessly.",
+              ja: "SteamとEpic Gamesのクロスプレイに対応しました。EOS IDのネイティブ変換により、Epicプレイヤーもショップ (/s 1..4)、一括売却 (/v)、キット (/k)、ミッション (/mis)、クレート (/cj)、初心者保護 (/npp)、コロシアム (/ranked)、ヴァルハラを制限なく利用できます。"
+            },
+            cmd: "/m"
           }
         ]
       },

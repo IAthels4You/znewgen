@@ -1,160 +1,329 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Conectar · Z NEW GEN Ragnarok PvP x15 [3Man]</title>
-<link rel="icon" type="image/svg+xml" href="img/logo-znewgen.svg" />
-<meta property="og:title" content="Z NEW GEN · Ragnarok PvP x15 [3Man] - Conectar en 1 Clic" />
-<meta property="og:description" content="Haz clic para abrir Steam y conectarte directo a Z New Gen (198.50.250.196:27015)." />
-<style>
-  :root {
-    --bg: #0b0a0d;
-    --card: #141218;
-    --border: rgba(230, 185, 106, 0.28);
-    --text: #f4eee4;
-    --muted: #a69c8e;
-    --gold: #e6b96a;
-    --gold-bright: #f7d694;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background: radial-gradient(800px 500px at 50% 20%, rgba(230, 185, 106, 0.1), transparent 70%), var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    text-align: center;
-  }
-  .box {
-    max-width: 520px;
-    width: 100%;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px 28px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  }
-  .brand {
-    font-size: 0.8rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-    font-weight: 700;
-  }
-  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; }
-  p { color: var(--muted); font-size: 0.94rem; line-height: 1.7; margin-bottom: 24px; }
-  .actions { display: flex; flex-direction: column; gap: 12px; }
-  .btn {
-    display: inline-block;
-    padding: 14px 22px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: transform 0.18s ease;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-main {
-    background: linear-gradient(135deg, #f3cd82, #c88e3d);
-    color: #0b0a0d;
-  }
-  .btn-sub {
-    background: rgba(230, 185, 106, 0.08);
-    color: var(--gold-bright);
-    border: 1px solid var(--border);
-  }
-  .ip {
-    margin-top: 20px;
-    font-family: Consolas, monospace;
-    font-size: 0.85rem;
-    color: var(--gold-bright);
-    opacity: 0.9;
-  }
-</style>
-<script>
-  const STEAM_URL = "steam://run/346110//+connect%20198.50.250.196:27015";
-  const I18N = {
-    es: {
-      title: "Abriendo ARK en Steam...",
-      desc: "Acepta el aviso del navegador para lanzar ARK directo al servidor (funciona mejor con el juego cerrado). Si ya tienes ARK abierto, copia la IP y agrégala en Steam: Ver · Servidores · Favoritos.",
-      launch: "Lanzar ARK y Conectar (1 Clic)",
-      copy: "Copiar IP: 198.50.250.196:27015",
-      copied: "IP Copiada: 198.50.250.196:27015",
-      discord: "Discord Oficial",
-      guide: "Ver Guía, Rates y Comandos",
-      guideHref: "./"
-    },
-    en: {
-      title: "Launching ARK on Steam...",
-      desc: "Accept the browser prompt to launch ARK directly into the server (works best when the game is closed). If ARK is already open, copy the IP and add it in Steam: View · Game Servers · Favorites.",
-      launch: "Launch ARK & Connect (1-Click)",
-      copy: "Copy IP: 198.50.250.196:27015",
-      copied: "IP Copied: 198.50.250.196:27015",
-      discord: "Official Discord",
-      guide: "View Guide, Rates & Commands",
-      guideHref: "./?lang=en"
-    },
-    ja: {
-      title: "SteamでARKを起動しています...",
-      desc: "ブラウザの確認ダイアログを許可すると、ARKが直接サーバーに接続されます（ゲーム終了状態での起動を推奨）。すでにARKを起動中の場合は、IPをコピーして Steam の「表示 · ゲームサーバー · お気に入り」から追加してください。",
-      launch: "ARKを起動して接続（ワンクリック）",
-      copy: "IPをコピー: 198.50.250.196:27015",
-      copied: "IPをコピーしました: 198.50.250.196:27015",
-      discord: "公式Discord",
-      guide: "ガイド・倍率・コマンドを見る",
-      guideHref: "./?lang=ja"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z NEW GEN · Conectar (Steam y Epic Games)</title>
+  <meta property="og:title" content="Z NEW GEN · Conectar (Steam y Epic Games)" />
+  <meta property="og:description" content="Conéctate directo a Z New Gen Ragnarok PvP x15 [3Man] desde Steam o Epic Games (Crossplay)." />
+  <link rel="icon" type="image/svg+xml" href="img/logo-znewgen.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080B;
+      --bg-elev: #0D1016;
+      --surface: #11151E;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F2F4F8;
+      --text-soft: #C6CEDD;
+      --muted: #8490A5;
+      --tek: #38D9F5;
+      --tek-bg: rgba(56, 217, 245, 0.10);
+      --tek-border: rgba(56, 217, 245, 0.30);
+      --relic: #D4AF6A;
+      --relic-bg: rgba(212, 175, 106, 0.10);
+      --relic-border: rgba(212, 175, 106, 0.30);
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.10);
+      --emerald-border: rgba(52, 211, 153, 0.30);
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
     }
-  };
-  let curLang = "es";
-  function detectLang() {
-    const p = new URLSearchParams(window.location.search).get("lang");
-    if (p === "ja" || p === "jp") return "ja";
-    if (p === "en") return "en";
-    if (p === "es") return "es";
-    const nl = (navigator.language || "").toLowerCase();
-    if (nl.startsWith("ja")) return "ja";
-    if (nl.startsWith("en")) return "en";
-    return "es";
-  }
-  window.addEventListener("DOMContentLoaded", () => {
-    curLang = detectLang();
-    document.documentElement.lang = curLang;
-    const t = I18N[curLang];
-    document.getElementById("cTitle").textContent = t.title;
-    document.getElementById("cDesc").textContent = t.desc;
-    document.getElementById("cLaunch").textContent = t.launch;
-    document.getElementById("cCopy").textContent = t.copy;
-    document.getElementById("cDiscord").textContent = t.discord;
-    const g = document.getElementById("cGuide");
-    g.textContent = t.guide;
-    g.href = t.guideHref;
-    setTimeout(() => { window.location.href = STEAM_URL; }, 250);
-  });
-  function copyIp(btn) {
-    navigator.clipboard.writeText("198.50.250.196:27015").then(() => {
-      const t = I18N[curLang];
-      btn.textContent = t.copied;
-      setTimeout(() => { btn.textContent = t.copy; }, 1600);
-    });
-  }
-</script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 460px at 18% 0%, rgba(56, 217, 245, 0.07), transparent 60%),
+        radial-gradient(760px 440px at 84% 100%, rgba(212, 175, 106, 0.07), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+    .wrap { width: 100%; max-width: 780px; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { width: 34px; height: 34px; }
+    .brand span { font-family: var(--display); font-weight: 700; letter-spacing: 0.14em; font-size: 0.94rem; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--tek); color: #05070B; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tek);
+      margin-bottom: 6px;
+    }
+    h1 { font-family: var(--display); font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 8px; }
+    .lead { color: var(--text-soft); font-size: 0.92rem; margin-bottom: 22px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .box.steam { border-color: var(--tek-border); }
+    .box.epic { border-color: var(--relic-border); }
+    .box-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .box.steam .box-tag { color: var(--tek); }
+    .box.epic .box-tag { color: var(--relic); }
+    .box h2 { font-family: var(--display); font-size: 1.06rem; }
+    .box p { font-size: 0.85rem; color: var(--text-soft); }
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #07090E;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn.tek { background: var(--tek); color: #05070B; border-color: var(--tek); }
+    .btn.relic { background: var(--relic-bg); color: var(--relic); border-color: var(--relic-border); }
+    .btn.copied { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+
+    .foot {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div class="box">
-    <div class="brand">Z NEW GEN · RAGNAROK PVP x15</div>
-    <h1 id="cTitle">Abriendo ARK en Steam...</h1>
-    <p id="cDesc">Acepta el aviso del navegador para lanzar ARK directo al servidor (funciona mejor con el juego cerrado). Si ya tienes ARK abierto, copia la IP y agrégala en Steam: Ver · Servidores · Favoritos.</p>
-    <div class="actions">
-      <a class="btn btn-main" id="cLaunch" href="steam://run/346110//+connect%20198.50.250.196:27015">Lanzar ARK y Conectar (1 Clic)</a>
-      <button class="btn btn-sub" id="cCopy" type="button" style="cursor:pointer;" onclick="copyIp(this)">Copiar IP: 198.50.250.196:27015</button>
-      <a class="btn btn-sub" id="cDiscord" href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">Discord Oficial</a>
-      <a class="btn btn-sub" id="cGuide" href="./">Ver Guía, Rates y Comandos</a>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" id="homeLink" href="index.html">
+        <img src="img/logo-znewgen.svg" alt="Z New Gen" />
+        <span>Z NEW GEN</span>
+      </a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
+      </div>
     </div>
-    <div class="ip">Z New Gen [x15] [3Man] [WIPE 26 Nov] PvP Shop</div>
+
+    <div class="card" id="root"></div>
   </div>
+
+  <script>
+    const STEAM_URL = "steam://run/346110//+connect%20198.50.250.196:27015";
+    const STEAM_IP = "198.50.250.196:27015";
+    const EPIC_CMD = "open 198.50.250.196:7777";
+
+    const UI = {
+      es: {
+        eyebrow: "RAGNAROK PVP x15 · 3MAN · 100 % VANILLA",
+        title: "Conectar a Z New Gen",
+        lead: "Compatible con Steam y Epic Games (Crossplay, sin mods y con soporte completo de tienda, kits, misiones, Coliseo y Valhalla en ambas plataformas).",
+        steamTag: "STEAM (PC)",
+        steamTitle: "Conexión Directa en 1 Clic",
+        steamDesc: "Haz clic para abrir ARK directo al servidor, o agrega la IP a Favoritos en Steam (Ver > Servidores).",
+        steamBtn: "Lanzar ARK (Steam)",
+        epicTag: "EPIC GAMES (CROSSPLAY)",
+        epicTitle: "Conexión por Consola o Lista",
+        epicDesc: "Busca Z NEW GEN en Unofficial o entra a Single Player, abre la consola con Tab y pega este comando:",
+        epicBtn: "Copiar comando Epic",
+        copyIp: "Copiar IP Steam",
+        copied: "Copiado",
+        back: "Volver al Códice",
+        discord: "Discord Oficial"
+      },
+      en: {
+        eyebrow: "RAGNAROK PVP x15 · 3MAN · 100% VANILLA",
+        title: "Connect to Z New Gen",
+        lead: "Full Steam & Epic Games Crossplay support (zero mods, full Shop, Kits, Missions, Colosseum, and Valhalla compatibility on both platforms).",
+        steamTag: "STEAM (PC)",
+        steamTitle: "1-Click Direct Launch",
+        steamDesc: "Click to launch ARK directly into the server, or add the IP to Steam Favorites (View > Game Servers).",
+        steamBtn: "Launch ARK (Steam)",
+        epicTag: "EPIC GAMES (CROSSPLAY)",
+        epicTitle: "Console Command or Server List",
+        epicDesc: "Search Z NEW GEN in Unofficial servers or load Single Player, press Tab to open console, and paste:",
+        epicBtn: "Copy Epic Command",
+        copyIp: "Copy Steam IP",
+        copied: "Copied",
+        back: "Back to Codex",
+        discord: "Official Discord"
+      },
+      ja: {
+        eyebrow: "RAGNAROK PVP x15 · 3MAN · 100% バニラ",
+        title: "Z New Gen へ接続",
+        lead: "Steam および Epic Games クロスプレイ完全対応 (MOD不要、ショップ・キット・ミッション・コロシアム・ヴァルハラが両プラットフォームで動作します)。",
+        steamTag: "STEAM (PC)",
+        steamTitle: "ワンクリック直接接続",
+        steamDesc: "ボタンを押してARKを起動するか、Steamのお気に入りサーバーへ下記IPを追加してください。",
+        steamBtn: "ARKを起動 (Steam)",
+        epicTag: "EPIC GAMES (クロスプレイ)",
+        epicTitle: "コンソールコマンドまたは一覧から接続",
+        epicDesc: "非公式一覧で Z NEW GEN を検索するか、シングルプレイで Tab キーを押して下記コマンドを入力:",
+        epicBtn: "Epicコマンドをコピー",
+        copyIp: "Steam IPをコピー",
+        copied: "コピー済",
+        back: "ガイドに戻る",
+        discord: "公式Discord"
+      }
+    };
+
+    const VALID = ["es", "en", "ja"];
+    const ql = new URLSearchParams(window.location.search).get("lang");
+    const sl = localStorage.getItem("zng_lang");
+    let lang = VALID.includes(ql) ? ql : (VALID.includes(sl) ? sl : "es");
+
+    async function copyTxt(txt, btn) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(txt);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.classList.add("copied");
+        btn.textContent = UI[lang].copied;
+        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = prev; }, 1400);
+      }
+    }
+
+    function setLang(next) {
+      lang = VALID.includes(next) ? next : "es";
+      localStorage.setItem("zng_lang", lang);
+      document.documentElement.lang = lang;
+      render();
+    }
+
+    function render() {
+      const u = UI[lang];
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("homeLink").href = `index.html?lang=${lang}`;
+      document.getElementById("root").innerHTML = `
+        <div class="eyebrow">${u.eyebrow}</div>
+        <h1>${u.title}</h1>
+        <p class="lead">${u.lead}</p>
+        <div class="grid">
+          <div class="box steam">
+            <span class="box-tag">${u.steamTag}</span>
+            <h2>${u.steamTitle}</h2>
+            <p>${u.steamDesc}</p>
+            <div class="code-row"><span>${STEAM_IP}</span></div>
+            <a class="btn tek" href="${STEAM_URL}">${u.steamBtn}</a>
+            <button type="button" class="btn" onclick="copyTxt('${STEAM_IP}', this)">${u.copyIp}</button>
+          </div>
+          <div class="box epic">
+            <span class="box-tag">${u.epicTag}</span>
+            <h2>${u.epicTitle}</h2>
+            <p>${u.epicDesc}</p>
+            <div class="code-row"><span>${EPIC_CMD}</span></div>
+            <button type="button" class="btn relic" onclick="copyTxt('${EPIC_CMD}', this)">${u.epicBtn}</button>
+          </div>
+        </div>
+        <div class="foot">
+          <a class="btn" href="index.html?lang=${lang}">${u.back}</a>
+          <a class="btn" href="https://discord.gg/gc89dKsDYE" target="_blank" rel="noopener">${u.discord}</a>
+        </div>
+      `;
+    }
+
+    document.documentElement.lang = lang;
+    render();
+  </script>
 </body>
 </html>
