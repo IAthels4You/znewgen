@@ -4,10 +4,107 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.4.1",
+    version: "v2.4.1",
+    date: "2026-12-07",
+    latest: true,
+    badge: {
+      es: "VALHALLA, BALANCE Y FIXES",
+      en: "VALHALLA, BALANCE & FIXES",
+      ja: "ヴァルハラ・バランス修正"
+    },
+    title: {
+      es: "Valhalla 17 Especies + Dinos de Hombro, Balance PvP, Fix Kit/Guardian, Tienda Limpia y Nanny 100%",
+      en: "Valhalla 17 Species + Shoulder Pets, PvP Balance, Kit/Guardian Fixes, Clean Shop & 100% Nanny",
+      ja: "ヴァルハラ17種＋肩乗り許可・PvPバランス・キット＆ボス修正・ショップ整理・ナニー100%修正"
+    },
+    summary: {
+      es: "Ajustes de precision tras pruebas en vivo: lista oficial de 17 especies permitidas en Valhalla (incluyendo Carcharodontosaurus balanceado para Boss y todos los Wyverns) mas todos los dinos de hombro, proteccion No-Tek real, Guardian sin rebotes ni teletransporte, /vb desde cualquier lugar, fix del spam de kit al desmontar, tienda etiquetada [VALHALLA], eliminacion de Roll Rat del mapa y fix definitivo de Auto-Impronta al 100%.",
+      en: "Precision fixes from live testing: official 17-species Valhalla roster (including Boss-viable Carcharodontosaurus and all Wyverns) plus all shoulder pets, strict No-Tek dome enforcement, walk-back Guardian leash without bounce or teleport, /vb from anywhere, dismount kit-spam fix, [VALHALLA]-tagged shop cleanup, complete Roll Rat removal, and guaranteed 100% Auto-Imprint fix.",
+      ja: "実戦テストに基づく重要修正：ヴァルハラ公式17種（ボス特化カルカロ＆全ワイバーン含む）＋全肩乗りペット許可、TEK防具の厳格排除、ボスの自然な帰還移動、どこでも/vb返却、騎乗解除時のキット重複バグ修正、[VALHALLA]表記付きショップ整理、ロールラット完全削除、自動刷り込み100%到達修正を実施しました。"
+    },
+    sections: [
+      {
+        category: "valhalla",
+        tone: "blood",
+        title: {
+          es: "Valhalla: Roster Oficial de 17 Especies, Dinos de Hombro y Balance PvP",
+          en: "Valhalla: Official 17-Species Roster, Shoulder Pets & PvP Balance",
+          ja: "ヴァルハラ：公式17種・肩乗りペット許可＆PvPバランス"
+        },
+        items: [
+          {
+            tag: { es: "Roster Oficial", en: "Official Roster", ja: "公式17種" },
+            title: {
+              es: "17 Especies Permitidas + Todos los Dinos de Hombro (Sin Armadura Tek)",
+              en: "17 Allowed Species + All Shoulder Pets (No Tek Armor)",
+              ja: "参戦可能17種＋全肩乗りペット許可（TEK防具禁止）"
+            },
+            detail: {
+              es: "Whitelist oficial de Valhalla: Beelzebufo, Bloodstalker, Kaprosuchus, Deinonychus, Dinopithecus, Ferox, Daeodon, Andrewsarchus, Megalosaurus, Woolly Rhino (sin nerf), Therizinosaur, Yutyrannus, Reaper King, Rex, Spinosaurus, Carcharodontosaurus (dano reducido en PvP, 100% DPS contra el Guardian) y todos los Wyverns (Fire, Lightning, Poison, Ice, Crystal y Voidwyrm), ademas de todos los dinos de hombro (Fjordhawk, Sinomacrops, Otter, mascotas luminosas, etc.).",
+              en: "Official Valhalla whitelist: Beelzebufo, Bloodstalker, Kaprosuchus, Deinonychus, Dinopithecus, Ferox, Daeodon, Andrewsarchus, Megalosaurus, Woolly Rhino (un-nerfed), Therizinosaur, Yutyrannus, Reaper King, Rex, Spinosaurus, Carcharodontosaurus (reduced PvP damage, 100% Guardian DPS), and all Wyverns (Fire, Lightning, Poison, Ice, Crystal, Voidwyrm), plus all shoulder pets (Fjordhawk, Sinomacrops, Otter, light pets, etc.).",
+              ja: "公式ホワイトリスト：ベールゼブフォ、ブラッドストーカー、カプロスクス、デイノニクス、ディノピテクス、フェロクス、ダエオドン、アンドリューサルクス、メガロサウルス、ケブカサイ、テリジノ、ユウティラヌス、リーパーキング、レックス、スピノ、カルカロドントサウルス（PvP与ダメ軽減・ボス戦100%）、全ワイバーン、および全肩乗りペット（フィヨルドホーク等）。"
+            }
+          },
+          {
+            tag: { es: "Fixes Valhalla", en: "Valhalla Fixes", ja: "不具合修正" },
+            title: {
+              es: "No-Tek Real, Guardian Sin Rebotes, /vb Desde Cualquier Lugar y Kit Cada 3 Min",
+              en: "Strict No-Tek Push, Walk-Back Guardian, /vb Anywhere & 3-Min Kit Fix",
+              ja: "TEK防具排除・ボス移動改善・/vb制限撤廃・3分キット修正"
+            },
+            detail: {
+              es: "Los jugadores con Armadura Tek son expulsados limpiamente fuera del domo sin perder equipo. El Guardian ahora regresa caminando hacia el centro si se aleja (sin rebotes ni teletransporte que lo trabe). /vb funciona desde cualquier ubicacion durante o despues de Valhalla. El Auto-Kit ahora detecta tu posicion real montado en dino para eliminar el spam al desmontar y entrega 1 set Flak + armas y consumibles clave cada 3 minutos.",
+              en: "Players wearing Tek Armor are cleanly pushed outside the dome with zero item loss. The Guardian now walks back naturally toward the center without rim bounce loops or stuck teleports. /vb works from anywhere during or after Valhalla. The Auto-Kit now tracks your true world position while mounted so dismounting never spams duplicate kits, delivering 1 Flak set + core weapons and brews every 3 minutes.",
+              ja: "TEK防具装備者はアイテム損失なしでドーム外へ押し出されます。ボスは境界で跳ねたりテレポートでスタックせず自然に中央へ戻ります。/vbは場所を問わず使用可能になり、自動キットは騎乗時の座標判定を修正して重複配布を解消、3分ごとに1セット＋主要武器・回復を配布します。"
+            }
+          }
+        ]
+      },
+      {
+        category: "shop",
+        tone: "gold",
+        title: {
+          es: "Tienda Etiquetada [VALHALLA], Eliminacion de Roll Rat y Fix Nanny 100%",
+          en: "[VALHALLA]-Tagged Shop, Roll Rat Removal & 100% Nanny Fix",
+          ja: "[VALHALLA]表記ショップ・ロールラット削除＆ナニー100%修正"
+        },
+        items: [
+          {
+            tag: { es: "Tienda y Mapa", en: "Shop & Map", ja: "ショップ＆マップ" },
+            title: {
+              es: "Catalogo Limpio de 59 Articulos y Eliminacion Completa de Roll Rat",
+              en: "Clean 59-Item Shop Catalog & Complete Roll Rat Removal",
+              ja: "ショップ59品目へ整理＆ロールラット完全削除"
+            },
+            detail: {
+              es: "La tienda ahora conserva solo los dinos utiles de base (/s 1), los dinos oficiales de Valhalla claramente marcados como [VALHALLA] (/s 2, /s 3 y /s 4) y los Elite/GOD. Ademas, la Rata Topo (Roll Rat) fue eliminada por completo de los spawns de Ragnarok.",
+              en: "The shop now keeps only useful base dinos (/s 1), official Valhalla dinos clearly tagged [VALHALLA] (/s 2, /s 3, and /s 4), and Elite/GOD dinos. Roll Rat has also been completely removed from Ragnarok spawns.",
+              ja: "ショップを拠点用（/s 1）、[VALHALLA]表記付きの公式参戦種（/s 2〜4）、エリート＆タイタンの計59品目へ整理し、ラグナロクのスポーンからロールラットを完全削除しました。"
+            }
+          },
+          {
+            tag: { es: "Nanny 100%", en: "100% Nanny", ja: "自動刷り込み修正" },
+            title: {
+              es: "Auto-Impronta Garantizada al 100% (Cesta de Maewing, Tek Trough y Crias Rapidas)",
+              en: "Guaranteed 100% Auto-Imprint (Maewing Basket, Tek Trough & Fast Babies)",
+              ja: "自動刷り込み100%到達保証（メイウィング籠・Tek餌箱・高速成長対応）"
+            },
+            detail: {
+              es: "Corregimos la deteccion de crias dentro de las cestas del Maewing y el estado electrico (bIsPowered) de los Comederos Tek. Ahora revisa cada 10 segundos en un radio de 4000u y alcanza el 100% de impronta al llegar al 80% de maduracion para que ninguna cria rapida o en stasis quede incompleta.",
+              en: "Fixed world-location detection for babies carried inside Maewing baskets and power detection (bIsPowered) on Tek Troughs. The nanny now ticks every 10 seconds within a 4000u radius and reaches 100% imprint by 80% maturation so fast breeders or brief stasis never miss full imprint.",
+              ja: "メイウィングの籠内の赤ちゃん座標判定とTek餌箱の通電判定（bIsPowered）を修正しました。半径4000u内を10秒ごとに確認し、成長80%時点で確実に100%刷り込みへ到達します。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "v2.4",
     version: "v2.4",
     date: "2026-12-06",
-    latest: true,
+    latest: false,
     badge: {
       es: "CRIANZA, TIENDA Y PVE",
       en: "BREEDING, SHOP & PVE",
