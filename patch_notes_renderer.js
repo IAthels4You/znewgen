@@ -8,7 +8,7 @@
       resume: "Reanudar",
       stop: "Detener",
       statusIdleAudio: "Audio listo",
-      statusIdleTts: "Voz del navegador",
+      statusIdleTts: "Voz del navegador (ES)",
       statusPlayingAudio: "Reproduciendo audio...",
       statusPlayingTts: "Leyendo en Español...",
       statusPaused: "En pausa",
@@ -24,7 +24,7 @@
         fix: "FIX"
       },
       speechLang: "es-ES",
-      speechIntro: (v, t) => `Parche ${v}. ${t}. En 15 segundos:`
+      speechIntro: (v, t) => `Parche ${v.replace(/^v/i, "versión ")}. ${t}. Resumen en 15 segundos.`
     },
     en: {
       tldrTitle: "In 15 seconds",
@@ -33,7 +33,7 @@
       resume: "Resume",
       stop: "Stop",
       statusIdleAudio: "Audio ready",
-      statusIdleTts: "Browser voice",
+      statusIdleTts: "Browser voice (EN)",
       statusPlayingAudio: "Playing audio...",
       statusPlayingTts: "Reading in English...",
       statusPaused: "Paused",
@@ -49,7 +49,7 @@
         fix: "FIX"
       },
       speechLang: "en-US",
-      speechIntro: (v, t) => `Patch ${v}. ${t}. In 15 seconds:`
+      speechIntro: (v, t) => `Patch ${v.replace(/^v/i, "version ")}. ${t}. In 15 seconds.`
     },
     ja: {
       tldrTitle: "15秒でわかる要約",
@@ -58,7 +58,7 @@
       resume: "再開",
       stop: "停止",
       statusIdleAudio: "音声あり",
-      statusIdleTts: "ブラウザ読み上げ",
+      statusIdleTts: "ブラウザ読み上げ (JA)",
       statusPlayingAudio: "音声を再生中...",
       statusPlayingTts: "日本語で読み上げ中...",
       statusPaused: "一時停止中",
@@ -74,7 +74,7 @@
         fix: "修正"
       },
       speechLang: "ja-JP",
-      speechIntro: (v, t) => `パッチ ${v}。${t}。15秒でわかる要約：`
+      speechIntro: (v, t) => `パッチ ${v}。${t}。15秒でわかる要約。`
     }
   };
 
@@ -90,8 +90,28 @@
     state: "idle", // "idle" | "playing" | "paused"
     lang: "es",
     audioEl: null,
-    utterance: null
+    queue: [],
+    queueIdx: 0,
+    runToken: 0
   };
+
+  let cachedVoices = [];
+
+  function refreshVoices() {
+    if (typeof window.speechSynthesis === "undefined") return [];
+    const list = window.speechSynthesis.getVoices() || [];
+    if (list.length) cachedVoices = list;
+    return cachedVoices;
+  }
+
+  if (typeof window.speechSynthesis !== "undefined") {
+    refreshVoices();
+    try {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } catch {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
 
   function esc(s) {
     return String(s ?? "")
@@ -169,6 +189,7 @@
   function stopAll() {
     const prevId = active.patchId;
     const prevLang = active.lang;
+    const nextToken = active.runToken + 1;
 
     if (active.audioEl) {
       try {
@@ -191,7 +212,9 @@
       state: "idle",
       lang: prevLang,
       audioEl: null,
-      utterance: null
+      queue: [],
+      queueIdx: 0,
+      runToken: nextToken
     };
 
     if (prevId) {
@@ -199,36 +222,45 @@
     }
   }
 
-  function buildSpeechText(patch, lang) {
+  function cleanForSpeech(text, lang) {
+    let s = String(text || "");
+    if (lang === "es") {
+      s = s
+        .replace(/(\d+(?:\.\d+)?)x\b/gi, "$1 por")
+        .replace(/(\d+)\s*[–-]\s*(\d+)/g, "$1 a $2")
+        .replace(/\bpts\b/gi, "puntos")
+        .replace(/\bNvl\b/gi, "Nivel")
+        .replace(/\bmáx\./gi, "máximo")
+        .replace(/\bmin\b/gi, "minutos")
+        .replace(/\bc\/(\d+)/gi, "cada $1")
+        .replace(/\s*\|\s*/g, ", ")
+        .replace(/\s*\/\s*/g, " o ")
+        .replace(/\/([a-z0-9]+)/gi, "comando $1");
+    } else if (lang === "en") {
+      s = s
+        .replace(/(\d+)\s*[–-]\s*(\d+)/g, "$1 to $2")
+        .replace(/\bpts\b/gi, "points")
+        .replace(/\bLvl\b/gi, "Level")
+        .replace(/\s*\|\s*/g, ", ")
+        .replace(/\/([a-z0-9]+)/gi, "slash $1");
+    } else if (lang === "ja") {
+      s = s
+        .replace(/\s*\|\s*/g, "、")
+        .replace(/\/([a-z0-9]+)/gi, "スラッシュ $1");
+    }
+    return s.replace(/[()[\]]/g, " ").replace(/\s{2,}/g, " ").trim();
+  }
+
+  function buildSpeechQueue(patch, lang) {
     const t = getT(lang);
     const title = pick(patch.title, lang);
     const tldr = pickList(patch.tldr, lang);
     const mainChanges = (patch.changes || []).slice(0, 6).map(c => pick(c.text, lang)).filter(Boolean);
-    const parts = [t.speechIntro(patch.version, title)];
-    tldr.forEach(line => parts.push(line));
-    mainChanges.forEach(line => parts.push(line));
-    return parts.join(" ");
+    const rawLines = [t.speechIntro(patch.version, title), ...tldr, ...mainChanges];
+    return rawLines.map(line => cleanForSpeech(line, lang)).filter(Boolean);
   }
 
-  let cachedVoices = [];
-
-  function refreshVoices() {
-    if (typeof window.speechSynthesis === "undefined") return [];
-    const list = window.speechSynthesis.getVoices() || [];
-    if (list.length) cachedVoices = list;
-    return cachedVoices;
-  }
-
-  if (typeof window.speechSynthesis !== "undefined") {
-    refreshVoices();
-    try {
-      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
-    } catch {
-      window.speechSynthesis.onvoiceschanged = refreshVoices;
-    }
-  }
-
-  function selectVoice(lang, speechLang) {
+  function selectVoice(lang) {
     const voices = refreshVoices();
     if (!voices.length) return null;
 
@@ -239,64 +271,62 @@
       prefix === "ja" ? ["ja-jp", "ja"] :
       ["en-us", "en-gb", "en"];
 
+    const rankVoice = v => {
+      const n = (v.name || "").toLowerCase();
+      if (n.includes("natural") || n.includes("neural") || n.includes("online")) return 0;
+      if (n.includes("google")) return 1;
+      if (n.includes("microsoft")) return 2;
+      return 3;
+    };
+
     for (const target of preferredOrder) {
-      const exact = voices.filter(v => norm(v) === target || norm(v).startsWith(target + "-"));
-      if (exact.length) {
-        return (
-          exact.find(v => /google|natural|neural|microsoft/i.test(v.name || "")) ||
-          exact[0]
-        );
+      const matches = voices.filter(v => norm(v) === target || norm(v).startsWith(target + "-"));
+      if (matches.length) {
+        matches.sort((a, b) => rankVoice(a) - rankVoice(b));
+        return matches[0];
       }
     }
 
     const byPrefix = voices.filter(v => norm(v).startsWith(prefix));
     if (byPrefix.length) {
-      return (
-        byPrefix.find(v => /google|natural|neural|microsoft/i.test(v.name || "")) ||
-        byPrefix[0]
-      );
+      byPrefix.sort((a, b) => rankVoice(a) - rankVoice(b));
+      return byPrefix[0];
     }
     return null;
   }
 
-  function speakNow(patchId, lang) {
-    const t = getT(lang);
-    const patch = getPatchById(patchId);
-    if (!patch) return;
+  function speakQueueItem(token) {
+    if (active.runToken !== token || active.mode !== "tts" || active.state !== "playing")
+      return;
 
-    const text = buildSpeechText(patch, lang);
-    const utt = new SpeechSynthesisUtterance(text);
-    const voice = selectVoice(lang, t.speechLang);
+    if (active.queueIdx >= active.queue.length) {
+      stopAll();
+      return;
+    }
+
+    const lang = active.lang;
+    const t = getT(lang);
+    const line = active.queue[active.queueIdx];
+    const utt = new SpeechSynthesisUtterance(line);
+    const voice = selectVoice(lang);
     if (voice) {
       utt.voice = voice;
       utt.lang = voice.lang || t.speechLang;
     } else {
       utt.lang = t.speechLang;
     }
-    utt.rate = lang === "ja" ? 1.0 : 1.03;
-
-    active = {
-      patchId,
-      mode: "tts",
-      state: "playing",
-      lang,
-      audioEl: null,
-      utterance: utt
-    };
+    utt.rate = lang === "ja" ? 1.0 : 1.02;
 
     utt.onend = () => {
-      if (active.patchId === patchId && active.mode === "tts") {
-        stopAll();
-      }
+      if (active.runToken !== token) return;
+      active.queueIdx += 1;
+      speakQueueItem(token);
     };
     utt.onerror = () => {
-      if (active.patchId === patchId && active.mode === "tts") {
-        stopAll();
-      }
+      if (active.runToken !== token) return;
+      stopAll();
     };
 
-    updatePlayerUI(patchId, "playing", "tts", lang);
-    window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utt);
   }
 
@@ -307,42 +337,69 @@
       return;
     }
 
+    const patch = getPatchById(patchId);
+    if (!patch) return;
+
+    const queue = buildSpeechQueue(patch, lang);
+    if (!queue.length) return;
+
+    const token = active.runToken + 1;
+    active = {
+      patchId,
+      mode: "tts",
+      state: "playing",
+      lang,
+      audioEl: null,
+      queue,
+      queueIdx: 0,
+      runToken: token
+    };
+
+    updatePlayerUI(patchId, "playing", "tts", lang);
+
+    const launch = () => {
+      if (active.runToken !== token) return;
+      window.speechSynthesis.cancel();
+      // Brief delay after cancel() prevents Chrome/Edge from dropping the first utterance
+      setTimeout(() => speakQueueItem(token), 60);
+    };
+
     if (refreshVoices().length > 0) {
-      speakNow(patchId, lang);
+      launch();
       return;
     }
 
-    // Wait briefly for browser async voice list (needed in Chrome/Edge for ES & JA voices)
     let started = false;
     const go = () => {
       if (started) return;
       started = true;
-      speakNow(patchId, lang);
+      launch();
     };
     try {
       window.speechSynthesis.addEventListener("voiceschanged", go, { once: true });
     } catch {}
-    setTimeout(go, 250);
+    setTimeout(go, 300);
   }
 
   function startAudioFile(patchId, src, lang) {
     const audio = new Audio(src);
+    const token = active.runToken + 1;
     active = {
       patchId,
       mode: "audio",
       state: "playing",
       lang,
       audioEl: audio,
-      utterance: null
+      queue: [],
+      queueIdx: 0,
+      runToken: token
     };
 
     audio.onended = () => {
-      if (active.patchId === patchId && active.mode === "audio") {
-        stopAll();
-      }
+      if (active.runToken === token) stopAll();
     };
     audio.onerror = () => {
-      if (active.patchId === patchId && active.mode === "audio") {
+      if (active.runToken === token) {
         active.audioEl = null;
         startTTS(patchId, lang);
       }
@@ -352,7 +409,7 @@
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {
-        if (active.patchId === patchId && active.mode === "audio") {
+        if (active.runToken === token) {
           active.audioEl = null;
           startTTS(patchId, lang);
         }
