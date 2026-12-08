@@ -8,7 +8,11 @@ window.PATCH_NOTES = [
     version: "v2.4.2",
     date: "2026-12-07",
     latest: true,
-    audio: "",
+    audio: {
+      es: "audio/v2.4.2-es.mp3",
+      en: "audio/v2.4.2-en.mp3",
+      ja: "audio/v2.4.2-ja.mp3"
+    },
     badge: {
       es: "RAIDEOS, PVP 700, PLANOS Y KIT BASE",
       en: "RAIDS, 700 ARMOR, BLUEPRINTS & BASE KIT",

@@ -511,7 +511,10 @@
     const badge = pick(patch.badge, lang) || patch.version;
     const title = pick(patch.title, lang);
     const tldrList = pickList(patch.tldr, lang).slice(0, 4);
-    const audioAttr = (patch.audio || "").trim();
+    const audioAttr = (typeof patch.audio === "string"
+      ? patch.audio
+      : pick(patch.audio, lang)
+    ).trim();
     const idleLabel = audioAttr ? t.statusIdleAudio : t.statusIdleTts;
 
     const actionsHtml = options.actionsHtml || "";
