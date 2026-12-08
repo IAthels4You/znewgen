@@ -71,9 +71,9 @@ window.PATCH_NOTES = [
         type: "new",
         cat: "economy",
         text: {
-          es: "40 Planos Ascendentes (stats fijos: armas/herramientas 300%, Flak 600, monturas 100–124) en 4 categorías nuevas (/s 9 a /s 12) a 10 ítems/página.",
-          en: "40 fixed-stat Ascendant Blueprints (300% weapons/tools, 600 Flak, 100–124 saddles) across 4 new shop categories (/s 9 to /s 12) at 10 items/page.",
-          ja: "固定値至高設計図40種（武器/道具300%・Flak600・サドル100〜124）を新カテゴリ /s 9〜12（10品/頁）へ追加。"
+          es: "40 Planos Ascendentes (stats fijos: armas/herramientas 300%, Flak 600, monturas 100–124) en 4 categorías nuevas (/s 9 a /s 12) a 10 ítems/página + 20x Cerveza PvP por 1,500 pts.",
+          en: "40 fixed-stat Ascendant Blueprints (300% weapons/tools, 600 Flak, 100–124 saddles) across 4 new categories (/s 9 to /s 12) at 10 items/page + 20x PvP Beer for 1,500 pts.",
+          ja: "固定値至高設計図40種（武器/道具300%・Flak600・サドル100〜124）を /s 9〜12（10品/頁）へ追加＋ビール20個1,500ptへ値下げ。"
         },
         cmd: "/s 9"
       },
@@ -86,6 +86,15 @@ window.PATCH_NOTES = [
           ja: "拠点復旧キット(/k 5)新設：工業炉・旋盤・発電機・ガソリン200・金属建築・ヘビータレット4基＆AR弾2,000（2時間毎・最大2回）。"
         },
         cmd: "/k 5"
+      },
+      {
+        type: "improve",
+        cat: "qol",
+        text: {
+          es: "Habilidad de Fabricación del personaje subida a 6.0x (+60%/nvl) y anuncios in-game (incluida Reliquia Maldita) reducidos a tamaño cómodo sin tapar pantalla.",
+          en: "Player Crafting Skill boosted to 6.0x (+60%/lvl) and in-game banners (including Cursed Relic) shrunk to a clean, non-intrusive size.",
+          ja: "クラフトスキルを6.0倍(+60%/Lv)へ強化し、呪いの遺物を含むゲーム内通知のサイズを画面を邪魔しない快適サイズへ縮小。"
+        }
       }
     ],
     comparison: [
@@ -106,6 +115,18 @@ window.PATCH_NOTES = [
         label: { es: "Daño PvP Arco Tek / Sniper / Escopeta", en: "PvP Tek Bow / Sniper / Shotgun", ja: "PvP Tek弓 / SR / SG" },
         before: { es: "1.0x / 1.50x / 1.50x", en: "1.0x / 1.50x / 1.50x", ja: "1.0x / 1.50x / 1.50x" },
         after: { es: "2.40x / 2.20x / 2.15x", en: "2.40x / 2.20x / 2.15x", ja: "2.40x / 2.20x / 2.15x" }
+      },
+      {
+        cat: "qol",
+        label: { es: "Habilidad de Fabricación (Crafting)", en: "Player Crafting Skill", ja: "クラフトスキル倍率" },
+        before: { es: "2.0x (+20%/nvl)", en: "2.0x (+20%/lvl)", ja: "2.0倍 (+20%/Lv)" },
+        after: { es: "6.0x (+60%/nvl)", en: "6.0x (+60%/lvl)", ja: "6.0倍 (+60%/Lv)" }
+      },
+      {
+        cat: "economy",
+        label: { es: "Cerveza PvP en /s 5 (C4)", en: "PvP Beer in /s 5 (C4)", ja: "PvPビール /s 5 (C4)" },
+        before: { es: "15x por 3,000 pts", en: "15x for 3,000 pts", ja: "15個 / 3,000 pts" },
+        after: { es: "20x por 1,500 pts", en: "20x for 1,500 pts", ja: "20個 / 1,500 pts" }
       },
       {
         cat: "economy",

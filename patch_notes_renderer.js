@@ -10,7 +10,7 @@
       statusIdleAudio: "Audio listo",
       statusIdleTts: "Voz del navegador",
       statusPlayingAudio: "Reproduciendo audio...",
-      statusPlayingTts: "Leyendo resumen...",
+      statusPlayingTts: "Leyendo en Español...",
       statusPaused: "En pausa",
       statusUnsupported: "Voz no soportada en este navegador",
       tableChange: "Cambio",
@@ -35,7 +35,7 @@
       statusIdleAudio: "Audio ready",
       statusIdleTts: "Browser voice",
       statusPlayingAudio: "Playing audio...",
-      statusPlayingTts: "Reading summary...",
+      statusPlayingTts: "Reading in English...",
       statusPaused: "Paused",
       statusUnsupported: "Voice synthesis not supported",
       tableChange: "Change",
@@ -60,7 +60,7 @@
       statusIdleAudio: "音声あり",
       statusIdleTts: "ブラウザ読み上げ",
       statusPlayingAudio: "音声を再生中...",
-      statusPlayingTts: "要約を読み上げ中...",
+      statusPlayingTts: "日本語で読み上げ中...",
       statusPaused: "一時停止中",
       statusUnsupported: "このブラウザは音声読み上げ非対応です",
       tableChange: "項目",
@@ -210,33 +210,70 @@
     return parts.join(" ");
   }
 
-  function selectVoice(speechLang) {
-    if (typeof window.speechSynthesis === "undefined") return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const prefix = speechLang.slice(0, 2).toLowerCase();
-    return (
-      voices.find(v => v.lang && v.lang.toLowerCase() === speechLang.toLowerCase()) ||
-      voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
-      null
-    );
+  let cachedVoices = [];
+
+  function refreshVoices() {
+    if (typeof window.speechSynthesis === "undefined") return [];
+    const list = window.speechSynthesis.getVoices() || [];
+    if (list.length) cachedVoices = list;
+    return cachedVoices;
   }
 
-  function startTTS(patchId, lang) {
-    const t = getT(lang);
-    if (typeof window.speechSynthesis === "undefined") {
-      updatePlayerUI(patchId, "idle", null, lang, t.statusUnsupported);
-      return;
+  if (typeof window.speechSynthesis !== "undefined") {
+    refreshVoices();
+    try {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } catch {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  function selectVoice(lang, speechLang) {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
+
+    const norm = v => (v.lang || "").replace("_", "-").toLowerCase();
+    const prefix = lang.toLowerCase();
+    const preferredOrder =
+      prefix === "es" ? ["es-es", "es-mx", "es-419", "es-us", "es-ar", "es-co", "es"] :
+      prefix === "ja" ? ["ja-jp", "ja"] :
+      ["en-us", "en-gb", "en"];
+
+    for (const target of preferredOrder) {
+      const exact = voices.filter(v => norm(v) === target || norm(v).startsWith(target + "-"));
+      if (exact.length) {
+        return (
+          exact.find(v => /google|natural|neural|microsoft/i.test(v.name || "")) ||
+          exact[0]
+        );
+      }
     }
 
+    const byPrefix = voices.filter(v => norm(v).startsWith(prefix));
+    if (byPrefix.length) {
+      return (
+        byPrefix.find(v => /google|natural|neural|microsoft/i.test(v.name || "")) ||
+        byPrefix[0]
+      );
+    }
+    return null;
+  }
+
+  function speakNow(patchId, lang) {
+    const t = getT(lang);
     const patch = getPatchById(patchId);
     if (!patch) return;
 
     const text = buildSpeechText(patch, lang);
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = t.speechLang;
-    utt.rate = lang === "ja" ? 1.02 : 1.04;
-    const voice = selectVoice(t.speechLang);
-    if (voice) utt.voice = voice;
+    const voice = selectVoice(lang, t.speechLang);
+    if (voice) {
+      utt.voice = voice;
+      utt.lang = voice.lang || t.speechLang;
+    } else {
+      utt.lang = t.speechLang;
+    }
+    utt.rate = lang === "ja" ? 1.0 : 1.03;
 
     active = {
       patchId,
@@ -261,6 +298,31 @@
     updatePlayerUI(patchId, "playing", "tts", lang);
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utt);
+  }
+
+  function startTTS(patchId, lang) {
+    const t = getT(lang);
+    if (typeof window.speechSynthesis === "undefined") {
+      updatePlayerUI(patchId, "idle", null, lang, t.statusUnsupported);
+      return;
+    }
+
+    if (refreshVoices().length > 0) {
+      speakNow(patchId, lang);
+      return;
+    }
+
+    // Wait briefly for browser async voice list (needed in Chrome/Edge for ES & JA voices)
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      speakNow(patchId, lang);
+    };
+    try {
+      window.speechSynthesis.addEventListener("voiceschanged", go, { once: true });
+    } catch {}
+    setTimeout(go, 250);
   }
 
   function startAudioFile(patchId, src, lang) {
