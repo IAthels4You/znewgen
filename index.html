@@ -1026,6 +1026,7 @@
       .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
+  <link rel="stylesheet" href="patch_notes.css" />
 </head>
 <body>
   <header class="topbar">
@@ -1057,6 +1058,7 @@
 
   <script src="ark_colors_data.js"></script>
   <script src="patch_notes_data.js"></script>
+  <script src="patch_notes_renderer.js"></script>
   <script>
     const ICONS = {
       copy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
@@ -1995,6 +1997,7 @@
     }
 
     function setLang(next) {
+      if (window.ZPatchNotes) window.ZPatchNotes.stopAll();
       lang = VALID_LANGS.includes(next) ? next : "es";
       localStorage.setItem("zng_lang", lang);
       document.documentElement.lang = lang;
@@ -2137,50 +2140,19 @@
 
     function renderLatestPatch() {
       const notes = Array.isArray(window.PATCH_NOTES) ? window.PATCH_NOTES : [];
-      if (!notes.length) return "";
+      if (!notes.length || !window.ZPatchNotes) return "";
       const latest = notes[0];
-      const badge = latest.badge?.[lang] || latest.badge?.es || latest.version;
-      const title = latest.title?.[lang] || latest.title?.es || "";
-      const summary = latest.summary?.[lang] || latest.summary?.es || "";
-      const sectionsHtml = (latest.sections || []).map(sec => {
-        const stitle = sec.title?.[lang] || sec.title?.es || "";
-        const itemsHtml = (sec.items || []).map(it => `
-          <div class="patch-item">
-            <span class="patch-tag">${esc(it.tag?.[lang] || it.tag?.es || "")}</span>
-            <h4>${esc(it.title?.[lang] || it.title?.es || "")}</h4>
-            <p>${esc(it.detail?.[lang] || it.detail?.es || "")}</p>
-          </div>
-        `).join("");
-        return `
-          <div class="patch-group">
-            <div class="patch-group-title">${esc(stitle)}</div>
-            <div class="patch-items">${itemsHtml}</div>
-          </div>
-        `;
-      }).join("");
-
-      const pid = latest.id || latest.version || "v2.3";
+      const pid = latest.id || latest.version || "v2.4.1";
       const pCopyEs = CONTENT[lang]?.patches?.copyEs || (lang === "en" ? "Copy Link ES" : "Copiar Enlace ES");
       const pCopyEn = CONTENT[lang]?.patches?.copyEn || (lang === "en" ? "Copy Link EN" : "Copiar Enlace EN");
       const pCopyJa = CONTENT[lang]?.patches?.copyJa || (lang === "en" ? "Copy Link JA" : "Copiar Enlace JA");
-      return `
-        <div class="patch-card">
-          <div class="patch-head">
-            <div>
-              <span class="patch-badge">${esc(latest.version)} · ${esc(badge)} · ${esc(latest.date)}</span>
-              <h3 style="font-size:1.3rem;margin-bottom:8px;">${esc(title)}</h3>
-              <p style="color:var(--text-soft);font-size:0.92rem;max-width:860px;">${esc(summary)}</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('es','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEs)}</span></button>
-              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('en','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEn)}</span></button>
-              <button type="button" class="copy-btn" onclick="copyPatchShareUrl('ja','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyJa)}</span></button>
-              <a class="btn btn-ghost" href="parches.html?lang=${lang}">${esc(CONTENT[lang].patches.viewAll)}${ICONS.ext}</a>
-            </div>
-          </div>
-          ${sectionsHtml}
-        </div>
+      const actionsHtml = `
+        <button type="button" class="copy-btn" onclick="copyPatchShareUrl('es','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEs)}</span></button>
+        <button type="button" class="copy-btn" onclick="copyPatchShareUrl('en','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyEn)}</span></button>
+        <button type="button" class="copy-btn" onclick="copyPatchShareUrl('ja','${esc(pid)}',this)">${ICONS.copy}<span>${esc(pCopyJa)}</span></button>
+        <a class="btn btn-ghost" href="parches.html?lang=${lang}">${esc(CONTENT[lang].patches.viewAll)}${ICONS.ext}</a>
       `;
+      return window.ZPatchNotes.renderCard(latest, lang, { actionsHtml });
     }
 
     function renderAll() {

@@ -1,0 +1,539 @@
+/* Z NEW GEN - Patch Notes Scannable Layout & Audio Player (100% Static) */
+
+.patch-list {
+  display: grid;
+  gap: 22px;
+}
+
+.patch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  scroll-margin-top: 84px;
+  transition: border-color 0.2s ease;
+}
+
+.patch-card.latest {
+  border-color: var(--tek-border);
+  box-shadow: 0 0 0 1px rgba(56, 217, 245, 0.06), 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+/* Header: Version + Share Actions + Mini Audio Player */
+.patch-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.patch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.patch-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.patch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tek);
+  background: var(--tek-bg);
+  border: 1px solid var(--tek-border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 0;
+}
+
+.patch-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.patch-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Mini Audio / TTS Player */
+.patch-audio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.patch-audio.is-playing {
+  border-color: var(--tek-border);
+  background: linear-gradient(90deg, rgba(56, 217, 245, 0.08), rgba(13, 16, 22, 0.96) 55%);
+}
+
+.patch-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.patch-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--tek-border);
+  background: var(--tek-bg);
+  color: var(--tek);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+
+.patch-audio-btn:hover {
+  background: rgba(56, 217, 245, 0.18);
+  transform: translateY(-1px);
+}
+
+.patch-audio-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.patch-audio-stop {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.patch-audio-stop:hover {
+  border-color: var(--blood-border);
+  color: var(--blood);
+}
+
+.patch-audio.is-playing .patch-audio-stop,
+.patch-audio.is-paused .patch-audio-stop {
+  display: inline-flex;
+}
+
+.patch-audio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.patch-audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patch-audio.is-playing .patch-audio-dot {
+  background: var(--tek);
+  box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.22);
+  animation: patchPulse 1.3s ease-in-out infinite;
+}
+
+.patch-audio.is-paused .patch-audio-dot {
+  background: var(--relic);
+}
+
+.patch-audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  opacity: 0.25;
+}
+
+.patch-audio.is-playing .patch-audio-bars {
+  opacity: 1;
+}
+
+.patch-audio-bars span {
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tek);
+}
+
+.patch-audio.is-playing .patch-audio-bars span:nth-child(1) { animation: patchBar 0.75s ease-in-out infinite; }
+.patch-audio.is-playing .patch-audio-bars span:nth-child(2) { animation: patchBar 0.75s ease-in-out 0.18s infinite; }
+.patch-audio.is-playing .patch-audio-bars span:nth-child(3) { animation: patchBar 0.75s ease-in-out 0.34s infinite; }
+
+@keyframes patchPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+@keyframes patchBar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* Title */
+.patch-title {
+  font-family: var(--display);
+  font-size: clamp(1.12rem, 2.2vw, 1.36rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.32;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+
+/* Block 2: En 15 segundos (TL;DR) */
+.patch-tldr {
+  background: linear-gradient(180deg, rgba(56, 217, 245, 0.06), rgba(13, 16, 22, 0.85));
+  border: 1px solid var(--tek-border);
+  border-left: 3px solid var(--tek);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+}
+
+.patch-tldr-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tek);
+  margin-bottom: 8px;
+}
+
+.patch-tldr-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.patch-tldr-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.patch-tldr-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tek);
+}
+
+/* Block 3: Scannable Changes with Badges */
+.patch-changes {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.patch-change {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-soft);
+}
+
+.patch-change-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pbadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 68px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+
+.pbadge-new {
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  border-color: var(--emerald-border);
+}
+
+.pbadge-improve {
+  color: var(--tek);
+  background: var(--tek-bg);
+  border-color: var(--tek-border);
+}
+
+.pbadge-adjust {
+  color: var(--relic);
+  background: var(--relic-bg);
+  border-color: var(--relic-border);
+}
+
+.pbadge-fix {
+  color: var(--blood);
+  background: var(--blood-bg);
+  border-color: var(--blood-border);
+}
+
+.patch-cmd {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--tek);
+  background: var(--tek-bg);
+  border: 1px solid var(--tek-border);
+  padding: 1px 7px;
+  border-radius: 5px;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+/* Block 4: Mini Comparison Table (Antes -> Ahora) */
+.patch-table-wrap {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow-x: auto;
+  background: var(--bg-elev);
+}
+
+.patch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 440px;
+}
+
+.patch-table thead th {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.patch-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  color: var(--text-soft);
+  vertical-align: top;
+}
+
+.patch-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.patch-table td.col-change {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.patch-table td.col-before {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+.patch-table td.col-after {
+  color: var(--emerald);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Block 5: Collapsible Accordion (<details>) */
+.patch-details {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+
+.patch-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.patch-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.patch-details summary:hover {
+  color: var(--tek);
+  background: rgba(56, 217, 245, 0.04);
+}
+
+.patch-details-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition: transform 0.18s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.patch-details[open] summary {
+  color: var(--tek);
+  border-bottom: 1px solid var(--border);
+}
+
+.patch-details[open] .patch-details-chevron {
+  transform: rotate(180deg);
+  color: var(--tek);
+}
+
+.patch-details-body {
+  padding: 14px 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.patch-detail-block h4 {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--relic);
+  margin-bottom: 6px;
+}
+
+.patch-detail-block ul {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+
+.patch-detail-block li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.83rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.patch-detail-block li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .patch-card {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .patch-audio {
+    padding: 9px 10px;
+  }
+
+  .patch-audio-status {
+    width: 100%;
+    padding-top: 2px;
+  }
+
+  .patch-change {
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 11px;
+  }
+
+  .pbadge {
+    min-width: auto;
+  }
+
+  .patch-table {
+    font-size: 0.78rem;
+  }
+
+  .patch-table thead th,
+  .patch-table tbody td {
+    padding: 7px 10px;
+  }
+}
