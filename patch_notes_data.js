@@ -4,10 +4,132 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.4.3",
+    version: "v2.4.3",
+    date: "2026-12-08",
+    latest: true,
+    badge: {
+      es: "SOLOS, EMPAREJAMIENTO, MINDWIPE Y TITANES 1M",
+      en: "SOLO RETENTION, LFG, MINDWIPE & 1M HP TITANS",
+      ja: "ソロ支援・自動マッチング・記憶喪失薬CD撤廃・タイタン100万HP"
+    },
+    title: {
+      es: "Kit Inicial Automatico, /tribu & /lfg, +48h NPP Solo, Mindwipe Sin CD y Titanes 1M HP",
+      en: "Auto Starter Kit, /tribu & /lfg Matchmaking, +48h Solo NPP, No-CD Mindwipe & 1M HP Titans",
+      ja: "初回自動スターターキット・/lfgマッチング・ソロNPP+48h・記憶喪失薬CD撤廃＆タイタン100万HP"
+    },
+    tldr: {
+      es: [
+        "Kit inicial automático al entrar por primera vez (Flak básico, herramientas de metal, comida, cantimplora y Grifo 225 en Cryopod) sin escribir comandos.",
+        "Emparejamiento directo in-game para solos con /tribu (ES) y /lfg (EN) + anuncio automático de reclutamiento tras 3 min jugando solo.",
+        "Protección de Novato extendida (+48h extra, 120h totales) para jugadores solos; vuelve a 72h estándar al sumar un 2do miembro.",
+        "Mindwipe Tonic sin cooldown (respec ilimitado), Titanes [GOD] de tienda subidos a 1,000,000 HP y nuevo Plano Ascendente de Montura Deinonychus (BPC11)."
+      ],
+      en: [
+        "Zero-command first-spawn starter kit (basic Flak, metal tools, cooked meat, canteen & lv 225 Griffin in Cryopod) placed directly in your inventory.",
+        "Instant in-game solo matchmaking via /lfg (EN) and /tribu (ES) + automatic global recruitment notice after 3 minutes playing solo.",
+        "Extended New Player Protection (+48h bonus, 120h total) for 1-member tribes; automatically reverts to standard 72h once a 2nd member joins.",
+        "Mindwipe Tonic cooldown removed (unlimited respecs), shop [GOD] Titans buffed to 1,000,000 HP, and Ascendant Deinonychus Saddle BP (BPC11) added."
+      ],
+      ja: [
+        "初回スポーン時にコマンド不要で初期装備一式（金属防具・金属ツール・食料・水筒・Cryopod入りグリフィンLv225）を自動付与。",
+        "ソロ向けゲーム内マッチング /lfg (/tribu) を新設＋ソロ3分経過時の自動募集アナウンスを追加。",
+        "1人トライブ向け初心者保護を+48時間延長（計120時間）。2人目加入時に自動で通常72時間へ調整。",
+        "マインドワイプトニックのクールダウン完全撤廃、ショップ[GOD]タイタンHPを1,000,000へ強化＆デイノニクス至高サドル設計図(BPC11)追加。"
+      ]
+    },
+    changes: [
+      {
+        type: "new",
+        cat: "qol",
+        text: {
+          es: "Kit inicial automático en el primer spawn (ZOnboarding): entrega Flak básico, pico/hacha de metal, carne cocida, cantimplora y Grifo nv 225 en Cryopod una sola vez por SteamID, recordando /k 5 para el Kit Base.",
+          en: "Automatic first-spawn Starter Kit (ZOnboarding): grants basic Flak, metal pick/hatchet, cooked meat, canteen & lv 225 Griffin Cryopod once per SteamID, plus a /k 5 Base Kit reminder.",
+          ja: "初回スポーン自動スターターキット(ZOnboarding)：SteamID毎に1回限定でFlak防具・金属道具・食料・水筒・CryopodグリフィンLv225を自動配布。"
+        }
+      },
+      {
+        type: "new",
+        cat: "qol",
+        text: {
+          es: "Emparejamiento in-game (/tribu y /lfg) + anuncio global de reclutamiento tras 3 min jugando solo (cooldown 60m por jugador) para armar tríos sin salir a Discord.",
+          en: "In-game solo matchmaking (/lfg and /tribu) + global recruitment shoutout after 3 min playing solo (60m cooldown per player) to form 3-man tribes directly in-game.",
+          ja: "ゲーム内ソロマッチング(/lfg・/tribu)＋ソロ3分経過時の自動募集アナウンス（60分CD）を実装し、Discord不要で3人トライブ結成を支援。"
+        },
+        cmd: "/tribu"
+      },
+      {
+        type: "improve",
+        cat: "pvp",
+        text: {
+          es: "Protección de Novato (NPP) extendida para solos: tribus de 1 solo miembro reciben +48h extra (120h totales). Al aceptar un 2do integrante se ajusta automáticamente a 72h estándar.",
+          en: "Extended Solo New Player Protection: 1-member tribes receive +48h bonus (120h total), automatically adjusting back to standard 72h when a 2nd member joins.",
+          ja: "ソロ向け初心者保護(NPP)延長：1人トライブは+48時間（計120時間）保護。2人目が加入すると自動で通常72時間へ戻ります。"
+        },
+        cmd: "/npp"
+      },
+      {
+        type: "improve",
+        cat: "qol",
+        text: {
+          es: "Tónico de Amnesia (Mindwipe Tonic) sin cooldown en ZBaseQoL: puedes reiniciar stats y engramas cuantas veces quieras sin esperar 24h ni subir de nivel.",
+          en: "Mindwipe Tonic cooldown completely removed in ZBaseQoL: respec stats and engrams unlimited times without waiting 24h or leveling up.",
+          ja: "ZBaseQoLにてマインドワイプトニックのクールダウンを完全撤廃。いつでも無制限にステータス振り直し可能。"
+        }
+      },
+      {
+        type: "improve",
+        cat: "economy",
+        text: {
+          es: "Titanes [GOD] de la tienda (G1 Desert, G2 Forest, G3 Ice) potenciados a 1,000,000 HP fijos al entregarlos en Cryopod.",
+          en: "Shop [GOD] Titans (G1 Desert, G2 Forest, G3 Ice) buffed to 1,000,000 fixed HP on Cryopod delivery.",
+          ja: "ショップ販売の[GOD]タイタン3種（G1砂漠・G2森・G3氷）を固定HP 1,000,000へ大幅強化。"
+        },
+        cmd: "/s 1"
+      },
+      {
+        type: "new",
+        cat: "economy",
+        text: {
+          es: "Nuevo Plano Ascendente de Montura de Deinonychus (BPC11 · Armadura 124 · 150,000 pts) agregado a Planos Combate (/s 12).",
+          en: "New Ascendant Deinonychus Saddle Blueprint (BPC11 · 124 Armor · 150,000 pts) added to Combat Blueprints (/s 12).",
+          ja: "デイノニクス至高サドル設計図（BPC11・防御124・150,000 pts）を戦闘設計図(/s 12)へ追加。"
+        },
+        cmd: "/s 12"
+      }
+    ],
+    comparison: [
+      {
+        cat: "pvp",
+        label: { es: "Protección de Novato (Tribu 1 miembro)", en: "New Player Protection (Solo 1-member)", ja: "初心者保護（ソロ1人トライブ）" },
+        before: { es: "72h estándar", en: "72h standard", ja: "通常72時間" },
+        after: { es: "120h (72h + 48h Solo · 72h con 2+)", en: "120h (72h + 48h Solo · 72h with 2+)", ja: "120時間 (72h+48hソロ / 2人以上で72h)" }
+      },
+      {
+        cat: "qol",
+        label: { es: "Cooldown de Mindwipe Tonic", en: "Mindwipe Tonic Cooldown", ja: "マインドワイプCD" },
+        before: { es: "1 uso por nivel / 24h", en: "1 use per level / 24h", ja: "レベル毎1回 / 24時間" },
+        after: { es: "Sin cooldown (ilimitado)", en: "No cooldown (unlimited)", ja: "CDなし（無制限）" }
+      },
+      {
+        cat: "economy",
+        label: { es: "Vida de Titanes [GOD] en Tienda (G1–G3)", en: "Shop [GOD] Titans HP (G1–G3)", ja: "ショップ[GOD]タイタンHP (G1〜G3)" },
+        before: { es: "HP base por nivel", en: "Default level HP", ja: "標準レベルHP" },
+        after: { es: "1,000,000 HP fijos", en: "1,000,000 fixed HP", ja: "固定 1,000,000 HP" }
+      },
+      {
+        cat: "qol",
+        label: { es: "Entrada de jugadores nuevos / solos", en: "New & solo player onboarding", ja: "新規・ソロ導入" },
+        before: { es: "Manual (/k 1 + buscar en Discord)", en: "Manual (/k 1 + Discord search)", ja: "手動(/k 1＋Discord募集)" },
+        after: { es: "Kit auto en 1er spawn + /tribu & /lfg", en: "Auto 1st-spawn kit + /lfg & /tribu", ja: "初回自動キット＋/lfg＆/tribu" }
+      }
+    ]
+  },
+  {
     id: "v2.4.2",
     version: "v2.4.2",
     date: "2026-12-07",
-    latest: true,
+    latest: false,
     audio: {
       es: "audio/v2.4.2-es.mp3",
       en: "audio/v2.4.2-en.mp3",
