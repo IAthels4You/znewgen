@@ -4,10 +4,132 @@
 
 window.PATCH_NOTES = [
   {
+    id: "v2.4.4",
+    version: "v2.4.4",
+    date: "2026-12-10",
+    latest: true,
+    badge: {
+      es: "WIPE FJORDUR, MAX 150 + 88, CRIANZA x20 Y PVP 1.5x",
+      en: "FJORDUR WIPE, MAX 150 + 88, x20 BREEDING & 1.5x PVP",
+      ja: "フィヨルドワイプ・野生150+88・育成20倍＆PvP 1.5倍"
+    },
+    title: {
+      es: "Nueva Temporada Fjordur: Dinos Max 150 (+88), Nivel 130 Exacto, Torretas 1.15x, Crianza x20 y PvP Equilibrado",
+      en: "New Season Fjordur: Max 150 (+88) Dinos, Exact Lvl 130 Cap, 1.15x Turrets, x20 Breeding & Balanced PvP",
+      ja: "新シーズン フィヨルド：野生最大150(+88)・Lv130上限修正・タレット1.15倍・育成20倍＆PvP再調整"
+    },
+    tldr: {
+      es: [
+        "Wipe completo y cambio de mapa a Fjordur con todos los dinos DLC activos (incluidos Gasbags y Blood Crystal Wyvern).",
+        "Dinos salvajes a Max 150 (+88 niveles, stats tameados 1.25x sobre vanilla + peso infinito) y Torretas a 1.15x para raideos equilibrados.",
+        "Nivel base de jugador corregido a 130 exactos, vida de jugador en 1.0x vanilla y armas PvP suavizadas a 1.5x con menor desgaste de armadura.",
+        "Crianza balanceada a x20 (1 toque = 100% impronta a los 24 min) y niveles de Tienda, Kits, Starter, Eventos Élite y Titanes (350k HP) recalibrados para Max 150."
+      ],
+      en: [
+        "Fresh season wipe & map switch to Fjordur with full cross-DLC spawns (including Gasbags & Blood Crystal Wyvern).",
+        "Wild dinos set to Max 150 (+88 tame levels, 1.25x over vanilla tamed stats + infinite weight) and Turrets at 1.15x for fair raiding.",
+        "Base player level cap fixed to exact 130, player HP set to 1.0x vanilla, and PvP weapons tuned to 1.5x with softer armor wear.",
+        "Breeding balanced to x20 (1 cuddle = 100% imprint at 24m) and Shop, Kits, Starter, Elite Events & Titans (350k HP) rescaled for Max 150."
+      ],
+      ja: [
+        "フィヨルドへ完全ワイプ＆移行。ガスバッグ＆ブラッドクリスタルワイバーン含む全DLC恐竜スポーン対応。",
+        "野生最大Lv150(+88レベル・テイム後ステータス1.25倍・重量無限)＆タレット倍率1.15倍へ調整。",
+        "プレイヤー基本Lv上限を正確に130へ修正、HP倍率1.0倍、PvP武器倍率1.5倍＆防具削り緩和。",
+        "ブリーディングを20倍へ調整（24分で1回100%刷り込み）、ショップ・キット・エリートイベント・タイタン(35万HP)をLv150基準へ再調整。"
+      ]
+    },
+    changes: [
+      {
+        type: "new",
+        cat: "qol",
+        text: {
+          es: "Cambio de mapa a Fjordur con wipe limpio desde Día 1 + spawns universales de Gasbags (Grassland) y Blood Crystal Wyvern (Mountain).",
+          en: "Map switched to Fjordur with a clean Day 1 wipe + universal spawns for Gasbags (Grassland) and Blood Crystal Wyvern (Mountain).",
+          ja: "フィヨルドへマップ変更＆完全ワイプ。草原にガスバッグ、山岳にブラッドクリスタルワイバーンのスポーンを追加。"
+        }
+      },
+      {
+        type: "adjust",
+        cat: "pvp",
+        text: {
+          es: "Dinos salvajes a Max 150 (Tek/Wyvern 180–190, tameo 224) con +88 niveles, stats tameados 1.25x sobre vanilla (Vida 0.25, Daño 0.22, Peso infinito) y Torretas a 1.15x.",
+          en: "Wild dinos set to Max 150 (Tek/Wyvern 180–190, 224 perfect tame) with +88 levels, 1.25x over vanilla tamed stats (HP 0.25, Melee 0.22, inf. weight) & 1.15x Turrets.",
+          ja: "野生最大Lv150（Tek/ワイバーン180〜190・+88レベル）、テイム後倍率1.25倍（HP0.25・攻撃0.22・重量無限）、タレット倍率1.15倍。"
+        }
+      },
+      {
+        type: "adjust",
+        cat: "pvp",
+        text: {
+          es: "PvP a pie rebalanceado: Nivel base de jugador corregido a 130 exactos, vida de jugador a 1.0x vanilla, todas las armas PvP a 1.5x (+0.50x) y desgaste de armadura reducido (1.15x armas / 2.15x dinos).",
+          en: "Foot PvP rebalanced: Player base cap fixed to exact 130, player HP at 1.0x vanilla, all PvP firearms tuned to 1.5x (+0.50x) and armor durability wear reduced (1.15x guns / 2.15x dinos).",
+          ja: "対人PvP調整：基本レベル上限を130へ修正、HP倍率1.0倍、PvP銃器ダメージ1.5倍、防具耐久削りを大幅緩和（銃器1.15倍・恐竜2.15倍）。"
+        }
+      },
+      {
+        type: "adjust",
+        cat: "qol",
+        text: {
+          es: "Crianza balanceada para temporadas más largas: crecimiento x20 (Rex ~4h35, Giga ~12h), eclosión x35, apareamiento 0.35 y 100% impronta de 1 solo toque a los 24 min (bono estándar 1.0x).",
+          en: "Breeding tuned for healthier seasons: x20 maturation (Rex ~4h35, Giga ~12h), x35 hatch, 0.35 mating interval & 1-cuddle 100% imprint at 24m (standard 1.0x stat scale).",
+          ja: "長期シーズン向け育成調整：成長20倍（レックス約4時間半・ギガ約12時間）・孵化35倍・交配間隔0.35・24分で1回100%刷り込み。"
+        }
+      },
+      {
+        type: "adjust",
+        cat: "economy",
+        text: {
+          es: "Niveles de Tienda, Kits, Starter y Eventos recalibrados para Max 150: Grifo inicial/Kit 1 a 150, Tienda 175–225, Eventos Élite 165–180 y Titanes [GOD] a 350,000 HP.",
+          en: "Shop, Kits, Starter & Event dino levels rescaled for Max 150: Starter/Kit 1 Griffin at 150, Shop dinos 175–225, Elite Events 165–180 & [GOD] Titans at 350,000 HP.",
+          ja: "Lv150基準へ全恐竜レベル再調整：初期/Kit1グリフィン150・ショップ175〜225・エリートイベント165〜180・[GOD]タイタン350,000 HP。"
+        },
+        cmd: "/s 1"
+      }
+    ],
+    comparison: [
+      {
+        cat: "pvp",
+        label: { es: "Dinos salvajes / Niveles tameados", en: "Wild max dino / Tamed levels", ja: "野生最大Lv / 成長レベル" },
+        before: { es: "Max 300 (+150 niveles)", en: "Max 300 (+150 levels)", ja: "最大300 (+150レベル)" },
+        after: { es: "Max 150 (+88 niveles · 1.25x stats)", en: "Max 150 (+88 levels · 1.25x stats)", ja: "最大150 (+88レベル・1.25倍)" }
+      },
+      {
+        cat: "pvp",
+        label: { es: "Daño de Torretas a Dinos", en: "Turret Damage vs Dinos", ja: "タレット対恐竜ダメージ" },
+        before: { es: "2.2x", en: "2.2x", ja: "2.2倍" },
+        after: { es: "1.15x", en: "1.15x", ja: "1.15倍" }
+      },
+      {
+        cat: "pvp",
+        label: { es: "Armas PvP / Desgaste Armadura", en: "PvP Firearms / Armor Wear", ja: "PvP銃器 / 防具削り" },
+        before: { es: "1.95x–2.40x / 1.65x", en: "1.95x–2.40x / 1.65x", ja: "1.95〜2.40倍 / 1.65倍" },
+        after: { es: "1.50x / 1.15x", en: "1.50x / 1.15x", ja: "1.50倍 / 1.15倍" }
+      },
+      {
+        cat: "qol",
+        label: { es: "Nivel Base Jugador / Vida por nivel", en: "Player Base Cap / HP per level", ja: "基本Lv上限 / HP倍率" },
+        before: { es: "Nvl 126 / 1.5x HP", en: "Lvl 126 / 1.5x HP", ja: "Lv126 / HP 1.5倍" },
+        after: { es: "Nvl 130 exacto / 1.0x HP", en: "Exact Lvl 130 / 1.0x HP", ja: "正確Lv130 / HP 1.0倍" }
+      },
+      {
+        cat: "qol",
+        label: { es: "Crianza (Crecimiento / Impronta)", en: "Breeding (Mature / Imprint)", ja: "育成 (成長 / 刷り込み)" },
+        before: { es: "x65 / 1 toque (7m)", en: "x65 / 1 cuddle (7m)", ja: "65倍 / 1回(7分)" },
+        after: { es: "x20 / 1 toque 100% (24m)", en: "x20 / 1 cuddle 100% (24m)", ja: "20倍 / 1回100%(24分)" }
+      },
+      {
+        cat: "economy",
+        label: { es: "Titanes [GOD] / Dinos Tienda", en: "[GOD] Titans / Shop Dinos", ja: "[GOD]タイタン / ショップ恐竜" },
+        before: { es: "1,000,000 HP / Nvl 300–450", en: "1,000,000 HP / Lvl 300–450", ja: "100万HP / Lv300〜450" },
+        after: { es: "350,000 HP / Nvl 150–225", en: "350,000 HP / Lvl 150–225", ja: "35万HP / Lv150〜225" }
+      }
+    ]
+  },
+  {
     id: "v2.4.3",
     version: "v2.4.3",
     date: "2026-12-08",
-    latest: true,
+    latest: false,
     badge: {
       es: "SOLOS, EMPAREJAMIENTO, MINDWIPE Y TITANES 1M",
       en: "SOLO RETENTION, LFG, MINDWIPE & 1M HP TITANS",
