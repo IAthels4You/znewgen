@@ -61,6 +61,15 @@ window.PATCH_NOTES = [
         type: "adjust",
         cat: "pvp",
         text: {
+          es: "Resistencia de estructuras restaurada a 1.0x vanilla (~5 C4s para romper un cimiento de metal y daño justo en cuevas), manteniendo el buff de Arthropleura y Mek.",
+          en: "Structure resistance restored to 1.0x vanilla (~5 C4s per Metal Foundation & fair cave damage), keeping Arthropleura and Mek raid buffs intact.",
+          ja: "建築被ダメージ倍率を1.0倍（バニラ基準：金属土台C4約5個・洞窟内も適正）へ復元。アースロ＆MEKのレイド強化は維持。"
+        }
+      },
+      {
+        type: "adjust",
+        cat: "pvp",
+        text: {
           es: "PvP a pie rebalanceado: Nivel base de jugador corregido a 130 exactos, vida de jugador a 1.0x vanilla, todas las armas PvP a 1.5x (+0.50x) y desgaste de armadura reducido (1.15x armas / 2.15x dinos).",
           en: "Foot PvP rebalanced: Player base cap fixed to exact 130, player HP at 1.0x vanilla, all PvP firearms tuned to 1.5x (+0.50x) and armor durability wear reduced (1.15x guns / 2.15x dinos).",
           ja: "対人PvP調整：基本レベル上限を130へ修正、HP倍率1.0倍、PvP銃器ダメージ1.5倍、防具耐久削りを大幅緩和（銃器1.15倍・恐竜2.15倍）。"
@@ -92,6 +101,12 @@ window.PATCH_NOTES = [
         label: { es: "Dinos salvajes / Niveles tameados", en: "Wild max dino / Tamed levels", ja: "野生最大Lv / 成長レベル" },
         before: { es: "Max 300 (+150 niveles)", en: "Max 300 (+150 levels)", ja: "最大300 (+150レベル)" },
         after: { es: "Max 150 (+88 niveles · 1.25x stats)", en: "Max 150 (+88 levels · 1.25x stats)", ja: "最大150 (+88レベル・1.25倍)" }
+      },
+      {
+        cat: "pvp",
+        label: { es: "Resistencia de estructuras (Cimiento Metal)", en: "Structure Resistance (Metal Foundation)", ja: "建築被ダメ倍率 (金属土台)" },
+        before: { es: "1.5x (3 C4s)", en: "1.5x (3 C4s)", ja: "1.5倍 (C4 3個)" },
+        after: { es: "1.0x Vanilla (5 C4s)", en: "1.0x Vanilla (5 C4s)", ja: "1.0倍 バニラ (C4 5個)" }
       },
       {
         cat: "pvp",
